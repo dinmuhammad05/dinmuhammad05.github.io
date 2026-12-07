@@ -98,6 +98,21 @@ UI = {
     "nf_text": "The link may be outdated or mistyped.",
     "nf_home": "Back to home",
 
+    # Resume page
+    "nav_resume": "Resume",
+    "resume_title": "Resume — {name}, {role}",
+    "resume_desc": "Resume of {name}: full-stack developer (NestJS, Node.js, TypeScript, React, Next.js). Work experience, projects, skills, education, and languages.",
+    "resume_keywords": ["developer resume", "full-stack developer resume", "backend developer CV"],
+    "resume_pdf": "Download PDF",
+    "resume_h_summary": "Summary",
+    "resume_h_experience": "Work experience",
+    "resume_h_projects": "Key projects",
+    "resume_h_more": "Other projects",
+    "resume_h_skills": "Technical skills",
+    "resume_h_education": "Education and courses",
+    "resume_h_languages": "Languages",
+    "resume_h_soft": "Soft skills",
+
     # schema.org (Person)
     "person_desc": "{name} — full-stack developer from Uzbekistan. Builds systems for business: CRM, accounting and inventory, payment processing, Telegram bots, web apps; supports them after launch. Author of free programming tutorials in Uzbek.",
     "person_knows": ["Full-stack development", "Business automation", "CRM", "ERP", "SaaS", "JavaScript"],
@@ -168,6 +183,7 @@ CONTENT = {
                 "TypeScript", "Node.js", "NestJS", "Express",
                 "Fastify", "Koa.js", "REST API", "GraphQL", "gRPC",
                 "WebSocket · Socket.IO", "Swagger / OpenAPI", "BullMQ queues",
+                "RabbitMQ",
                 "Microservices", "Modular monolith", "Clean Architecture",
             ],
         },
@@ -211,6 +227,7 @@ CONTENT = {
             "text": "Getting code onto servers, keeping it running, and measuring it — from deployment to monitoring.",
             "items": [
                 "Docker · docker-compose", "Nginx", "PM2", "VPS (Ubuntu)",
+                "AWS", "DigitalOcean",
                 "GitHub Actions · CI/CD", "Git", "SSL · backups",
                 "Logging and monitoring", "k6 load testing", "Postman",
             ],
@@ -323,6 +340,46 @@ CONTENT = {
                 ("CTR mode for audio", "Content is encrypted with AES-CTR, which allows reading from any point in the file. When a user skips to the middle of an audiobook, there’s no need to decrypt the whole file."),
                 ("Files never pass through the API", "Both uploads and downloads go directly to R2 via presigned URLs. The server only handles keys and permissions — large files never tie up its memory. That’s also why R2 was chosen: egress is free."),
                 ("Time-limited offline license", "The offline key lasts 30 days. If the subscription or entitlement ends, the device can’t renew the key on its next connection — the file becomes useless even if it isn’t deleted."),
+            ],
+        },
+        "smart-taxi": {
+            "tag": "Microservices · Real-time",
+            "title": "Smart Taxi — ride-hailing platform",
+            "name": "Smart Taxi",
+            "site_label": "Devline",
+            "role": "Backend developer · on the Devline team",
+            "summary": "The backend of a live ride-hailing platform: <b>gRPC microservices</b>, real-time driver tracking, in-app chat, and payments via Payme.",
+            "stack": ["NestJS", "gRPC", "RabbitMQ", "Redis", "WebSocket", "Payme", "Nginx"],
+            "problem": "On a taxi platform, everything happens at once: a passenger places an order, the nearest available driver has to be found within seconds, the driver must appear live on the map, the two need to be able to message each other, and the payment has to go through at the end of the ride. In one big application, if one part slows down, everything slows down — so the system is split into separate services by responsibility.",
+            "my_role": "I worked as a backend developer on the Devline team: gRPC microservices, real-time driver tracking, in-app chat, inter-service events, and the Payme, maps, and SMS integrations.",
+            "features": [
+                ("Orders and drivers", [
+                    "Driver locations update in real time and are stored in a Redis geo index",
+                    "When an order comes in, the nearest drivers are found with Redis geosearch",
+                    "Maps and routing built on open-source map services",
+                ]),
+                ("Real-time communication", [
+                    "In-app chat between passenger and driver over WebSocket",
+                    "The driver’s movement shows live on the passenger’s screen",
+                    "Hundreds of concurrent connections",
+                ]),
+                ("Integrations", [
+                    "Payments via Payme",
+                    "SMS messages via Eskiz",
+                    "REST API fully documented with Swagger",
+                ]),
+            ],
+            "arch": [
+                ("Clients", ["Passenger app", "Driver app", "Admin panel"]),
+                ("Entry point", ["Nginx", "API gateway"]),
+                ("Services (gRPC)", ["Auth", "Core", "Matching", "Chat", "Payments", "Notifications", "Verification"]),
+                ("Events and state", ["RabbitMQ", "Redis (geo, cache, state)"]),
+                ("External", ["Payme", "Eskiz SMS", "Open-source maps"]),
+            ],
+            "decisions": [
+                ("Synchronous calls over gRPC, events over RabbitMQ", "Requests that need an immediate answer go between services over gRPC: a strict contract and a fast binary format. Work that doesn’t need to wait for a reply is passed along as events through RabbitMQ — so even if one service slows down, the rest keep running."),
+                ("Nearest driver from Redis, not the database", "Driver locations change constantly. Writing them to the main database and running a distance search on every order would be expensive. Coordinates live in a Redis geo index, and the nearest drivers are found in memory with geosearch."),
+                ("Real-time in a separate service", "Chat holds WebSocket connections open for a long time. Because that load lives in its own service, hundreds of concurrent connections don’t slow down the order and payment path."),
             ],
         },
         "techjobs": {
@@ -623,5 +680,74 @@ CONTENT = {
             ],
             "keywords": ["system design", "system design in Uzbek", "operating system", "virtual memory", "processes and threads", "computer architecture in Uzbek", "Dinmuhammad Qosimov"],
         },
+    },
+
+    "resume": {
+        "headline": "Full-stack developer · Node.js · NestJS · TypeScript · React · Next.js",
+        "summary": "Full-stack developer with a focus on the backend. I build production systems in NestJS, Node.js, and TypeScript that hold up under load: microservices (gRPC, RabbitMQ), real-time applications (WebSocket), AI integrations, and payment systems (Payme, Click, Binance Pay). On the frontend, I build admin panels, customer portals, and websites with React and Next.js. I deploy and maintain applications on AWS, DigitalOcean, and VPS servers. I’m passionate about system design and write courses on it in Uzbek.",
+        "experience": [
+            {
+                "role": "Full-stack developer (backend focus)",
+                "company": "Devline",
+                "period": "Oct 2025 – present",
+                "items": [
+                    "Building and shipping production backend services with a microservice architecture in NestJS and TypeScript.",
+                    "Real-time features built on WebSocket, handling hundreds of concurrent connections.",
+                    "Inter-service communication via gRPC and RabbitMQ; state, caching, and geo search in Redis.",
+                    "Third-party integrations: payments (Payme), SMS (Eskiz), and AI APIs (OpenAI, Claude).",
+                    "Frontend: admin panels, customer portals, and websites in Next.js and React.",
+                    "Deploying and maintaining applications on AWS and DigitalOcean; fully documenting REST APIs with Swagger.",
+                ],
+            },
+        ],
+        "education": [
+            {
+                "title": "System Design course",
+                "place": "42.uz",
+                "period": "Completed",
+                "text": "Mentor: Azimjon Pulatov (Google SWE). In-depth, hands-on knowledge of complex, scalable systems: distributed systems, caching, load balancing, and sharding.",
+            },
+            {
+                "title": "Full-stack development",
+                "place": "Najot Ta’lim",
+                "period": "Jan – Dec 2025",
+                "text": "An intensive, project-based program covering Node.js, React.js, and modern web technologies.",
+            },
+        ],
+        "languages": [("Uzbek", "native"), ("Tajik", "fluent (C2)"), ("Russian", "conversational (B1)")],
+        "soft": [
+            "Systematic analysis and problem solving",
+            "Delivering results on tight deadlines",
+            "Adaptable, collaborative teamwork",
+            "Learning new technologies quickly and independently",
+            "Code review and technical documentation",
+        ],
+        "more": [
+            {
+                "name": "X → Telegram AI news pipeline",
+                "text": "An automated pipeline that pulls posts from selected X (Twitter) finance accounts, translates them with OpenAI, and publishes them to a Telegram channel. The schedule, daily volume, sources, intervals, prompts, and admins are all configured through the bot.",
+                "stack": ["Node.js", "OpenAI API", "Telegram Bot API"],
+            },
+            {
+                "name": "Learning center ERP",
+                "text": "A complete learning platform with teacher and student roles: lessons as documents and videos, delivered through a protected player. A protection layer keeps videos from being downloaded with browser extensions and other common methods.",
+                "stack": ["NestJS", "React", "PostgreSQL"],
+            },
+            {
+                "name": "Nasiya App",
+                "text": "The backend of a mobile app that helps merchants in Uzbekistan manage nasiya (installment) sales and payments.",
+                "stack": ["NestJS", "PostgreSQL"],
+            },
+            {
+                "name": "Medigo (AI, healthcare)",
+                "text": "A chatbot built on the OpenAI API that gives patients initial guidance and quick answers, automating the handling of medical inquiries.",
+                "stack": ["NestJS", "OpenAI API"],
+            },
+            {
+                "name": "Distriblink (Telegram bot)",
+                "text": "A multilingual Telegram bot connecting dealers and distributors, with Payme payments.",
+                "stack": ["Node.js", "Telegraf", "Payme"],
+            },
+        ],
     },
 }

@@ -18,13 +18,13 @@ No dependencies (standard library only), no tests, no linter. The script prints 
 
 The site is generated, and **the generated output is committed** (GitHub Pages serves the repo root as-is):
 
-- `data.py` — all content: `SITE` (name, URLs, contact handles, SEO `keywords`, search-console verification codes), `SERVICES`, `SUPPORT`, `SKILLS`/`SKILL_LEVELS` (the `/konikmalar/` page; also feeds `Person.knowsAbout`), `FAQ`, `PROJECTS`, `POSTS`.
-- `build.py` — renders `data.py` into HTML with f-strings. `page()` is the shared layout (head/meta/OG tags, nav, footer, theme toggle, and the "nudge" contact popup JS); `build_index`, `build_project`, `build_blog_index`, `build_post`, `build_404` produce page bodies.
+- `data.py` — all content: `SITE` (name, URLs, contact handles, SEO `keywords`, search-console verification codes), `SERVICES`, `SUPPORT`, `SKILLS`/`SKILL_LEVELS` (the `/konikmalar/` page; also feeds `Person.knowsAbout`), `FAQ`, `PROJECTS`, `POSTS`, `RESUME` (the `/rezyume/` page: experience, education, languages, and `more` — projects that have no page of their own; it also lists every entry of `PROJECTS` and feeds `Person.worksFor`/`alumniOf`).
+- `build.py` — renders `data.py` into HTML with f-strings. `page()` is the shared layout (head/meta/OG tags, nav, footer, theme toggle, and the "nudge" contact popup JS); `build_index`, `build_project`, `build_skills`, `build_resume`, `build_blog_index`, `build_post`, `build_404` produce page bodies.
 - `i18n/` — translations. `uz.py` holds the Uzbek interface strings (`UI`); `ru.py`, `en.py`, `tg.py` each hold the same `UI` keys plus `CONTENT`, a translation of `data.py` keyed by position (services, skills, FAQ) or slug (projects, posts). `i18n/__init__.py` merges `CONTENT` onto a copy of `data.py`; a missing or structurally different piece (other list lengths) falls back to Uzbek and `build.py` prints an `ogohlantirish:` line. `build.py` renders every language with the same functions: `use(lang)` rebinds the globals (`SITE`, `PROJECTS`, `T`...), `L(path)` adds the language prefix to internal links, `t(key)` formats a UI string.
 - `style.css` — the only hand-written stylesheet. `build.py` minifies it into `style.min.css`, which is what pages link.
 
 Generated files — **never edit by hand**; change `data.py`/`build.py`/`style.css` and rebuild, then commit source and output together:
-`index.html`, `404.html`, `konikmalar/index.html`, `loyihalar/<slug>/index.html`, `blog/index.html`, `blog/<slug>/index.html`, the same tree under `ru/`, `en/`, `tg/`, `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, `style.min.css`.
+`index.html`, `404.html`, `konikmalar/index.html`, `rezyume/index.html`, `loyihalar/<slug>/index.html`, `blog/index.html`, `blog/<slug>/index.html`, the same tree under `ru/`, `en/`, `tg/`, `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, `style.min.css`.
 
 When you add or change Uzbek content in `data.py` or a string in `i18n/uz.py`, add the same change to `ru.py`, `en.py` and `tg.py` (same list lengths and order), then rebuild and make sure no `ogohlantirish:` lines are printed. In translations keep `{placeholders}` and the HTML tags (`<b>` in project summaries, `<strong>`/`<a>` in `hero_lead`/`skills_where`). The blog courses themselves are Uzbek-only; translated post pages say so (`course_lang_note`).
 
@@ -41,4 +41,5 @@ Things to know when editing content:
 - Blog "posts" are summary pages; each links out via `url` to a separate course site hosted elsewhere under the same GitHub Pages account.
 - If `SITE["whatsapp"]` is empty, WhatsApp buttons fall back to GitHub (`second_contact()`).
 - Renaming or removing a slug leaves the old generated directory behind — delete it manually.
+- The resume PDFs in `assets/rezyume/` (one per language, linked from the "download PDF" button) are printed from the built `/rezyume/` pages with the `@media print` rules in `style.css`. `build.py` does not produce them: after changing anything the resume shows (`RESUME`, `PROJECTS`, `SKILLS`, contacts, print CSS), run `python3 build.py && node tools/rezyume-pdf.js` (needs Node + Playwright) and commit the PDFs. The WhatsApp number is shown as text only in print (`.print-only`); on screen it is just a link.
 - Image variants in `assets/` (`-480`/`-760` JPG+WebP, `avatar-96.webp`) are pre-generated and committed; `build.py` does not produce them.

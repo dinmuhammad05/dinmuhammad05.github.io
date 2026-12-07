@@ -27,14 +27,23 @@
 - **To‘lov tizimlari** — Qaysi bozorda sotsangiz ham — mahalliy, xalqaro yoki kripto to‘lovni ulash. (O‘zbekiston: Payme, Click, Uzum; Rossiya: Pay4Game; Yevropa va global: Paddle; Kripto: Binance Pay; Obunalar, webhook’lar va qaytarishlar)
 - **Loyihani qo‘llab-quvvatlash** — Ishga tushirish — yo‘lning yarmi. Tizim ishlab turishi, xatolar tez tuzatilishi va biznes o‘sishi bilan birga o‘zgarishi uchun loyihani keyin ham yuritaman. (Monitoring, loglar va xatolarni tez tuzatish; Yangi imkoniyatlar va o‘zgarishlar; Server, deploy, SSL va zaxira nusxalar; Kutubxona va xavfsizlik yangilanishlari; Ko‘chirish: yangi serverga yoki bulutga; Boshqa jamoa yozgan loyihani qabul qilib olish)
 
+## Rezyume (https://dinmuhammad.uz/rezyume/)
+
+Backendga urg‘u bergan full-stack dasturchi. NestJS, Node.js va TypeScript’da yuklamaga chidamli, ishlab turgan tizimlar quraman: mikroservislar (gRPC, RabbitMQ), real-vaqt ilovalar (WebSocket), AI integratsiyalari va to‘lov tizimlari (Payme, Click, Binance Pay). Frontend tomonda React va Next.js’da admin panellar, kabinetlar va saytlar qilaman. Ilovalarni AWS, DigitalOcean va VPS’larda joylab, yuritaman. Tizim dizayniga qiziqaman va shu mavzuda o‘zbek tilida kurslar yozaman.
+
+- **Full-stack dasturchi (backendga urg‘u), Devline** (2025-yil oktyabr — hozirgacha): NestJS va TypeScript’da mikroservis arxitekturali, ishlab turgan backend servislarni qurish va yetkazish. WebSocket asosida real-vaqt imkoniyatlar — bir vaqtda yuzlab ulanish bilan. Servislararo aloqa — gRPC va RabbitMQ; holat, kesh va geo-qidiruv — Redis’da. Tashqi xizmatlar integratsiyasi: to‘lov (Payme), SMS (Eskiz) va AI API’lar (OpenAI, Claude). Frontend: Next.js va React’da admin panellar, mijoz kabinetlari va veb-saytlar. Ilovalarni AWS va DigitalOcean’da joylash va yuritish; REST API’larni Swagger bilan to‘liq hujjatlashtirish.
+- **System Design kursi, 42.uz** (Tugatilgan): Mentor: Azimjon Pulatov (Google SWE). Murakkab va masshtablanadigan tizimlar bo‘yicha chuqur amaliy bilim: taqsimlangan tizimlar, keshlash, yuklamani taqsimlash va sharding.
+- **Full Stack dasturlash, Najot Ta’lim** (2025-yil yanvar — dekabr): Node.js, React.js va zamonaviy veb-texnologiyalar bo‘yicha jadal, loyihaga asoslangan dastur.
+- **Tillar**: O‘zbek tili — ona tili, Tojik tili — erkin (C2), Rus tili — suhbat darajasi (B1)
+
 ## Ko‘nikmalar (https://dinmuhammad.uz/konikmalar/)
 
-- **Backend**: TypeScript, Node.js, NestJS, Express, Fastify, Koa.js, REST API, GraphQL, gRPC, WebSocket · Socket.IO, Swagger / OpenAPI, BullMQ navbatlari, Mikroservislar, Modulli monolit, Clean Architecture
+- **Backend**: TypeScript, Node.js, NestJS, Express, Fastify, Koa.js, REST API, GraphQL, gRPC, WebSocket · Socket.IO, Swagger / OpenAPI, BullMQ navbatlari, RabbitMQ, Mikroservislar, Modulli monolit, Clean Architecture
 - **Ma’lumotlar bazasi**: PostgreSQL, Prisma, TypeORM, Redis, MongoDB, Mongoose, MySQL, Sequelize
 - **Frontend**: React, Next.js (App Router), Vite, Tailwind CSS, shadcn/ui, MUI, Ant Design, TanStack Query, Zustand, Redux, i18n
 - **Sun’iy intellekt va integratsiyalar**: Claude API, OpenAI API, Google Gemini, LangChain, RAG, Prompt engineering, Tool-use / structured output, Telegram Bot API, Eskiz SMS, Google / Apple / LinkedIn OAuth, S3 / R2 / MinIO
 - **To‘lov tizimlari**: Payme, Click, Uzum Bank, Octobank, Pay4Game, Paddle, Binance Pay
-- **Infratuzilma va DevOps**: Docker · docker-compose, Nginx, PM2, VPS (Ubuntu), GitHub Actions · CI/CD, Git, SSL · zaxira nusxalar, Loglash va monitoring, k6 yuklama testlari, Postman
+- **Infratuzilma va DevOps**: Docker · docker-compose, Nginx, PM2, VPS (Ubuntu), AWS, DigitalOcean, GitHub Actions · CI/CD, Git, SSL · zaxira nusxalar, Loglash va monitoring, k6 yuklama testlari, Postman
 - **Muhandislik va xavfsizlik**: Tizim dizayni (System Design), Texnik topshiriq va hujjatlashtirish, Ko‘p tashkilotli (multi-tenant) SaaS, JWT rotatsiyasi · RBAC, Shifrlash · rate limit, Taqsimlangan tizimlar (o‘rganyapman), AI-agentli ilovalar (o‘rganyapman)
 
 ## Loyihalar
@@ -118,6 +127,44 @@ Texnologiyalar: NestJS 11, TypeORM, PostgreSQL, Redis · BullMQ, Cloudflare R2, 
 - CTR rejimi — audio uchun: Kontent AES-CTR bilan shifrlangan: bu faylning istalgan joyidan o‘qish imkonini beradi. Foydalanuvchi audio’ni o‘rtasiga sursa, butun faylni ochish shart emas.
 - Fayllar API dan o‘tmaydi: Yuklash ham, yuklab olish ham presigned URL orqali to‘g‘ridan-to‘g‘ri R2 bilan. Server faqat kalitlar va ruxsatlar bilan ishlaydi — katta fayllar uning xotirasini band qilmaydi. R2 tanlovi ham shu bilan bog‘liq: chiqish trafigi bepul.
 - Muddatli oflayn litsenziya: Oflayn kalit 30 kunlik. Obuna yoki huquq tugasa, qurilma keyingi ulanishda kalitni yangilay olmaydi — fayl o‘chirilmasa ham foydasiz bo‘ladi.
+
+- [Smart Taxi — taksi chaqirish platformasi](https://dinmuhammad.uz/loyihalar/smart-taxi/): Ishlab turgan taksi chaqirish platformasining backend qismi: gRPC mikroservislari, haydovchilarni real vaqtda kuzatish, ilova ichidagi chat va Payme orqali to‘lov.
+
+### Smart Taxi — taksi chaqirish platformasi
+
+Rol: Backend dasturchi · Devline jamoasida
+Texnologiyalar: NestJS, gRPC, RabbitMQ, Redis, WebSocket, Payme, Nginx
+
+**Muammo.** Taksi platformasida hamma narsa bir vaqtda sodir bo‘ladi: yo‘lovchi buyurtma beradi, eng yaqin bo‘sh haydovchini soniyalar ichida topish kerak, haydovchi xaritada jonli ko‘rinishi, ikkalasi yozisha olishi va safar oxirida to‘lov o‘tishi kerak. Bitta katta ilovada bir joy sekinlashsa, hammasi sekinlashadi — shuning uchun tizim vazifalar bo‘yicha alohida servislarga bo‘lingan.
+
+**Mening rolim.** Devline jamoasida backend dasturchi sifatida ishladim: gRPC mikroservislari, haydovchilarni real vaqtda kuzatish, ilova ichidagi chat, servislararo hodisalar hamda Payme, xarita va SMS integratsiyalari.
+
+**Buyurtma va haydovchi:**
+- Haydovchi joylashuvi real vaqtda yangilanadi va Redis geo-indeksida saqlanadi
+- Buyurtma kelganda eng yaqin haydovchilar Redis geosearch orqali topiladi
+- Xarita va marshrutlar — ochiq manbali xarita xizmatlari asosida
+
+**Real-vaqt aloqa:**
+- Yo‘lovchi va haydovchi o‘rtasida ilova ichidagi chat — WebSocket orqali
+- Haydovchi harakati yo‘lovchi ekranida jonli ko‘rinadi
+- Bir vaqtda yuzlab ulanish
+
+**Integratsiyalar:**
+- Payme orqali to‘lov
+- Eskiz orqali SMS xabarlar
+- REST API Swagger bilan to‘liq hujjatlashtirilgan
+
+**Arxitektura:**
+- Mijozlar: Yo‘lovchi ilovasi, Haydovchi ilovasi, Admin panel
+- Kirish: Nginx, API gateway
+- Servislar (gRPC): Auth, Core, Matching, Chat, To‘lov, Bildirishnoma, Tasdiqlash
+- Hodisalar va holat: RabbitMQ, Redis (geo, kesh, holat)
+- Tashqi: Payme, Eskiz SMS, Ochiq manbali xaritalar
+
+**Muhim qarorlar:**
+- Sinxron chaqiruv — gRPC, hodisa — RabbitMQ: Javobi darhol kerak bo‘lgan so‘rovlar servislar orasida gRPC orqali boradi: qat’iy shartnoma va tez ikkilik format. Javob kutish shart bo‘lmagan ishlar esa RabbitMQ orqali hodisa sifatida uzatiladi — bitta servis sekinlashsa ham qolganlari ishlayveradi.
+- Yaqin haydovchi — bazadan emas, Redis’dan: Haydovchilar joylashuvi uzluksiz o‘zgaradi. Uni asosiy bazaga yozib, har buyurtmada masofa bo‘yicha qidirish qimmat. Koordinatalar Redis geo-indeksida turadi, eng yaqin haydovchilar esa geosearch bilan xotiradan topiladi.
+- Real-vaqt qismi — alohida servis: Chat WebSocket ulanishlarini uzoq ushlab turadi. Bu yuk alohida servisda bo‘lgani uchun yuzlab bir vaqtdagi ulanish buyurtma va to‘lov yo‘lini sekinlashtirmaydi.
 
 - [TechJobs — ichki ERP va Telegram bot](https://dinmuhammad.uz/loyihalar/techjobs/): IT mutaxassislar va ish beruvchilarni bog‘laydigan platformaning ichki boshqaruv tizimi: ish beruvchilarni tekshirish, vakansiyalar moderatsiyasi, obunalar va to‘lovlar, statistika — va bularning hammasi bilan bog‘langan Telegram bot. Sayt: https://techjobs.uz
 

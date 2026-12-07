@@ -27,20 +27,30 @@
 - **To‘lov tizimlari** — Qaysi bozorda sotsangiz ham — mahalliy, xalqaro yoki kripto to‘lovni ulash. (O‘zbekiston: Payme, Click, Uzum; Rossiya: Pay4Game; Yevropa va global: Paddle; Kripto: Binance Pay; Obunalar, webhook’lar va qaytarishlar)
 - **Loyihani qo‘llab-quvvatlash** — Ishga tushirish — yo‘lning yarmi. Tizim ishlab turishi, xatolar tez tuzatilishi va biznes o‘sishi bilan birga o‘zgarishi uchun loyihani keyin ham yuritaman. (Monitoring, loglar va xatolarni tez tuzatish; Yangi imkoniyatlar va o‘zgarishlar; Server, deploy, SSL va zaxira nusxalar; Kutubxona va xavfsizlik yangilanishlari; Ko‘chirish: yangi serverga yoki bulutga; Boshqa jamoa yozgan loyihani qabul qilib olish)
 
+## Rezyume (https://dinmuhammad.uz/rezyume/)
+
+Backendga urg‘u bergan full-stack dasturchi. NestJS, Node.js va TypeScript’da yuklamaga chidamli, ishlab turgan tizimlar quraman: mikroservislar (gRPC, RabbitMQ), real-vaqt ilovalar (WebSocket), AI integratsiyalari va to‘lov tizimlari (Payme, Click, Binance Pay). Frontend tomonda React va Next.js’da admin panellar, kabinetlar va saytlar qilaman. Ilovalarni AWS, DigitalOcean va VPS’larda joylab, yuritaman. Tizim dizayniga qiziqaman va shu mavzuda o‘zbek tilida kurslar yozaman.
+
+- **Full-stack dasturchi (backendga urg‘u), Devline** (2025-yil oktyabr — hozirgacha): NestJS va TypeScript’da mikroservis arxitekturali, ishlab turgan backend servislarni qurish va yetkazish. WebSocket asosida real-vaqt imkoniyatlar — bir vaqtda yuzlab ulanish bilan. Servislararo aloqa — gRPC va RabbitMQ; holat, kesh va geo-qidiruv — Redis’da. Tashqi xizmatlar integratsiyasi: to‘lov (Payme), SMS (Eskiz) va AI API’lar (OpenAI, Claude). Frontend: Next.js va React’da admin panellar, mijoz kabinetlari va veb-saytlar. Ilovalarni AWS va DigitalOcean’da joylash va yuritish; REST API’larni Swagger bilan to‘liq hujjatlashtirish.
+- **System Design kursi, 42.uz** (Tugatilgan): Mentor: Azimjon Pulatov (Google SWE). Murakkab va masshtablanadigan tizimlar bo‘yicha chuqur amaliy bilim: taqsimlangan tizimlar, keshlash, yuklamani taqsimlash va sharding.
+- **Full Stack dasturlash, Najot Ta’lim** (2025-yil yanvar — dekabr): Node.js, React.js va zamonaviy veb-texnologiyalar bo‘yicha jadal, loyihaga asoslangan dastur.
+- **Tillar**: O‘zbek tili — ona tili, Tojik tili — erkin (C2), Rus tili — suhbat darajasi (B1)
+
 ## Ko‘nikmalar (https://dinmuhammad.uz/konikmalar/)
 
-- **Backend**: TypeScript, Node.js, NestJS, Express, Fastify, Koa.js, REST API, GraphQL, gRPC, WebSocket · Socket.IO, Swagger / OpenAPI, BullMQ navbatlari, Mikroservislar, Modulli monolit, Clean Architecture
+- **Backend**: TypeScript, Node.js, NestJS, Express, Fastify, Koa.js, REST API, GraphQL, gRPC, WebSocket · Socket.IO, Swagger / OpenAPI, BullMQ navbatlari, RabbitMQ, Mikroservislar, Modulli monolit, Clean Architecture
 - **Ma’lumotlar bazasi**: PostgreSQL, Prisma, TypeORM, Redis, MongoDB, Mongoose, MySQL, Sequelize
 - **Frontend**: React, Next.js (App Router), Vite, Tailwind CSS, shadcn/ui, MUI, Ant Design, TanStack Query, Zustand, Redux, i18n
 - **Sun’iy intellekt va integratsiyalar**: Claude API, OpenAI API, Google Gemini, LangChain, RAG, Prompt engineering, Tool-use / structured output, Telegram Bot API, Eskiz SMS, Google / Apple / LinkedIn OAuth, S3 / R2 / MinIO
 - **To‘lov tizimlari**: Payme, Click, Uzum Bank, Octobank, Pay4Game, Paddle, Binance Pay
-- **Infratuzilma va DevOps**: Docker · docker-compose, Nginx, PM2, VPS (Ubuntu), GitHub Actions · CI/CD, Git, SSL · zaxira nusxalar, Loglash va monitoring, k6 yuklama testlari, Postman
+- **Infratuzilma va DevOps**: Docker · docker-compose, Nginx, PM2, VPS (Ubuntu), AWS, DigitalOcean, GitHub Actions · CI/CD, Git, SSL · zaxira nusxalar, Loglash va monitoring, k6 yuklama testlari, Postman
 - **Muhandislik va xavfsizlik**: Tizim dizayni (System Design), Texnik topshiriq va hujjatlashtirish, Ko‘p tashkilotli (multi-tenant) SaaS, JWT rotatsiyasi · RBAC, Shifrlash · rate limit, Taqsimlangan tizimlar (o‘rganyapman), AI-agentli ilovalar (o‘rganyapman)
 
 ## Loyihalar
 
 - [Topkan — AI bilan nomzod tanlash](https://dinmuhammad.uz/loyihalar/topkan/): HR vakansiya yaratadi, tizim “smart-link” beradi, HR uni Telegram kanallarida ulashadi. Nomzodlar havola yoki bot orqali topshiradi, har bir rezyume esa vakansiya talablariga moslik bo‘yicha 0–100 ball bilan avtomatik baholanadi. Sayt: https://topkan.uz
 - [Falaq — audio va elektron kitoblar](https://dinmuhammad.uz/loyihalar/falaq/): Kitobni bir marta sotib olib, uni onlayn tinglash va o‘qish, hamda internetsiz ishlatish mumkin bo‘lgan platforma. Asosiy muhandislik vazifasi — kontentni himoyalash: fayllar shifrlangan, kalit qurilmaga bog‘langan.
+- [Smart Taxi — taksi chaqirish platformasi](https://dinmuhammad.uz/loyihalar/smart-taxi/): Ishlab turgan taksi chaqirish platformasining backend qismi: gRPC mikroservislari, haydovchilarni real vaqtda kuzatish, ilova ichidagi chat va Payme orqali to‘lov.
 - [TechJobs — ichki ERP va Telegram bot](https://dinmuhammad.uz/loyihalar/techjobs/): IT mutaxassislar va ish beruvchilarni bog‘laydigan platformaning ichki boshqaruv tizimi: ish beruvchilarni tekshirish, vakansiyalar moderatsiyasi, obunalar va to‘lovlar, statistika — va bularning hammasi bilan bog‘langan Telegram bot. Sayt: https://techjobs.uz
 - [Apteka CRM — dorixonalar uchun kassa va ombor](https://dinmuhammad.uz/loyihalar/apteka-crm/): Ko‘p dorixonali SaaS: kassa, ombor, hisobotlar va super-admin konsoli (obuna tugasa dorixona avtomatik bloklanadi).
 - [Almazpro — o‘yin valyutasi do‘koni](https://dinmuhammad.uz/loyihalar/almazpro/): Bigo Live foydalanuvchilari uchun almaz sotuvchi do‘kon. To‘lovdan so‘ng almazlar foydalanuvchi ID’siga avtomatik, provayder API orqali yetkaziladi. Sayt: https://almazpro.uz

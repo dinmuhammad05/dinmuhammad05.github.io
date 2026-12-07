@@ -22,15 +22,15 @@ E = html.escape
 # global nomlardan o'qiydi, shuning uchun har bir til uchun bir xil kod ishlaydi.
 LANG = DEFAULT
 T = {}
-SITE = SERVICES = SUPPORT = SKILL_LEVELS = SKILLS = FAQ = PROJECTS = POSTS = None
+SITE = SERVICES = SUPPORT = SKILL_LEVELS = SKILLS = FAQ = PROJECTS = POSTS = RESUME = None
 
 
 def use(lang):
-    global LANG, T, SITE, SERVICES, SUPPORT, SKILL_LEVELS, SKILLS, FAQ, PROJECTS, POSTS
+    global LANG, T, SITE, SERVICES, SUPPORT, SKILL_LEVELS, SKILLS, FAQ, PROJECTS, POSTS, RESUME
     LANG, T = lang, i18n.ui(lang)
     d = i18n.localized(lang)
     SITE, SERVICES, SUPPORT, SKILL_LEVELS = d["SITE"], d["SERVICES"], d["SUPPORT"], d["SKILL_LEVELS"]
-    SKILLS, FAQ, PROJECTS, POSTS = d["SKILLS"], d["FAQ"], d["PROJECTS"], d["POSTS"]
+    SKILLS, FAQ, PROJECTS, POSTS, RESUME = d["SKILLS"], d["FAQ"], d["PROJECTS"], d["POSTS"], d["RESUME"]
 
 
 def prefix(lang):
@@ -86,7 +86,9 @@ def person():
         "sameAs": [SITE["telegram_url"], SITE["telegram_channel_url"], SITE["github_url"], SITE["linkedin_url"]],
         "address": {"@type": "PostalAddress", "addressLocality": SITE["city"], "addressCountry": "UZ"},
         "nationality": {"@type": "Country", "name": SITE["country"]},
-        "knowsLanguage": ["uz", "ru", "en"],
+        "knowsLanguage": ["uz", "tg", "ru"],
+        "worksFor": [{"@type": "Organization", "name": x["company"]} for x in RESUME["experience"]],
+        "alumniOf": [{"@type": "EducationalOrganization", "name": x["place"]} for x in RESUME["education"]],
         "hasOccupation": {"@type": "Occupation", "name": SITE["role"],
                           "occupationLocation": {"@type": "Country", "name": SITE["country"]},
                           "skills": "NestJS, Node.js, TypeScript, Next.js, React, PostgreSQL, Redis, Docker"},
@@ -171,6 +173,7 @@ def page(title, description, body, path, og_image="/assets/og.png", schema="", k
         <a href="{L('/#loyihalar')}">{E(T['nav_projects'])}</a>
         <a class="hide-sm" href="{L('/konikmalar/')}">{E(T['nav_skills'])}</a>
         <a href="{L('/blog/')}">{E(T['nav_blog'])}</a>
+        <a class="hide-md" href="{L('/rezyume/')}">{E(T['nav_resume'])}</a>
         <a class="hide-sm" href="{L('/#aloqa')}">{E(T['nav_contact'])}</a>
       </nav>
       {lang_menu(path if translated else None)}
@@ -196,6 +199,7 @@ def page(title, description, body, path, og_image="/assets/og.png", schema="", k
     <span>© <span id="y">2026</span> {E(SITE['name'])}</span>
     <span class="foot-links">
       <a href="{L('/blog/')}">{E(T['nav_blog'])}</a>
+      <a href="{L('/rezyume/')}">{E(T['nav_resume'])}</a>
       <a href="{SITE['telegram_url']}" target="_blank" rel="noopener">Telegram</a>
       <a href="{SITE['telegram_channel_url']}" target="_blank" rel="noopener">{E(T['foot_channel'])}</a>
       <a href="{SITE['github_url']}" target="_blank" rel="noopener">GitHub</a>
@@ -502,7 +506,8 @@ def build_index():
                                   "url": SITE["url"] + L(f"/loyihalar/{p['slug']}/")} for p in PROJECTS]}))
 
 
-def contact():
+def contact(resume=True):
+    cv = f'<a class="btn" href="{L("/rezyume/")}">{E(T["nav_resume"])}</a>' if resume else ""
     return f"""    <section id="aloqa" class="wrap section contact">
       <div class="contact-card">
         <img src="/assets/avatar-96.webp" alt="" loading="lazy" decoding="async" width="72" height="72" />
@@ -513,9 +518,116 @@ def contact():
         <div class="cta">
           <a class="btn primary" href="{SITE['telegram_url']}" target="_blank" rel="noopener">{ICON_TG} {E(SITE['telegram'])}</a>
           {second_contact()}
+          {cv}
         </div>
       </div>
     </section>"""
+
+
+def pdf_path(lang=None):
+    """Rezyume PDF'i — tools/rezyume-pdf.js yaratadi (build.py emas)."""
+    return f"/assets/rezyume/Dinmuhammad_Qosimov_Resume_{LANG_SHORT[lang or LANG]}.pdf"
+
+
+def wa_number():
+    n = SITE.get("whatsapp", "")
+    return f"+{n[:3]} {n[3:5]} {n[5:8]} {n[8:10]} {n[10:]}" if len(n) == 12 else "+" + n
+
+
+def build_resume():
+    R = RESUME
+    # Aloqa: ekranda — havolalar; chop etilganda (PDF) — manzillar matn bo'lib ko'rinadi.
+    contacts = [("Telegram", SITE["telegram_url"], SITE["telegram"])]
+    if SITE.get("whatsapp"):
+        contacts.append(("WhatsApp", f"https://wa.me/{SITE['whatsapp']}", wa_number()))
+    contacts += [("GitHub", SITE["github_url"], SITE["github_url"].split("//")[1]),
+                 ("LinkedIn", SITE["linkedin_url"], "linkedin.com/in/" + SITE["linkedin_url"].rstrip("/").rsplit("/", 1)[-1])]
+    contacts_html = "".join(
+        f'<li><a href="{href}" target="_blank" rel="noopener">{label}<span class="print-only">: {E(text)}</span></a></li>'
+        for label, href, text in contacts)
+    jobs = "".join(
+        f'<div class="cv-item"><div class="cv-row"><h3>{E(x["role"])} · {E(x["company"])}</h3>'
+        f'<span class="cv-when">{E(x["period"])}</span></div><ul>'
+        + "".join(f"<li>{E(i)}</li>" for i in x["items"]) + "</ul></div>" for x in R["experience"])
+    projects = "".join(
+        f'<div class="cv-item"><div class="cv-row"><h3><a href="{L("/loyihalar/" + p["slug"] + "/")}">{E(p["title"])}</a></h3>'
+        f'<span class="cv-when">{E(p["role"])}</span></div><p>{p["summary"]}</p>'
+        f'<p class="cv-tech">{E(" · ".join(p["stack"]))}</p></div>' for p in PROJECTS)
+    more = "".join(
+        f'<div class="cv-item"><h3>{E(x["name"])}</h3><p>{E(x["text"])}</p>'
+        f'<p class="cv-tech">{E(" · ".join(x["stack"]))}</p></div>' for x in R["more"])
+    skills = "".join(
+        f'<div class="cv-skill"><b>{E(g["title"])}</b><span>{E(", ".join(n for n, lvl in g["items"] if lvl != "learn"))}</span></div>'
+        for g in SKILLS)
+    edu = "".join(
+        f'<div class="cv-item"><div class="cv-row"><h3>{E(x["title"])} · {E(x["place"])}</h3>'
+        f'<span class="cv-when">{E(x["period"])}</span></div><p>{E(x["text"])}</p></div>' for x in R["education"])
+    langs = "".join(f"<li><b>{E(n)}</b> — {E(lvl)}</li>" for n, lvl in R["languages"])
+    soft = "".join(f"<li>{E(x)}</li>" for x in R["soft"])
+    body = f"""  <main>
+    <article class="wrap detail resume">
+      <a class="back" href="{L('/')}">← {E(T['home'])}</a>
+      <header class="detail-head">
+        <p class="eyebrow">{E(T['nav_resume'])}</p>
+        <h1>{E(SITE['full_name'])}</h1>
+        <p class="cv-headline">{E(R['headline'])}</p>
+        <p class="who">{E(SITE['city'])}, {E(SITE['country'])}</p>
+        <ul class="cv-contacts">{contacts_html}</ul>
+        <div class="cta no-print">
+          <a class="btn primary" href="{pdf_path()}" download>{E(T['resume_pdf'])} ↓</a>
+          <a class="btn" href="{SITE['telegram_url']}" target="_blank" rel="noopener">{ICON_TG} {E(T['cta_telegram'])}</a>
+        </div>
+      </header>
+
+      <section class="block">
+        <h2>{E(T['resume_h_summary'])}</h2>
+        <p>{E(R['summary'])}</p>
+      </section>
+
+      <section class="block">
+        <h2>{E(T['resume_h_experience'])}</h2>
+        {jobs}
+      </section>
+
+      <section class="block">
+        <h2>{E(T['resume_h_projects'])}</h2>
+        {projects}
+      </section>
+
+      <section class="block">
+        <h2>{E(T['resume_h_more'])}</h2>
+        {more}
+      </section>
+
+      <section class="block">
+        <h2>{E(T['resume_h_skills'])}</h2>
+        <div class="cv-skills">{skills}</div>
+      </section>
+
+      <section class="block">
+        <h2>{E(T['resume_h_education'])}</h2>
+        {edu}
+      </section>
+
+      <section class="block cv-two">
+        <div>
+          <h2>{E(T['resume_h_languages'])}</h2>
+          <ul class="cv-list">{langs}</ul>
+        </div>
+        <div>
+          <h2>{E(T['resume_h_soft'])}</h2>
+          <ul class="cv-list">{soft}</ul>
+        </div>
+      </section>
+    </article>
+{contact(resume=False)}
+  </main>
+"""
+    return page(t("resume_title"), t("resume_desc"), body, "/rezyume/",
+                keywords=[SITE["full_name"]] + T["resume_keywords"] + SITE["keywords"][:8],
+                schema=ld({"@type": "ProfilePage", "url": SITE["url"] + L("/rezyume/"), "inLanguage": LANG,
+                           "name": t("resume_title"), "mainEntity": {"@id": PERSON_ID}},
+                          person(), breadcrumbs((T["home"], "/"), (T["nav_resume"], "/rezyume/"))))
 
 
 def build_project(i, p):
@@ -716,6 +828,12 @@ def build_llms(full=False):
             "## Xizmatlar", ""]
     for x in SERVICES + [SUPPORT]:
         out.append(f"- **{x['title']}** — {x['text']} ({'; '.join(x['items'])})")
+    out += ["", f"## Rezyume ({u}/rezyume/)", "", RESUME["summary"], ""]
+    for x in RESUME["experience"]:
+        out.append(f"- **{x['role']}, {x['company']}** ({x['period']}): " + " ".join(x["items"]))
+    for x in RESUME["education"]:
+        out.append(f"- **{x['title']}, {x['place']}** ({x['period']}): {x['text']}")
+    out.append("- **Tillar**: " + ", ".join(f"{n} — {lvl}" for n, lvl in RESUME["languages"]))
     out += ["", f"## Ko‘nikmalar ({u}/konikmalar/)", ""]
     for g in SKILLS:
         out.append(f"- **{g['title']}**: " + ", ".join(
@@ -755,10 +873,11 @@ def build_lang():
     for i, p in enumerate(PROJECTS):
         write(out(f"loyihalar/{p['slug']}/index.html"), build_project(i, p))
     write(out("konikmalar/index.html"), build_skills())
+    write(out("rezyume/index.html"), build_resume())
     write(out("blog/index.html"), build_blog_index())
     for i, post in enumerate(POSTS):
         write(out(f"blog/{post['slug']}/index.html"), build_post(i, post))
-    return ["/", "/konikmalar/", "/blog/"] + [f"/loyihalar/{p['slug']}/" for p in PROJECTS] + [f"/blog/{p['slug']}/" for p in POSTS]
+    return ["/", "/konikmalar/", "/rezyume/", "/blog/"] + [f"/loyihalar/{p['slug']}/" for p in PROJECTS] + [f"/blog/{p['slug']}/" for p in POSTS]
 
 
 def sitemap(paths):

@@ -106,6 +106,21 @@ UI = {
     "nf_text": "Havola eskirgan yoki xato yozilgan bo‘lishi mumkin.",
     "nf_home": "Bosh sahifaga",
 
+    # Rezyume sahifasi
+    "nav_resume": "Rezyume",
+    "resume_title": "Rezyume — {name}, {role}",
+    "resume_desc": "{name} rezyumesi: full-stack dasturchi (NestJS, Node.js, TypeScript, React, Next.js). Ish tajribasi, loyihalar, ko‘nikmalar, ta’lim va tillar.",
+    "resume_keywords": ["dasturchi rezyumesi", "full-stack dasturchi rezyume", "backend dasturchi CV"],
+    "resume_pdf": "PDF yuklab olish",
+    "resume_h_summary": "Qisqacha",
+    "resume_h_experience": "Ish tajribasi",
+    "resume_h_projects": "Asosiy loyihalar",
+    "resume_h_more": "Boshqa loyihalar",
+    "resume_h_skills": "Texnik ko‘nikmalar",
+    "resume_h_education": "Ta’lim va kurslar",
+    "resume_h_languages": "Tillar",
+    "resume_h_soft": "Shaxsiy sifatlar",
+
     # schema.org (Person)
     "person_desc": "{name} — O‘zbekistonlik full-stack dasturchi. Biznes uchun tizimlar quradi: CRM, hisob-kitob va ombor, to‘lov qabul qilish, Telegram botlar, veb-ilovalar; ishga tushirishdan keyin qo‘llab-quvvatlaydi. O‘zbek tilida bepul dasturlash darsliklari muallifi.",
     "person_knows": ["Full-stack dasturlash", "Biznesni avtomatlashtirish", "CRM", "ERP", "SaaS", "JavaScript"],

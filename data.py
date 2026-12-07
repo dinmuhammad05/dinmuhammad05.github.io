@@ -93,6 +93,7 @@ SKILLS = [
             ("TypeScript", "core"), ("Node.js", "core"), ("NestJS", "core"), ("Express", "core"),
             ("Fastify", "use"), ("Koa.js", "use"), ("REST API", "core"), ("GraphQL", "use"), ("gRPC", "use"),
             ("WebSocket · Socket.IO", "use"), ("Swagger / OpenAPI", "core"), ("BullMQ navbatlari", "core"),
+            ("RabbitMQ", "use"),
             ("Mikroservislar", "use"), ("Modulli monolit", "core"), ("Clean Architecture", "core"),
         ],
     },
@@ -136,6 +137,7 @@ SKILLS = [
         "text": "Kod serverga chiqishi, ishlab turishi va o‘lchanishi — deploydan monitoringgacha.",
         "items": [
             ("Docker · docker-compose", "core"), ("Nginx", "core"), ("PM2", "core"), ("VPS (Ubuntu)", "core"),
+            ("AWS", "use"), ("DigitalOcean", "use"),
             ("GitHub Actions · CI/CD", "core"), ("Git", "core"), ("SSL · zaxira nusxalar", "use"),
             ("Loglash va monitoring", "use"), ("k6 yuklama testlari", "use"), ("Postman", "core"),
         ],
@@ -267,6 +269,55 @@ PROJECTS = [
             ("CTR rejimi — audio uchun", "Kontent AES-CTR bilan shifrlangan: bu faylning istalgan joyidan o‘qish imkonini beradi. Foydalanuvchi audio’ni o‘rtasiga sursa, butun faylni ochish shart emas."),
             ("Fayllar API dan o‘tmaydi", "Yuklash ham, yuklab olish ham presigned URL orqali to‘g‘ridan-to‘g‘ri R2 bilan. Server faqat kalitlar va ruxsatlar bilan ishlaydi — katta fayllar uning xotirasini band qilmaydi. R2 tanlovi ham shu bilan bog‘liq: chiqish trafigi bepul."),
             ("Muddatli oflayn litsenziya", "Oflayn kalit 30 kunlik. Obuna yoki huquq tugasa, qurilma keyingi ulanishda kalitni yangilay olmaydi — fayl o‘chirilmasa ham foydasiz bo‘ladi."),
+        ],
+    },
+    {
+        "slug": "smart-taxi",
+        "tag": "Mikroservislar · Real-vaqt",
+        "title": "Smart Taxi — taksi chaqirish platformasi",
+        "name": "Smart Taxi",
+        "site": None,
+        "site_label": "Devline",
+        "role": "Backend dasturchi · Devline jamoasida",
+        "summary": "Ishlab turgan taksi chaqirish platformasining backend qismi: <b>gRPC mikroservislari</b>, haydovchilarni real vaqtda kuzatish, ilova ichidagi chat va Payme orqali to‘lov.",
+        "points": [
+            "gRPC mikroservislari, hodisalar RabbitMQ orqali",
+            "Haydovchilarni real vaqtda kuzatish — Redis geosearch",
+            "Ilova ichidagi chat — WebSocket",
+            "Payme, ochiq manbali xaritalar va Eskiz SMS integratsiyasi",
+        ],
+        "stack": ["NestJS", "gRPC", "RabbitMQ", "Redis", "WebSocket", "Payme", "Nginx"],
+        "featured": False,
+        "problem": "Taksi platformasida hamma narsa bir vaqtda sodir bo‘ladi: yo‘lovchi buyurtma beradi, eng yaqin bo‘sh haydovchini soniyalar ichida topish kerak, haydovchi xaritada jonli ko‘rinishi, ikkalasi yozisha olishi va safar oxirida to‘lov o‘tishi kerak. Bitta katta ilovada bir joy sekinlashsa, hammasi sekinlashadi — shuning uchun tizim vazifalar bo‘yicha alohida servislarga bo‘lingan.",
+        "my_role": "Devline jamoasida backend dasturchi sifatida ishladim: gRPC mikroservislari, haydovchilarni real vaqtda kuzatish, ilova ichidagi chat, servislararo hodisalar hamda Payme, xarita va SMS integratsiyalari.",
+        "features": [
+            ("Buyurtma va haydovchi", [
+                "Haydovchi joylashuvi real vaqtda yangilanadi va Redis geo-indeksida saqlanadi",
+                "Buyurtma kelganda eng yaqin haydovchilar Redis geosearch orqali topiladi",
+                "Xarita va marshrutlar — ochiq manbali xarita xizmatlari asosida",
+            ]),
+            ("Real-vaqt aloqa", [
+                "Yo‘lovchi va haydovchi o‘rtasida ilova ichidagi chat — WebSocket orqali",
+                "Haydovchi harakati yo‘lovchi ekranida jonli ko‘rinadi",
+                "Bir vaqtda yuzlab ulanish",
+            ]),
+            ("Integratsiyalar", [
+                "Payme orqali to‘lov",
+                "Eskiz orqali SMS xabarlar",
+                "REST API Swagger bilan to‘liq hujjatlashtirilgan",
+            ]),
+        ],
+        "arch": [
+            ("Mijozlar", ["Yo‘lovchi ilovasi", "Haydovchi ilovasi", "Admin panel"]),
+            ("Kirish", ["Nginx", "API gateway"]),
+            ("Servislar (gRPC)", ["Auth", "Core", "Matching", "Chat", "To‘lov", "Bildirishnoma", "Tasdiqlash"]),
+            ("Hodisalar va holat", ["RabbitMQ", "Redis (geo, kesh, holat)"]),
+            ("Tashqi", ["Payme", "Eskiz SMS", "Ochiq manbali xaritalar"]),
+        ],
+        "decisions": [
+            ("Sinxron chaqiruv — gRPC, hodisa — RabbitMQ", "Javobi darhol kerak bo‘lgan so‘rovlar servislar orasida gRPC orqali boradi: qat’iy shartnoma va tez ikkilik format. Javob kutish shart bo‘lmagan ishlar esa RabbitMQ orqali hodisa sifatida uzatiladi — bitta servis sekinlashsa ham qolganlari ishlayveradi."),
+            ("Yaqin haydovchi — bazadan emas, Redis’dan", "Haydovchilar joylashuvi uzluksiz o‘zgaradi. Uni asosiy bazaga yozib, har buyurtmada masofa bo‘yicha qidirish qimmat. Koordinatalar Redis geo-indeksida turadi, eng yaqin haydovchilar esa geosearch bilan xotiradan topiladi."),
+            ("Real-vaqt qismi — alohida servis", "Chat WebSocket ulanishlarini uzoq ushlab turadi. Bu yuk alohida servisda bo‘lgani uchun yuzlab bir vaqtdagi ulanish buyurtma va to‘lov yo‘lini sekinlashtirmaydi."),
         ],
     },
     {
@@ -631,3 +682,74 @@ POSTS = [
         ],
     },
 ]
+
+# Rezyume sahifasi (/rezyume/). Loyihalar PROJECTS dan olinadi; "more" — alohida sahifasi yo'q loyihalar.
+# Sahifa o'zgarsa, PDF'larni qayta yarating: node tools/rezyume-pdf.js
+RESUME = {
+    "headline": "Full-stack dasturchi · Node.js · NestJS · TypeScript · React · Next.js",
+    "summary": "Backendga urg‘u bergan full-stack dasturchi. NestJS, Node.js va TypeScript’da yuklamaga chidamli, ishlab turgan tizimlar quraman: mikroservislar (gRPC, RabbitMQ), real-vaqt ilovalar (WebSocket), AI integratsiyalari va to‘lov tizimlari (Payme, Click, Binance Pay). Frontend tomonda React va Next.js’da admin panellar, kabinetlar va saytlar qilaman. Ilovalarni AWS, DigitalOcean va VPS’larda joylab, yuritaman. Tizim dizayniga qiziqaman va shu mavzuda o‘zbek tilida kurslar yozaman.",
+    "experience": [
+        {
+            "role": "Full-stack dasturchi (backendga urg‘u)",
+            "company": "Devline",
+            "period": "2025-yil oktyabr — hozirgacha",
+            "items": [
+                "NestJS va TypeScript’da mikroservis arxitekturali, ishlab turgan backend servislarni qurish va yetkazish.",
+                "WebSocket asosida real-vaqt imkoniyatlar — bir vaqtda yuzlab ulanish bilan.",
+                "Servislararo aloqa — gRPC va RabbitMQ; holat, kesh va geo-qidiruv — Redis’da.",
+                "Tashqi xizmatlar integratsiyasi: to‘lov (Payme), SMS (Eskiz) va AI API’lar (OpenAI, Claude).",
+                "Frontend: Next.js va React’da admin panellar, mijoz kabinetlari va veb-saytlar.",
+                "Ilovalarni AWS va DigitalOcean’da joylash va yuritish; REST API’larni Swagger bilan to‘liq hujjatlashtirish.",
+            ],
+        },
+    ],
+    "education": [
+        {
+            "title": "System Design kursi",
+            "place": "42.uz",
+            "period": "Tugatilgan",
+            "text": "Mentor: Azimjon Pulatov (Google SWE). Murakkab va masshtablanadigan tizimlar bo‘yicha chuqur amaliy bilim: taqsimlangan tizimlar, keshlash, yuklamani taqsimlash va sharding.",
+        },
+        {
+            "title": "Full Stack dasturlash",
+            "place": "Najot Ta’lim",
+            "period": "2025-yil yanvar — dekabr",
+            "text": "Node.js, React.js va zamonaviy veb-texnologiyalar bo‘yicha jadal, loyihaga asoslangan dastur.",
+        },
+    ],
+    "languages": [("O‘zbek tili", "ona tili"), ("Tojik tili", "erkin (C2)"), ("Rus tili", "suhbat darajasi (B1)")],
+    "soft": [
+        "Tizimli tahlil va muammoni hal qilish",
+        "Qisqa muddatlarda natija berish",
+        "Jamoada moslashuvchan, hamkorlikda ishlash",
+        "Yangi texnologiyalarni tez va mustaqil o‘rganish",
+        "Kod tekshiruvi (code review) va texnik hujjatlar",
+    ],
+    "more": [
+        {
+            "name": "X → Telegram AI yangiliklar quvuri",
+            "text": "Tanlangan X (Twitter) moliya akkauntlaridan postlarni olib, OpenAI bilan tarjima qilib, Telegram kanalga joylaydigan avtomatik quvur. Jadval, kunlik hajm, manbalar, intervallar, promptlar va adminlar — hammasi bot orqali sozlanadi.",
+            "stack": ["Node.js", "OpenAI API", "Telegram Bot API"],
+        },
+        {
+            "name": "O‘quv markazi ERP",
+            "text": "O‘qituvchi va o‘quvchi rollari bilan to‘liq o‘quv platformasi: darslar hujjat va video ko‘rinishida, himoyalangan pleyer orqali. Videoni brauzer kengaytmalari va boshqa keng tarqalgan usullar bilan yuklab olishdan himoyalaydigan qatlam.",
+            "stack": ["NestJS", "React", "PostgreSQL"],
+        },
+        {
+            "name": "Nasiya App",
+            "text": "O‘zbekistonlik savdogarlarga nasiya savdosi va to‘lovlarini yuritishda yordam beradigan mobil ilovaning backend qismi.",
+            "stack": ["NestJS", "PostgreSQL"],
+        },
+        {
+            "name": "Medigo (AI, tibbiyot)",
+            "text": "OpenAI API asosidagi chatbot: bemorlarga dastlabki yo‘l-yo‘riq va tezkor javob beradi, tibbiy so‘rovlarni qayta ishlashni avtomatlashtiradi.",
+            "stack": ["NestJS", "OpenAI API"],
+        },
+        {
+            "name": "Distriblink (Telegram bot)",
+            "text": "Dilerlar va distribyutorlarni bog‘laydigan ko‘p tilli Telegram bot, Payme to‘lovi bilan.",
+            "stack": ["Node.js", "Telegraf", "Payme"],
+        },
+    ],
+}

@@ -17,7 +17,7 @@ WARNINGS = []
 # Uzunligi tilga qarab farq qilishi mumkin bo‘lgan ro‘yxatlar.
 _FREE = {"keywords"}
 
-_KEYS = ("SITE", "SERVICES", "SUPPORT", "SKILL_LEVELS", "SKILLS", "FAQ", "PROJECTS", "POSTS")
+_KEYS = ("SITE", "SERVICES", "SUPPORT", "SKILL_LEVELS", "SKILLS", "FAQ", "PROJECTS", "POSTS", "RESUME")
 
 
 def _warn(lang, what):
@@ -104,4 +104,6 @@ def localized(lang):
     for p in d["POSTS"]:
         _merge(lang, p, C.get("posts", {}).get(p["slug"], {}),
                ("title", "excerpt", "cta", "stats", "body", "keywords"), f"posts.{p['slug']}")
+    _merge(lang, d["RESUME"], C.get("resume", {}),
+           ("headline", "summary", "experience", "education", "languages", "soft", "more"), "resume")
     return d

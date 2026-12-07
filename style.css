@@ -232,6 +232,7 @@ p { margin: 0; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 960px) {
+  .nav-links .hide-md { display: none; }
   .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 40px; }
   .hero-photo { max-width: 420px; }
   .edu { grid-template-columns: 1fr; }
@@ -243,7 +244,7 @@ p { margin: 0; }
   .grid { grid-template-columns: 1fr; }
   .skills { grid-template-columns: 1fr; }
   .nav-links a { padding: 8px 8px; font-size: 14px; }
-  .nav-links .hide-sm { display: none; }
+  .nav-links .hide-sm, .nav-links .hide-md { display: none; }
   .nav-in { gap: 8px; }
   .nav-links { gap: 0; }
   .brand span { display: none; }
@@ -466,3 +467,69 @@ a.skill:hover { border-color: var(--accent); transform: translateY(-2px); }
 .chips.legend { margin-top: 4px; }
 .chips.legend li { font-size: 13px; padding: 5px 11px; }
 @media (max-width: 720px) { .skill-group { padding-top: 32px; } .chips li { font-size: 13px; padding: 6px 11px; } }
+
+/* ---------- rezyume ---------- */
+.print-only { display: none; }
+.cv-headline { font-size: 18px; font-weight: 600; color: var(--accent); }
+.cv-contacts { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; }
+.cv-contacts a { color: var(--accent); text-decoration: none; }
+.cv-contacts a:hover { text-decoration: underline; }
+.cv-item { padding: 16px 0; border-bottom: 1px solid var(--border); }
+.cv-item:last-child { border-bottom: 0; padding-bottom: 0; }
+.block > h2 + .cv-item { padding-top: 0; }
+.cv-row { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 16px; flex-wrap: wrap; }
+.cv-item h3 { font-size: 18px; }
+.cv-item h3 a { text-decoration: none; }
+.cv-item h3 a:hover { color: var(--accent); }
+.cv-when { font-size: 14px; color: var(--muted); }
+.cv-item p, .cv-item ul { margin: 8px 0 0; color: var(--muted); font-size: 16px; }
+.cv-item p b { color: var(--text); font-weight: 600; }
+.cv-item ul { padding-left: 20px; display: grid; gap: 4px; }
+.cv-item .cv-tech { font-family: var(--mono); font-size: 13px; }
+.cv-skills { display: grid; gap: 10px; }
+.cv-skill { display: grid; grid-template-columns: 220px 1fr; gap: 16px; font-size: 16px; }
+.cv-skill span { color: var(--muted); }
+.cv-two { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.cv-two h2 { font-size: 26px; margin-bottom: 16px; }
+.cv-list { margin: 0; padding-left: 20px; display: grid; gap: 6px; color: var(--muted); }
+.cv-list b { color: var(--text); font-weight: 600; }
+@media (max-width: 720px) {
+  .cv-skill { grid-template-columns: 1fr; gap: 2px; }
+  .cv-two { grid-template-columns: 1fr; }
+}
+
+/* Chop etish / PDF: faqat rezyume mazmuni, yorug' rangda, ixcham. */
+@media print {
+  :root, :root[data-theme="dark"], :root:not([data-theme="light"]) {
+    --bg: #fff; --surface: #fff; --surface-2: #f3f3f0; --border: #d9d9d4; --text: #111; --muted: #444;
+    --accent: #2f4bc0; --accent-soft: #e8edff; --shadow: none; color-scheme: light;
+  }
+  @page { size: A4; margin: 12mm 14mm; }
+  .nav, .nudge, .foot, .contact, .back, .no-print { display: none !important; }
+  .print-only { display: inline; }
+  body { font-size: 9.5pt; line-height: 1.4; background: #fff; }
+  .wrap, .detail { max-width: none; padding: 0; }
+  .resume .eyebrow { display: none; }
+  .resume .detail-head { gap: 4px; padding-bottom: 10px; }
+  .resume .detail-head h1 { font-size: 22pt; }
+  .cv-headline { font-size: 11pt; }
+  .cv-contacts { font-size: 9.5pt; gap: 2px 14px; }
+  .cv-contacts a { color: var(--text); }
+  .resume .block { padding-top: 11px; }
+  .resume .block > h2, .cv-two h2 {
+    font-size: 11pt; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent);
+    margin-bottom: 6px; padding-bottom: 3px; border-bottom: 1px solid var(--border);
+  }
+  .resume .block > p, .cv-item p, .cv-item ul, .cv-skill, .cv-list { font-size: 9.5pt; }
+  .cv-item { padding: 5px 0; border-bottom: 0; break-inside: avoid; }
+  .cv-item h3 { font-size: 10pt; letter-spacing: 0; }
+  .cv-when { font-size: 9pt; }
+  .cv-item p, .cv-item ul { margin-top: 3px; }
+  .cv-item ul { gap: 1px; }
+  .cv-item .cv-tech { font-size: 8.5pt; }
+  .cv-skills { gap: 3px; }
+  .cv-skill { grid-template-columns: 150px 1fr; }
+  .cv-two { break-inside: avoid; gap: 24px; }
+  .cv-list { gap: 2px; }
+  h2, h3 { break-after: avoid; }
+}
