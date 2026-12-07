@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Personal portfolio for Dinmuhammad, a static site served by GitHub Pages (`.nojekyll`, custom domain in `CNAME`). All user-facing text is in **Uzbek (Latin script)**, including commit messages and code comments — keep new content in the same language and use the typographic apostrophe `‘` / `’` as the existing text does (e.g. `Qo‘llab-quvvatlash`, `sun’iy`).
+Personal portfolio for Dinmuhammad, a static site served by GitHub Pages (`.nojekyll`, custom domain in `CNAME`). The site is in four languages: **Uzbek (Latin script)** is the primary one and lives at the root (`/`); Russian, English and Tajik (Cyrillic) live under `/ru/`, `/en/`, `/tg/` with the same paths and slugs. Commit messages and code comments are in Uzbek — keep them in Uzbek and use the typographic apostrophe `‘` / `’` as the existing text does (e.g. `Qo‘llab-quvvatlash`, `sun’iy`).
 
 ## Build
 
@@ -20,10 +20,15 @@ The site is generated, and **the generated output is committed** (GitHub Pages s
 
 - `data.py` — all content: `SITE` (name, URLs, contact handles, SEO `keywords`, search-console verification codes), `SERVICES`, `SUPPORT`, `SKILLS`/`SKILL_LEVELS` (the `/konikmalar/` page; also feeds `Person.knowsAbout`), `FAQ`, `PROJECTS`, `POSTS`.
 - `build.py` — renders `data.py` into HTML with f-strings. `page()` is the shared layout (head/meta/OG tags, nav, footer, theme toggle, and the "nudge" contact popup JS); `build_index`, `build_project`, `build_blog_index`, `build_post`, `build_404` produce page bodies.
+- `i18n/` — translations. `uz.py` holds the Uzbek interface strings (`UI`); `ru.py`, `en.py`, `tg.py` each hold the same `UI` keys plus `CONTENT`, a translation of `data.py` keyed by position (services, skills, FAQ) or slug (projects, posts). `i18n/__init__.py` merges `CONTENT` onto a copy of `data.py`; a missing or structurally different piece (other list lengths) falls back to Uzbek and `build.py` prints an `ogohlantirish:` line. `build.py` renders every language with the same functions: `use(lang)` rebinds the globals (`SITE`, `PROJECTS`, `T`...), `L(path)` adds the language prefix to internal links, `t(key)` formats a UI string.
 - `style.css` — the only hand-written stylesheet. `build.py` minifies it into `style.min.css`, which is what pages link.
 
 Generated files — **never edit by hand**; change `data.py`/`build.py`/`style.css` and rebuild, then commit source and output together:
-`index.html`, `404.html`, `konikmalar/index.html`, `loyihalar/<slug>/index.html`, `blog/index.html`, `blog/<slug>/index.html`, `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, `style.min.css`.
+`index.html`, `404.html`, `konikmalar/index.html`, `loyihalar/<slug>/index.html`, `blog/index.html`, `blog/<slug>/index.html`, the same tree under `ru/`, `en/`, `tg/`, `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, `style.min.css`.
+
+When you add or change Uzbek content in `data.py` or a string in `i18n/uz.py`, add the same change to `ru.py`, `en.py` and `tg.py` (same list lengths and order), then rebuild and make sure no `ogohlantirish:` lines are printed. In translations keep `{placeholders}` and the HTML tags (`<b>` in project summaries, `<strong>`/`<a>` in `hero_lead`/`skills_where`). The blog courses themselves are Uzbek-only; translated post pages say so (`course_lang_note`).
+
+Language plumbing: every page gets `hreflang` alternates (+ `x-default` = Uzbek) and a `<details class="lang">` switcher linking to the same page in the other languages; `sitemap.xml` lists every URL with `xhtml:link` alternates. GitHub Pages serves one `/404.html` for all paths, so it is Uzbek with links to the other homepages. `llms.txt` stays Uzbek and lists the other language homepages.
 
 Discoverability (search engines and AI assistants): every page gets schema.org JSON-LD via `ld()` (a shared `Person` node plus page-specific `WebSite`/`ProfilePage`, `CreativeWork`, `Blog`/`BlogPosting`, `BreadcrumbList`); `llms.txt`/`llms-full.txt` are markdown summaries built from `data.py`; `robots.txt` explicitly allows the AI crawlers in `AI_BOTS`.
 

@@ -34,13 +34,14 @@
         <img src="/assets/avatar-96.webp" alt="" width="32" height="32" />
         <span>Dinmuhammad</span>
       </a>
-      <nav class="nav-links" aria-label="Bo'limlar">
+      <nav class="nav-links" aria-label="Bo‘limlar">
         <a href="/#xizmatlar">Xizmatlar</a>
         <a href="/#loyihalar">Loyihalar</a>
-        <a href="/konikmalar/">Ko‘nikmalar</a>
+        <a class="hide-sm" href="/konikmalar/">Ko‘nikmalar</a>
         <a href="/blog/">Blog</a>
-        <a href="/#aloqa">Aloqa</a>
+        <a class="hide-sm" href="/#aloqa">Aloqa</a>
       </nav>
+      <details class="lang"><summary aria-label="Tilni tanlash">UZ</summary><ul><li><a href="/" hreflang="uz" lang="uz" aria-current="page">O‘zbekcha<span>UZ</span></a></li><li><a href="/ru/" hreflang="ru" lang="ru">Русский<span>RU</span></a></li><li><a href="/en/" hreflang="en" lang="en">English<span>EN</span></a></li><li><a href="/tg/" hreflang="tg" lang="tg">Тоҷикӣ<span>TJ</span></a></li></ul></details>
       <button class="theme" type="button" aria-label="Rangli rejimni almashtirish" title="Yorug‘ / qorong‘i">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" /></svg>
       </button>
@@ -50,6 +51,7 @@
     <h1 class="h1">Sahifa topilmadi</h1>
     <p class="muted">Havola eskirgan yoki xato yozilgan bo‘lishi mumkin.</p>
     <div class="cta"><a class="btn primary" href="/">Bosh sahifaga</a><a class="btn" href="/blog/">Blog</a></div>
+    <div class="cta"><a class="btn" href="/ru/" lang="ru">Русский</a><a class="btn" href="/en/" lang="en">English</a><a class="btn" href="/tg/" lang="tg">Тоҷикӣ</a></div>
   </main>
 
   <aside class="nudge" id="nudge" aria-live="polite" hidden>
@@ -84,6 +86,11 @@
         try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
       });
       document.getElementById("y").textContent = new Date().getFullYear();
+
+      // Til menyusi: tashqariga bosilsa yoki Esc bosilsa yopiladi.
+      var lang = document.querySelector(".lang");
+      document.addEventListener("click", function (e) { if (lang.open && !lang.contains(e.target)) lang.open = false; });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") lang.open = false; });
 
       // Eslatma: bir marta, sahifaning yarmidan keyin yoki 25 soniyadan keyin.
       // Yopilsa — 1 kun ko‘rsatilmaydi. Aloqa bo'limi ko'rinib turganda chiqmaydi.

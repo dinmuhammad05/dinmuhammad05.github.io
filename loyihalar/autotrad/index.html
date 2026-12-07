@@ -14,6 +14,11 @@
   <meta name="msvalidate.01" content="C25B27324E2CC4F848884B8B8BFDDF7E" />
   <meta name="yandex-verification" content="a7642a0c23866cfb" />
   <link rel="canonical" href="https://dinmuhammad.uz/loyihalar/autotrad/" />
+  <link rel="alternate" hreflang="uz" href="https://dinmuhammad.uz/loyihalar/autotrad/" />
+  <link rel="alternate" hreflang="ru" href="https://dinmuhammad.uz/ru/loyihalar/autotrad/" />
+  <link rel="alternate" hreflang="en" href="https://dinmuhammad.uz/en/loyihalar/autotrad/" />
+  <link rel="alternate" hreflang="tg" href="https://dinmuhammad.uz/tg/loyihalar/autotrad/" />
+  <link rel="alternate" hreflang="x-default" href="https://dinmuhammad.uz/loyihalar/autotrad/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Dinmuhammad Qosimov" />
   <meta property="og:locale" content="uz_UZ" />
@@ -197,13 +202,14 @@
         <img src="/assets/avatar-96.webp" alt="" width="32" height="32" />
         <span>Dinmuhammad</span>
       </a>
-      <nav class="nav-links" aria-label="Bo'limlar">
+      <nav class="nav-links" aria-label="Bo‘limlar">
         <a href="/#xizmatlar">Xizmatlar</a>
         <a href="/#loyihalar">Loyihalar</a>
-        <a href="/konikmalar/">Ko‘nikmalar</a>
+        <a class="hide-sm" href="/konikmalar/">Ko‘nikmalar</a>
         <a href="/blog/">Blog</a>
-        <a href="/#aloqa">Aloqa</a>
+        <a class="hide-sm" href="/#aloqa">Aloqa</a>
       </nav>
+      <details class="lang"><summary aria-label="Tilni tanlash">UZ</summary><ul><li><a href="/loyihalar/autotrad/" hreflang="uz" lang="uz" aria-current="page">O‘zbekcha<span>UZ</span></a></li><li><a href="/ru/loyihalar/autotrad/" hreflang="ru" lang="ru">Русский<span>RU</span></a></li><li><a href="/en/loyihalar/autotrad/" hreflang="en" lang="en">English<span>EN</span></a></li><li><a href="/tg/loyihalar/autotrad/" hreflang="tg" lang="tg">Тоҷикӣ<span>TJ</span></a></li></ul></details>
       <button class="theme" type="button" aria-label="Rangli rejimni almashtirish" title="Yorug‘ / qorong‘i">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" /></svg>
       </button>
@@ -299,6 +305,11 @@
         try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
       });
       document.getElementById("y").textContent = new Date().getFullYear();
+
+      // Til menyusi: tashqariga bosilsa yoki Esc bosilsa yopiladi.
+      var lang = document.querySelector(".lang");
+      document.addEventListener("click", function (e) { if (lang.open && !lang.contains(e.target)) lang.open = false; });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") lang.open = false; });
 
       // Eslatma: bir marta, sahifaning yarmidan keyin yoki 25 soniyadan keyin.
       // Yopilsa — 1 kun ko‘rsatilmaydi. Aloqa bo'limi ko'rinib turganda chiqmaydi.

@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Claude Code Course: Using an AI Agent Like a Pro — Dinmuhammad Qosimov</title>
+  <meta name="description" content="Using Claude Code as an agent, not a chat: the agent loop, context, permissions, verification, subagents, hooks, MCP, and CI — a free course in Uzbek grounded in the official documentation." />
+  <meta name="author" content="Dinmuhammad Qosimov" />
+  <meta name="keywords" content="Claude Code, Claude Code in Uzbek, Claude Code course, how to use Claude Code, programming with an AI agent, AI for developers, CLAUDE.md, MCP, Dinmuhammad Qosimov" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="geo.region" content="UZ" />
+  <meta name="geo.placename" content="Tashkent" />
+  <meta name="google-site-verification" content="GKLxHqTJXXOgeQ4a6_jAe7Ly_TOk8gRcAyoRdVyj2Ts" />
+  <meta name="msvalidate.01" content="C25B27324E2CC4F848884B8B8BFDDF7E" />
+  <meta name="yandex-verification" content="a7642a0c23866cfb" />
+  <link rel="canonical" href="https://dinmuhammad.uz/en/blog/claude-code-kursi/" />
+  <link rel="alternate" hreflang="uz" href="https://dinmuhammad.uz/blog/claude-code-kursi/" />
+  <link rel="alternate" hreflang="ru" href="https://dinmuhammad.uz/ru/blog/claude-code-kursi/" />
+  <link rel="alternate" hreflang="en" href="https://dinmuhammad.uz/en/blog/claude-code-kursi/" />
+  <link rel="alternate" hreflang="tg" href="https://dinmuhammad.uz/tg/blog/claude-code-kursi/" />
+  <link rel="alternate" hreflang="x-default" href="https://dinmuhammad.uz/blog/claude-code-kursi/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Dinmuhammad Qosimov" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Claude Code Course: Using an AI Agent Like a Pro — Dinmuhammad Qosimov" />
+  <meta property="og:description" content="Using Claude Code as an agent, not a chat: the agent loop, context, permissions, verification, subagents, hooks, MCP, and CI — a free course in Uzbek grounded in the official documentation." />
+  <meta property="og:image" content="https://dinmuhammad.uz/assets/og.png" />
+  <meta property="og:url" content="https://dinmuhammad.uz/en/blog/claude-code-kursi/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/assets/avatar.jpg" />
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/style.min.css" />
+  <link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt" />
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "headline": "Claude Code Course: Using an AI Agent Like a Pro",
+   "url": "https://dinmuhammad.uz/en/blog/claude-code-kursi/",
+   "keywords": "Claude Code, Claude Code in Uzbek, Claude Code course, how to use Claude Code, programming with an AI agent, AI for developers, CLAUDE.md, MCP, Dinmuhammad Qosimov",
+   "mainEntityOfPage": "https://dinmuhammad.uz/en/blog/claude-code-kursi/",
+   "description": "Using Claude Code as an agent, not a chat: the agent loop, context, permissions, verification, subagents, hooks, MCP, and CI — a free course in Uzbek grounded in the official documentation.",
+   "inLanguage": "en",
+   "author": {
+    "@id": "https://dinmuhammad.uz/#person"
+   },
+   "image": "https://dinmuhammad.uz/assets/og.png",
+   "about": {
+    "@type": "Course",
+    "name": "Claude Code Course: Using an AI Agent Like a Pro",
+    "url": "https://dinmuhammad.uz/claude-code/",
+    "description": "Using Claude Code as an agent, not a chat: the agent loop, context, permissions, verification, subagents, hooks, MCP, and CI — a free course in Uzbek grounded in the official documentation.",
+    "inLanguage": "uz",
+    "provider": {
+     "@id": "https://dinmuhammad.uz/#person"
+    }
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://dinmuhammad.uz/#person",
+   "name": "Dinmuhammad Qosimov",
+   "givenName": "Dinmuhammad",
+   "familyName": "Qosimov",
+   "alternateName": [
+    "Dinmuhammad",
+    "Qosimov Dinmuhammad",
+    "@dinMuhammad05"
+   ],
+   "jobTitle": "Full-stack developer",
+   "description": "Dinmuhammad Qosimov — full-stack developer from Uzbekistan. Builds systems for business: CRM, accounting and inventory, payment processing, Telegram bots, web apps; supports them after launch. Author of free programming tutorials in Uzbek.",
+   "url": "https://dinmuhammad.uz/en/",
+   "mainEntityOfPage": "https://dinmuhammad.uz/en/",
+   "image": "https://dinmuhammad.uz/assets/dinmuhammad-760.jpg",
+   "sameAs": [
+    "https://t.me/dinMuhammad05",
+    "https://t.me/dws_dev",
+    "https://github.com/dinmuhammad05",
+    "https://www.linkedin.com/in/dinmuhammad-qosimov-05a28134b/"
+   ],
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Tashkent",
+    "addressCountry": "UZ"
+   },
+   "nationality": {
+    "@type": "Country",
+    "name": "Uzbekistan"
+   },
+   "knowsLanguage": [
+    "uz",
+    "ru",
+    "en"
+   ],
+   "hasOccupation": {
+    "@type": "Occupation",
+    "name": "Full-stack developer",
+    "occupationLocation": {
+     "@type": "Country",
+     "name": "Uzbekistan"
+    },
+    "skills": "NestJS, Node.js, TypeScript, Next.js, React, PostgreSQL, Redis, Docker"
+   },
+   "knowsAbout": [
+    "Full-stack development",
+    "Business automation",
+    "CRM",
+    "ERP",
+    "SaaS",
+    "JavaScript",
+    "TypeScript",
+    "Node.js",
+    "NestJS",
+    "Express",
+    "Fastify",
+    "Koa.js",
+    "REST API",
+    "GraphQL",
+    "gRPC",
+    "WebSocket · Socket.IO",
+    "Swagger / OpenAPI",
+    "BullMQ queues",
+    "Microservices",
+    "Modular monolith",
+    "Clean Architecture",
+    "PostgreSQL",
+    "Prisma",
+    "TypeORM",
+    "Redis",
+    "MongoDB",
+    "Mongoose",
+    "MySQL",
+    "Sequelize",
+    "React",
+    "Next.js (App Router)",
+    "Vite",
+    "Tailwind CSS",
+    "shadcn/ui",
+    "MUI",
+    "Ant Design",
+    "TanStack Query",
+    "Zustand",
+    "Redux",
+    "i18n",
+    "Claude API",
+    "OpenAI API",
+    "Google Gemini",
+    "LangChain",
+    "RAG",
+    "Prompt engineering",
+    "Tool-use / structured output",
+    "Telegram Bot API",
+    "Eskiz SMS",
+    "Google / Apple / LinkedIn OAuth",
+    "S3 / R2 / MinIO",
+    "Payme",
+    "Click",
+    "Uzum Bank",
+    "Octobank",
+    "Pay4Game",
+    "Paddle",
+    "Binance Pay",
+    "Docker · docker-compose",
+    "Nginx",
+    "PM2",
+    "VPS (Ubuntu)",
+    "GitHub Actions · CI/CD",
+    "Git",
+    "SSL · backups",
+    "Logging and monitoring",
+    "k6 load testing",
+    "Postman",
+    "System design",
+    "Technical specs and documentation",
+    "Multi-tenant SaaS",
+    "JWT rotation · RBAC",
+    "Encryption · rate limiting"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://dinmuhammad.uz/en/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://dinmuhammad.uz/en/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Claude Code Course: Using an AI Agent Like a Pro",
+     "item": "https://dinmuhammad.uz/en/blog/claude-code-kursi/"
+    }
+   ]
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="brand" href="/en/" aria-label="Home">
+        <img src="/assets/avatar-96.webp" alt="" width="32" height="32" />
+        <span>Dinmuhammad</span>
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="/en/#xizmatlar">Services</a>
+        <a href="/en/#loyihalar">Projects</a>
+        <a class="hide-sm" href="/en/konikmalar/">Skills</a>
+        <a href="/en/blog/">Blog</a>
+        <a class="hide-sm" href="/en/#aloqa">Contact</a>
+      </nav>
+      <details class="lang"><summary aria-label="Choose language">EN</summary><ul><li><a href="/blog/claude-code-kursi/" hreflang="uz" lang="uz">O‘zbekcha<span>UZ</span></a></li><li><a href="/ru/blog/claude-code-kursi/" hreflang="ru" lang="ru">Русский<span>RU</span></a></li><li><a href="/en/blog/claude-code-kursi/" hreflang="en" lang="en" aria-current="page">English<span>EN</span></a></li><li><a href="/tg/blog/claude-code-kursi/" hreflang="tg" lang="tg">Тоҷикӣ<span>TJ</span></a></li></ul></details>
+      <button class="theme" type="button" aria-label="Toggle color theme" title="Light / dark">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" /></svg>
+      </button>
+    </div>
+  </header>
+  <main>
+    <article class="wrap detail post">
+      <a class="back" href="/en/blog/">← Blog</a>
+      <header class="detail-head">
+        <span class="tag">Tutorial</span>
+        <h1>Claude Code Course: Using an AI Agent Like a Pro</h1>
+        <p class="lead">Using Claude Code as an agent, not a chat: the agent loop, context, permissions, verification, subagents, hooks, MCP, and CI — a free course in Uzbek grounded in the official documentation.</p>
+        <div class="numbers"><div><b>16</b><span>lessons planned</span></div><div><b>3</b><span>lessons ready</span></div><div><b>Free</b><span>in Uzbek</span></div></div>
+        <div class="cta"><a class="btn primary" href="https://dinmuhammad.uz/claude-code/" target="_blank" rel="noopener" hreflang="uz">Open the course ↗</a></div>
+        <p class="muted course-lang">The course itself is in Uzbek.</p>
+      </header>
+      <div class="prose"><p>Many developers use Claude Code like an ordinary chat: they write a vague request, trust the result, and then fix the bugs themselves. The problem isn’t the model — it’s how the work is organized. An agent reads code, runs commands, and chooses its next step based on the results; that takes a different skill set.</p><p>The course starts with how an agent “thinks”: gathering context, the act-and-verify loop, tokens and the context window, and why long sessions lose quality. Then comes installation and a first session, followed by a professional workflow: permissions and sandboxing, CLAUDE.md and memory, framing a task properly, verifiable goals, git and parallel sessions, skills, subagents, hooks, MCP, plugins, CI, and security.</p><p>Every fact has been checked against Claude Code’s official documentation, and outdated advice is clearly flagged. The lessons include step-by-step session walkthroughs: which tool was called, what came out, and where it should have been stopped.</p><p>The hands-on part includes a small downloadable project and a verification script: students run the same task with a vague prompt and a precise one and see the difference for themselves. “Done” isn’t a claim — it’s a verification result.</p></div>
+      <div class="cta"><a class="btn primary" href="https://dinmuhammad.uz/claude-code/" target="_blank" rel="noopener" hreflang="uz">Open the course ↗</a></div>
+      <section class="block">
+        <h2>Other posts</h2>
+        <ul class="others"><li><a href="/en/blog/kompyuter-qanday-ishlaydi/">How Computers Work: From the Transistor to a Telegram Bot</a></li><li><a href="/en/blog/system-design-15-case-studies/">15 Famous Systems from Scratch: A System Design Tutorial</a></li><li><a href="/en/blog/kodla/">Kodla: From JavaScript to DevOps, in Uzbek</a></li><li><a href="/en/blog/tizim-dizayni-kursi/">System Design Course: 15 Topics, Two Layers</a></li><li><a href="/en/blog/tizim-dizayni-chuqur-kurs/">System Design: Starting from the Computer Itself</a></li></ul>
+      </section>
+    </article>
+  </main>
+
+  <aside class="nudge" id="nudge" aria-live="polite" hidden>
+    <button class="nudge-x" type="button" aria-label="Close">×</button>
+    <img src="/assets/avatar-96.webp" alt="" loading="lazy" decoding="async" width="44" height="44" />
+    <div>
+      <b>Have a project in mind, or need to automate your business?</b>
+      <p>Tell me about the task — we’ll figure out together how to get it done.</p>
+      <span class="nudge-cta">
+        <a class="btn primary" href="https://t.me/dinMuhammad05" target="_blank" rel="noopener"><svg class="brand tg" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg> Telegram</a>
+        <a class="btn" href="https://wa.me/992908199751" target="_blank" rel="noopener"><svg class="brand wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> WhatsApp</a>
+      </span>
+    </div>
+  </aside>
+  <footer class="wrap foot">
+    <span>© <span id="y">2026</span> Dinmuhammad</span>
+    <span class="foot-links">
+      <a href="/en/blog/">Blog</a>
+      <a href="https://t.me/dinMuhammad05" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://t.me/dws_dev" target="_blank" rel="noopener">Channel</a>
+      <a href="https://github.com/dinmuhammad05" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/dinmuhammad-qosimov-05a28134b/" target="_blank" rel="noopener">LinkedIn</a>
+    </span>
+  </footer>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      document.querySelector(".theme").addEventListener("click", function () {
+        var dark = root.dataset.theme ? root.dataset.theme === "dark"
+          : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        root.dataset.theme = dark ? "light" : "dark";
+        try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+      });
+      document.getElementById("y").textContent = new Date().getFullYear();
+
+      // Til menyusi: tashqariga bosilsa yoki Esc bosilsa yopiladi.
+      var lang = document.querySelector(".lang");
+      document.addEventListener("click", function (e) { if (lang.open && !lang.contains(e.target)) lang.open = false; });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") lang.open = false; });
+
+      // Eslatma: bir marta, sahifaning yarmidan keyin yoki 25 soniyadan keyin.
+      // Yopilsa — 1 kun ko‘rsatilmaydi. Aloqa bo'limi ko'rinib turganda chiqmaydi.
+      var nudge = document.getElementById("nudge");
+      var KEY = "nudge-closed";
+      var closedAt = 0, shown = false, contactVisible = false;
+      try { closedAt = +localStorage.getItem(KEY) || 0; if (sessionStorage.getItem("nudge-shown")) shown = true; } catch (e) {}
+      if (Date.now() - closedAt < 864e5) shown = true;
+      var contact = document.getElementById("aloqa");
+      if (contact && "IntersectionObserver" in window) {
+        new IntersectionObserver(function (es) {
+          contactVisible = es[0].isIntersecting;
+          if (contactVisible) nudge.classList.remove("show");
+        }).observe(contact);
+      }
+      function show() {
+        if (shown || contactVisible) return;
+        shown = true;
+        try { sessionStorage.setItem("nudge-shown", "1"); } catch (e) {}
+        nudge.hidden = false;
+        requestAnimationFrame(function () { nudge.classList.add("show"); });
+        window.removeEventListener("scroll", onScroll);
+      }
+      function onScroll() {
+        var max = document.documentElement.scrollHeight - innerHeight;
+        if (max > 0 && scrollY / max > 0.5) show();
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      setTimeout(show, 25000);
+      nudge.querySelector(".nudge-x").addEventListener("click", function () {
+        nudge.classList.remove("show");
+        try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+        setTimeout(function () { nudge.hidden = true; }, 250);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,19 +1,49 @@
-"""Statik portfolio generatori: data.py -> HTML sahifalar.
+"""Statik portfolio generatori: data.py + i18n/ -> HTML sahifalar.
 
   python build.py
 
 Natija repo ildiziga yoziladi: index.html, loyihalar/<slug>/, blog/, blog/<slug>/,
 404.html, sitemap.xml, robots.txt. GitHub Pages ularni to'g'ridan-to'g'ri beradi.
+O'zbekcha — ildizda (/), boshqa tillar — /ru/, /en/, /tg/ ichida, bir xil tuzilma bilan.
 """
 import html
 import json
 import os
 import re
 
-from data import FAQ, POSTS, PROJECTS, SERVICES, SITE, SKILL_LEVELS, SKILLS, SUPPORT
+import data
+import i18n
+from i18n import DEFAULT, LANGS
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 E = html.escape
+
+# Joriy til va uning mazmuni. use(lang) ularni almashtiradi; quyidagi funksiyalar shu
+# global nomlardan o'qiydi, shuning uchun har bir til uchun bir xil kod ishlaydi.
+LANG = DEFAULT
+T = {}
+SITE = SERVICES = SUPPORT = SKILL_LEVELS = SKILLS = FAQ = PROJECTS = POSTS = None
+
+
+def use(lang):
+    global LANG, T, SITE, SERVICES, SUPPORT, SKILL_LEVELS, SKILLS, FAQ, PROJECTS, POSTS
+    LANG, T = lang, i18n.ui(lang)
+    d = i18n.localized(lang)
+    SITE, SERVICES, SUPPORT, SKILL_LEVELS = d["SITE"], d["SERVICES"], d["SUPPORT"], d["SKILL_LEVELS"]
+    SKILLS, FAQ, PROJECTS, POSTS = d["SKILLS"], d["FAQ"], d["PROJECTS"], d["POSTS"]
+
+
+def prefix(lang):
+    return "" if lang == DEFAULT else "/" + lang
+
+
+def L(path, lang=None):
+    """Sayt ichidagi yo'lni joriy (yoki berilgan) tilga moslaydi: /blog/ -> /ru/blog/."""
+    return prefix(lang or LANG) + path
+
+
+def t(key, **kw):
+    return T[key].format(name=SITE["full_name"], role=SITE["role"], **kw)
 
 ICON_TG = '<svg class="brand tg" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>'
 ICON_GH = '<svg class="brand" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>'
@@ -37,7 +67,7 @@ def ld(*objs):
     return f'  <script type="application/ld+json">\n{text}\n  </script>\n'
 
 
-PERSON_ID = SITE["url"] + "/#person"
+PERSON_ID = data.SITE["url"] + "/#person"
 
 
 def person():
@@ -49,11 +79,9 @@ def person():
         "familyName": SITE["last_name"],
         "alternateName": [SITE["name"], f"{SITE['last_name']} {SITE['first_name']}", SITE["telegram"]],
         "jobTitle": SITE["role"],
-        "description": f"{SITE['full_name']} — O‘zbekistonlik full-stack dasturchi. Biznes uchun tizimlar quradi: "
-                       "CRM, hisob-kitob va ombor, to‘lov qabul qilish, Telegram botlar, veb-ilovalar; "
-                       "ishga tushirishdan keyin qo‘llab-quvvatlaydi. O‘zbek tilida bepul dasturlash darsliklari muallifi.",
-        "url": SITE["url"] + "/",
-        "mainEntityOfPage": SITE["url"] + "/",
+        "description": t("person_desc"),
+        "url": SITE["url"] + L("/"),
+        "mainEntityOfPage": SITE["url"] + L("/"),
         "image": SITE["url"] + "/assets/dinmuhammad-760.jpg",
         "sameAs": [SITE["telegram_url"], SITE["telegram_channel_url"], SITE["github_url"], SITE["linkedin_url"]],
         "address": {"@type": "PostalAddress", "addressLocality": SITE["city"], "addressCountry": "UZ"},
@@ -62,14 +90,14 @@ def person():
         "hasOccupation": {"@type": "Occupation", "name": SITE["role"],
                           "occupationLocation": {"@type": "Country", "name": SITE["country"]},
                           "skills": "NestJS, Node.js, TypeScript, Next.js, React, PostgreSQL, Redis, Docker"},
-        "knowsAbout": ["Full-stack dasturlash", "Biznesni avtomatlashtirish", "CRM", "ERP", "SaaS", "JavaScript"]
+        "knowsAbout": T["person_knows"]
                       + [n for g in SKILLS for n, lvl in g["items"] if lvl != "learn"],
     }
 
 
 def breadcrumbs(*items):
     return {"@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "position": n, "name": name, "item": SITE["url"] + path}
+        {"@type": "ListItem", "position": n, "name": name, "item": SITE["url"] + L(path)}
         for n, (name, path) in enumerate(items, 1)]}
 
 
@@ -80,11 +108,33 @@ def verification_tags():
     return "".join(f'  <meta name="{n}" content="{E(v)}" />\n' for n, v in tags if v)
 
 
-def page(title, description, body, path, og_image="/assets/og.png", schema="", keywords=None):
-    url = SITE["url"] + path
+LANG_NAMES = {lang: i18n.label(lang, "lang_name") for lang in LANGS}
+LANG_SHORT = {lang: i18n.label(lang, "lang_short") for lang in LANGS}
+
+
+def alternates(path):
+    """hreflang havolalari: qidiruv tizimlari har tilga o'z versiyasini ko'rsatadi."""
+    out = "".join(f'  <link rel="alternate" hreflang="{lang}" href="{SITE["url"]}{L(path, lang)}" />\n' for lang in LANGS)
+    return out + f'  <link rel="alternate" hreflang="x-default" href="{SITE["url"]}{L(path, DEFAULT)}" />\n'
+
+
+def lang_menu(path):
+    """Til tanlash: shu sahifaning boshqa tildagi versiyasiga havola."""
+    items = "".join(
+        f'<li><a href="{L(path or "/", lang)}" hreflang="{lang}" lang="{lang}"'
+        + (' aria-current="page"' if lang == LANG else "")
+        + f'>{E(LANG_NAMES[lang])}<span>{LANG_SHORT[lang]}</span></a></li>' for lang in LANGS)
+    return (f'<details class="lang"><summary aria-label="{E(T["lang_menu_aria"])}">{LANG_SHORT[LANG]}</summary>'
+            f'<ul>{items}</ul></details>')
+
+
+def page(title, description, body, path, og_image="/assets/og.png", schema="", keywords=None, translated=True):
+    """translated=False — sahifa faqat bitta tilda (404): hreflang va boshqa tilga havolasiz."""
+    url = SITE["url"] + L(path)
     kw = ", ".join(keywords or SITE["keywords"][:12])
+    alt = alternates(path) if translated else ""
     return f"""<!doctype html>
-<html lang="uz">
+<html lang="{LANG}">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -96,9 +146,9 @@ def page(title, description, body, path, og_image="/assets/og.png", schema="", k
   <meta name="geo.region" content="UZ" />
   <meta name="geo.placename" content="{E(SITE['city'])}" />
 {verification_tags()}  <link rel="canonical" href="{url}" />
-  <meta property="og:type" content="website" />
+{alt}  <meta property="og:type" content="website" />
   <meta property="og:site_name" content="{E(SITE['full_name'])}" />
-  <meta property="og:locale" content="uz_UZ" />
+  <meta property="og:locale" content="{T['og_locale']}" />
   <meta property="og:title" content="{E(title)}" />
   <meta property="og:description" content="{E(description)}" />
   <meta property="og:image" content="{SITE['url']}{og_image}" />
@@ -112,29 +162,30 @@ def page(title, description, body, path, og_image="/assets/og.png", schema="", k
 <body>
   <header class="nav">
     <div class="wrap nav-in">
-      <a class="brand" href="/" aria-label="Bosh sahifa">
+      <a class="brand" href="{L('/')}" aria-label="{E(T['home'])}">
         <img src="/assets/avatar-96.webp" alt="" width="32" height="32" />
         <span>{E(SITE['name'])}</span>
       </a>
-      <nav class="nav-links" aria-label="Bo'limlar">
-        <a href="/#xizmatlar">Xizmatlar</a>
-        <a href="/#loyihalar">Loyihalar</a>
-        <a href="/konikmalar/">Ko‘nikmalar</a>
-        <a href="/blog/">Blog</a>
-        <a href="/#aloqa">Aloqa</a>
+      <nav class="nav-links" aria-label="{E(T['nav_aria'])}">
+        <a href="{L('/#xizmatlar')}">{E(T['nav_services'])}</a>
+        <a href="{L('/#loyihalar')}">{E(T['nav_projects'])}</a>
+        <a class="hide-sm" href="{L('/konikmalar/')}">{E(T['nav_skills'])}</a>
+        <a href="{L('/blog/')}">{E(T['nav_blog'])}</a>
+        <a class="hide-sm" href="{L('/#aloqa')}">{E(T['nav_contact'])}</a>
       </nav>
-      <button class="theme" type="button" aria-label="Rangli rejimni almashtirish" title="Yorug‘ / qorong‘i">
+      {lang_menu(path if translated else None)}
+      <button class="theme" type="button" aria-label="{E(T['theme_aria'])}" title="{E(T['theme_title'])}">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" /></svg>
       </button>
     </div>
   </header>
 {body}
   <aside class="nudge" id="nudge" aria-live="polite" hidden>
-    <button class="nudge-x" type="button" aria-label="Yopish">×</button>
+    <button class="nudge-x" type="button" aria-label="{E(T['close'])}">×</button>
     <img src="/assets/avatar-96.webp" alt="" loading="lazy" decoding="async" width="44" height="44" />
     <div>
-      <b>Loyihangiz bormi yoki biznesingizni avtomatlashtirish kerakmi?</b>
-      <p>Vazifani yozing — qanday qilish mumkinligini birga ko‘ramiz.</p>
+      <b>{E(T['contact_h'])}</b>
+      <p>{E(T['nudge_text'])}</p>
       <span class="nudge-cta">
         <a class="btn primary" href="{SITE['telegram_url']}" target="_blank" rel="noopener">{ICON_TG} Telegram</a>
         {second_contact()}
@@ -144,9 +195,9 @@ def page(title, description, body, path, og_image="/assets/og.png", schema="", k
   <footer class="wrap foot">
     <span>© <span id="y">2026</span> {E(SITE['name'])}</span>
     <span class="foot-links">
-      <a href="/blog/">Blog</a>
+      <a href="{L('/blog/')}">{E(T['nav_blog'])}</a>
       <a href="{SITE['telegram_url']}" target="_blank" rel="noopener">Telegram</a>
-      <a href="{SITE['telegram_channel_url']}" target="_blank" rel="noopener">Kanal</a>
+      <a href="{SITE['telegram_channel_url']}" target="_blank" rel="noopener">{E(T['foot_channel'])}</a>
       <a href="{SITE['github_url']}" target="_blank" rel="noopener">GitHub</a>
       <a href="{SITE['linkedin_url']}" target="_blank" rel="noopener">LinkedIn</a>
     </span>
@@ -161,6 +212,11 @@ def page(title, description, body, path, og_image="/assets/og.png", schema="", k
         try {{ localStorage.setItem("theme", root.dataset.theme); }} catch (e) {{}}
       }});
       document.getElementById("y").textContent = new Date().getFullYear();
+
+      // Til menyusi: tashqariga bosilsa yoki Esc bosilsa yopiladi.
+      var lang = document.querySelector(".lang");
+      document.addEventListener("click", function (e) {{ if (lang.open && !lang.contains(e.target)) lang.open = false; }});
+      document.addEventListener("keydown", function (e) {{ if (e.key === "Escape") lang.open = false; }});
 
       // Eslatma: bir marta, sahifaning yarmidan keyin yoki 25 soniyadan keyin.
       // Yopilsa — 1 kun ko‘rsatilmaydi. Aloqa bo'limi ko'rinib turganda chiqmaydi.
@@ -221,11 +277,11 @@ def project_card(p):
             <span class="tag">{E(p['tag'])}</span>
             {site_link(p)}
           </div>
-          <h3><a class="stretch" href="/loyihalar/{p['slug']}/">{E(p['title'])}</a></h3>
+          <h3><a class="stretch" href="{L('/loyihalar/' + p['slug'] + '/')}">{E(p['title'])}</a></h3>
           <p class="who">{E(p['role'])}</p>
           <p class="clamp">{p['summary']}</p>
           {stack(chips)}
-          <span class="open">Batafsil →</span>
+          <span class="open">{E(T['more'])}</span>
         </article>"""
 
 
@@ -240,7 +296,7 @@ SERVICE_ICONS = {
 
 def service_card(x):
     by_slug = {p["slug"]: p for p in PROJECTS}
-    ex = ", ".join(f'<a href="/loyihalar/{sl}/">{E(by_slug[sl]["name"])}</a>' for sl in x["examples"])
+    ex = ", ".join(f'<a href="{L("/loyihalar/" + sl + "/")}">{E(by_slug[sl]["name"])}</a>' for sl in x["examples"])
     items = "".join(f"<li>{E(i)}</li>" for i in x["items"])
     cls = "service accent" if x.get("accent") else "service"
     return f"""        <div class="{cls}">
@@ -248,16 +304,16 @@ def service_card(x):
           <h3>{E(x['title'])}</h3>
           <p>{E(x['text'])}</p>
           <ul>{items}</ul>
-          <p class="examples">Misollar: {ex}</p>
+          <p class="examples">{E(T['examples'])} {ex}</p>
         </div>"""
 
 
 def post_card(post):
     return f"""        <article class="card clickable post-card">
-          <span class="tag">Darslik</span>
-          <h3><a class="stretch" href="/blog/{post['slug']}/">{E(post['title'])}</a></h3>
+          <span class="tag">{E(T['tutorial_tag'])}</span>
+          <h3><a class="stretch" href="{L('/blog/' + post['slug'] + '/')}">{E(post['title'])}</a></h3>
           <p class="muted">{E(post['excerpt'])}</p>
-          <span class="open">O‘qish →</span>
+          <span class="open">{E(T['read'])}</span>
         </article>"""
 
 
@@ -268,12 +324,16 @@ def slugify(text):
     return re.sub(r"[^a-z0-9]+", "-", text).strip("-")
 
 
+# Ko'nikma guruhlari langarlari (#backend...) — barcha tillarda o'zbekcha sarlavhadan, bir xil.
+ANCHORS = [slugify(g["title"]) for g in data.SKILLS]
+
+
 def build_skills():
     groups = []
-    for g in SKILLS:
+    for anchor, g in zip(ANCHORS, SKILLS):
         chips = "".join(
             f'<li class="lvl-{lvl}" title="{E(SKILL_LEVELS[lvl])}">{E(n)}</li>' for n, lvl in g["items"])
-        groups.append(f"""      <section class="skill-group" id="{slugify(g['title'])}">
+        groups.append(f"""      <section class="skill-group" id="{anchor}">
         <div class="skill-group-head">
           <h2>{E(g['title'])}</h2>
           <p class="muted">{E(g['text'])}</p>
@@ -285,39 +345,35 @@ def build_skills():
     core = sum(1 for g in SKILLS for _, lvl in g["items"] if lvl == "core")
     body = f"""  <main>
     <article class="wrap detail skills-page">
-      <a class="back" href="/">← Bosh sahifa</a>
+      <a class="back" href="{L('/')}">← {E(T['home'])}</a>
       <header class="detail-head">
-        <p class="eyebrow">Ko‘nikmalar</p>
-        <h1>Nimalarni bilaman</h1>
-        <p class="lead">Backendga urg‘u bergan full-stack dasturchiman. Quyida {total} ta texnologiya 7 guruhda —
-          qaysi birini har kuni ishlatishim, qaysi birini kerak bo‘lganda olishim va hozir nimani o‘rganayotganim bilan.</p>
+        <p class="eyebrow">{E(T['nav_skills'])}</p>
+        <h1>{E(T['skills_page_h'])}</h1>
+        <p class="lead">{E(t('skills_lead', total=total, groups=len(SKILLS)))}</p>
         <div class="numbers">
-          <div><b>{core}</b><span>har kuni ishlatadigan</span></div>
-          <div><b>{total}</b><span>jami texnologiya</span></div>
-          <div><b>{len(PROJECTS)}</b><span>ishlab turgan loyihada sinalgan</span></div>
+          <div><b>{core}</b><span>{E(T['skills_n_core'])}</span></div>
+          <div><b>{total}</b><span>{E(T['skills_n_total'])}</span></div>
+          <div><b>{len(PROJECTS)}</b><span>{E(T['skills_n_projects'])}</span></div>
         </div>
-        <ul class="chips legend" aria-label="Belgilar">{legend}</ul>
+        <ul class="chips legend" aria-label="{E(T['legend_aria'])}">{legend}</ul>
       </header>
 {chr(10).join(groups)}
       <section class="block">
-        <h2>Bularni qayerda ishlatganman?</h2>
-        <p>Har bir texnologiya haqiqiy loyihada sinalgan — <a href="/#loyihalar">loyihalar</a> sahifasida har birining
-          arxitekturasi va muhim qarorlari yozilgan. Tizim dizayni bo‘yicha esa <a href="/blog/">o‘zbek tilida kurslar</a> yozganman.</p>
+        <h2>{E(T['skills_where_h'])}</h2>
+        <p>{t('skills_where', projects_url=L('/#loyihalar'), blog_url=L('/blog/'))}</p>
       </section>
     </article>
 {contact()}
   </main>
 """
     names = [n for g in SKILLS for n, _ in g["items"]]
-    desc = (f"{SITE['full_name']} — full-stack dasturchi ko‘nikmalari: NestJS, Node.js, TypeScript, PostgreSQL, "
-            "Next.js, React, Redis, Docker, LLM integratsiyalari, Payme va Click to‘lovlari va boshqalar.")
-    return page(f"Ko‘nikmalar va texnologiyalar — {SITE['full_name']}", desc, body, "/konikmalar/",
-                keywords=[SITE["full_name"], "full-stack dasturchi ko‘nikmalari", "NestJS dasturchi", "Node.js dasturchi"] + names[:20],
-                schema=ld({"@type": "ItemList", "name": "Texnologiyalar", "url": SITE["url"] + "/konikmalar/",
+    return page(t("skills_title"), t("skills_desc"), body, "/konikmalar/",
+                keywords=[SITE["full_name"]] + T["skills_keywords"] + names[:20],
+                schema=ld({"@type": "ItemList", "name": T["skills_list_name"], "url": SITE["url"] + L("/konikmalar/"),
                            "numberOfItems": total,
                            "itemListElement": [{"@type": "ListItem", "position": i, "name": n}
                                                for i, n in enumerate(names, 1)]},
-                          person(), breadcrumbs(("Bosh sahifa", "/"), ("Ko‘nikmalar", "/konikmalar/"))))
+                          person(), breadcrumbs((T["home"], "/"), (T["nav_skills"], "/konikmalar/"))))
 
 
 def build_index():
@@ -327,8 +383,8 @@ def build_index():
     support_items = "".join(f"<li>{E(i)}</li>" for i in SUPPORT["items"])
     total = sum(len(g["items"]) for g in SKILLS)
     skill_cards = "\n".join(
-        f"""        <a class="skill" href="/konikmalar/#{slugify(g['title'])}"><h3>{E(g['title'])}</h3>"""
-        f"""<p>{E(', '.join(n for n, lvl in g['items'] if lvl == 'core'))}</p></a>""" for g in SKILLS[:6])
+        f"""        <a class="skill" href="{L('/konikmalar/')}#{anchor}"><h3>{E(g['title'])}</h3>"""
+        f"""<p>{E(', '.join(n for n, lvl in g['items'] if lvl == 'core'))}</p></a>""" for anchor, g in list(zip(ANCHORS, SKILLS))[:6])
     faq_html = "\n".join(
         f"""        <details class="faq-item"><summary>{E(q)}</summary><p>{E(a)}</p></details>""" for q, a in FAQ)
     support_html = f"""      <div class="support">
@@ -344,42 +400,35 @@ def build_index():
     body = f"""  <main id="top">
     <section class="hero wrap">
       <div class="hero-text">
-        <p class="kicker"><span class="dot"></span> Biznesni avtomatlashtirish · Veb-ilovalar · Telegram botlar · Qo‘llab-quvvatlash</p>
+        <p class="kicker"><span class="dot"></span> {E(T['kicker'])}</p>
         <h1>{E(SITE['full_name'])}</h1>
         <p class="role">{E(SITE['role'])} · {E(SITE['city'])}, {E(SITE['country'])}</p>
-        <p class="lead">
-          Biznesingiz uchun ishlaydigan tizimlar quraman: <strong>buyurtma va mijozlarni yuritish</strong>,
-          <strong>hisob-kitob va ombor</strong>, <strong>to‘lov qabul qilish</strong>, Telegram orqali
-          xizmat ko‘rsatish. Qo‘lda, qog‘ozda yoki Excel’da qilinadigan ishlarni dasturga topshiraman —
-          xodimlar vaqti tejaladi, xatolar kamayadi, raqamlar har doim ko‘z oldingizda bo‘ladi.
-          Loyihani boshidan oxirigacha o‘zim olib boraman: g‘oyadan ishga tushirishgacha, keyin esa
-          qo‘llab-quvvatlayman. Texnik tafsilotlar — <a href="/konikmalar/">ko‘nikmalar sahifasida</a>.
-        </p>
+        <p class="lead">{t('hero_lead', skills_url=L('/konikmalar/'))}</p>
         <div class="cta">
-          <a class="btn primary" href="{SITE['telegram_url']}" target="_blank" rel="noopener">{ICON_TG} Telegramda yozish</a>
+          <a class="btn primary" href="{SITE['telegram_url']}" target="_blank" rel="noopener">{ICON_TG} {E(T['cta_telegram'])}</a>
           {second_contact()}
-          <a class="btn ghost" href="#loyihalar">Loyihalarni ko‘rish ↓</a>
+          <a class="btn ghost" href="#loyihalar">{E(T['cta_projects'])}</a>
         </div>
         <ul class="facts">
-          <li><b>{len(PROJECTS)}</b><span>asosiy loyiha</span></li>
-          <li><b>{SITE['other_projects']}</b><span>boshqa loyihalar</span></li>
-          <li><b>{len(POSTS)}</b><span>o‘zbekcha darslik</span></li>
+          <li><b>{len(PROJECTS)}</b><span>{E(T['fact_projects'])}</span></li>
+          <li><b>{SITE['other_projects']}</b><span>{E(T['fact_other'])}</span></li>
+          <li><b>{len(POSTS)}</b><span>{E(T['fact_posts'])}</span></li>
         </ul>
       </div>
       <figure class="hero-photo">
         <picture>
           <source type="image/webp" srcset="/assets/dinmuhammad-480.webp 480w, /assets/dinmuhammad-760.webp 760w" sizes="(max-width: 960px) min(420px, 100vw), 400px" />
           <img src="/assets/dinmuhammad-760.jpg" srcset="/assets/dinmuhammad-480.jpg 480w, /assets/dinmuhammad-760.jpg 760w"
-               sizes="(max-width: 960px) min(420px, 100vw), 400px" alt="{E(SITE['full_name'])} — full-stack dasturchi" width="760" height="1140" fetchpriority="high" decoding="async" />
+               sizes="(max-width: 960px) min(420px, 100vw), 400px" alt="{E(t('photo_alt'))}" width="760" height="1140" fetchpriority="high" decoding="async" />
         </picture>
       </figure>
     </section>
 
     <section id="xizmatlar" class="wrap section">
       <div class="section-head">
-        <p class="eyebrow">Xizmatlar</p>
-        <h2>Nima qila olaman</h2>
-        <p class="muted">Har bir yo‘nalish bo‘yicha ishlab turgan loyihalar bor — misollarni bosib ko‘ring.</p>
+        <p class="eyebrow">{E(T['nav_services'])}</p>
+        <h2>{E(T['services_h'])}</h2>
+        <p class="muted">{E(T['services_sub'])}</p>
       </div>
       <div class="services">
 {services_html}
@@ -389,10 +438,9 @@ def build_index():
 
     <section id="loyihalar" class="wrap section">
       <div class="section-head">
-        <p class="eyebrow">Loyihalar</p>
-        <h2>Nimalar qurganman</h2>
-        <p class="muted">Ko‘p loyihalar mijozlar uchun, shuning uchun kodlari yopiq. Kartani bosib, har
-          birining ichiga kiring: muammo, mening rolim, arxitektura va muhim qarorlar.</p>
+        <p class="eyebrow">{E(T['nav_projects'])}</p>
+        <h2>{E(T['projects_h'])}</h2>
+        <p class="muted">{E(T['projects_sub'])}</p>
       </div>
       <div class="grid projects">
 {cards}
@@ -402,11 +450,11 @@ def build_index():
     <section id="blog" class="wrap section">
       <div class="section-head row">
         <div>
-          <p class="eyebrow">Blog</p>
-          <h2>Darsliklarim</h2>
-          <p class="muted">O‘zbek tilida yozgan darslik va kurslarim — qisqacha va havolalari bilan.</p>
+          <p class="eyebrow">{E(T['nav_blog'])}</p>
+          <h2>{E(T['blog_h'])}</h2>
+          <p class="muted">{E(T['blog_sub'])}</p>
         </div>
-        <a class="btn" href="/blog/">Barcha yozuvlar →</a>
+        <a class="btn" href="{L('/blog/')}">{E(T['blog_all'])}</a>
       </div>
       <div class="grid three">
 {posts}
@@ -416,11 +464,11 @@ def build_index():
     <section id="konikmalar" class="wrap section">
       <div class="section-head row">
         <div>
-          <p class="eyebrow">Ko‘nikmalar</p>
-          <h2>Ish qurollarim</h2>
-          <p class="muted">Har kuni ishlatadigan asosiy texnologiyalar. To‘liq ro‘yxat — {total} ta texnologiya, 7 guruhda.</p>
+          <p class="eyebrow">{E(T['nav_skills'])}</p>
+          <h2>{E(T['skills_h'])}</h2>
+          <p class="muted">{E(t('skills_sub', total=total, groups=len(SKILLS)))}</p>
         </div>
-        <a class="btn" href="/konikmalar/">Barcha ko‘nikmalar →</a>
+        <a class="btn" href="{L('/konikmalar/')}">{E(T['skills_all'])}</a>
       </div>
       <div class="skills">
 {skill_cards}
@@ -429,8 +477,8 @@ def build_index():
 
     <section id="savol-javob" class="wrap section">
       <div class="section-head">
-        <p class="eyebrow">Savol-javob</p>
-        <h2>Ko‘p so‘raladigan savollar</h2>
+        <p class="eyebrow">{E(T['faq_eyebrow'])}</p>
+        <h2>{E(T['faq_h'])}</h2>
       </div>
       <div class="faq">
 {faq_html}
@@ -440,22 +488,18 @@ def build_index():
 {contact()}
   </main>
 """
-    return page(f"{SITE['full_name']} — {SITE['role']} | Biznesni avtomatlashtirish, veb-ilovalar, Telegram botlar",
-                f"{SITE['full_name']} — O‘zbekistonlik full-stack dasturchi. Biznes uchun tizimlar: "
-                "buyurtma va mijozlarni yuritish (CRM), hisob-kitob va ombor, to‘lov qabul qilish, Telegram botlar, "
-                "veb-ilovalar. Ishga tushirishdan keyin qo‘llab-quvvatlash. O‘zbek tilida bepul dasturlash darsliklari.",
-                body, "/", schema=ld(
+    return page(t("index_title"), t("index_desc"), body, "/", schema=ld(
                     person(),
                     {"@type": "FAQPage", "mainEntity": [
                         {"@type": "Question", "name": q,
                          "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]},
                     {"@type": "WebSite", "@id": SITE["url"] + "/#website", "url": SITE["url"] + "/",
-                     "name": SITE["full_name"], "alternateName": SITE["name"], "inLanguage": "uz",
+                     "name": SITE["full_name"], "alternateName": SITE["name"], "inLanguage": list(LANGS),
                      "publisher": {"@id": PERSON_ID}},
-                    {"@type": "ProfilePage", "url": SITE["url"] + "/", "inLanguage": "uz",
+                    {"@type": "ProfilePage", "url": SITE["url"] + L("/"), "inLanguage": LANG,
                      "mainEntity": {"@id": PERSON_ID},
                      "hasPart": [{"@type": "CreativeWork", "name": p["title"],
-                                  "url": f"{SITE['url']}/loyihalar/{p['slug']}/"} for p in PROJECTS]}))
+                                  "url": SITE["url"] + L(f"/loyihalar/{p['slug']}/")} for p in PROJECTS]}))
 
 
 def contact():
@@ -463,8 +507,8 @@ def contact():
       <div class="contact-card">
         <img src="/assets/avatar-96.webp" alt="" loading="lazy" decoding="async" width="72" height="72" />
         <div>
-          <h2>Loyihangiz bormi yoki biznesingizni avtomatlashtirish kerakmi?</h2>
-          <p class="muted">CRM, ERP, SaaS, Telegram bot, SMS eslatmalar, to‘lov integratsiyasi yoki mavjud loyihani qo‘llab-quvvatlash — vazifani yozing, qanday avtomatlashtirish mumkinligini birga ko‘ramiz.</p>
+          <h2>{E(T['contact_h'])}</h2>
+          <p class="muted">{E(T['contact_text'])}</p>
         </div>
         <div class="cta">
           <a class="btn primary" href="{SITE['telegram_url']}" target="_blank" rel="noopener">{ICON_TG} {E(SITE['telegram'])}</a>
@@ -494,64 +538,64 @@ def build_project(i, p):
     visit = ""
     if p.get("site"):
         href, label = p["site"]
-        text = p.get("visit_label") or f"{label} saytini ochish"
+        text = p.get("visit_label") or t("visit_default", label=label)
         visit = f'<a class="btn primary" href="{href}" target="_blank" rel="noopener">{E(text)} ↗</a>'
     body = f"""  <main>
     <article class="wrap detail">
-      <a class="back" href="/#loyihalar">← Barcha loyihalar</a>
+      <a class="back" href="{L('/#loyihalar')}">← {E(T['all_projects'])}</a>
       <header class="detail-head">
         <div class="card-top"><span class="tag">{E(p['tag'])}</span>{site_link(p)}</div>
         <h1>{E(p['title'])}</h1>
         <p class="who">{E(p['role'])}</p>
         <p class="lead">{p['summary']}</p>
         {stack(p['stack'])}
-        <div class="cta">{visit}<a class="btn" href="{SITE['telegram_url']}" target="_blank" rel="noopener">{ICON_TG} Loyiha haqida so‘rash</a></div>
+        <div class="cta">{visit}<a class="btn" href="{SITE['telegram_url']}" target="_blank" rel="noopener">{ICON_TG} {E(T['ask_project'])}</a></div>
         {numbers}
       </header>
 
       <section class="block">
-        <h2>Muammo</h2>
+        <h2>{E(T['h_problem'])}</h2>
         <p>{E(p['problem'])}</p>
       </section>
 
       <section class="block">
-        <h2>Mening rolim</h2>
+        <h2>{E(T['h_role'])}</h2>
         <p>{E(p['my_role'])}</p>
       </section>
 
       <section class="block">
-        <h2>Imkoniyatlar</h2>
+        <h2>{E(T['h_features'])}</h2>
         <div class="feats">{feats}</div>
       </section>
 
       <section class="block">
-        <h2>Arxitektura</h2>
+        <h2>{E(T['h_arch'])}</h2>
         <div class="arch">{arch}</div>
       </section>
 
       <section class="block">
-        <h2>Muhim muhandislik qarorlari</h2>
+        <h2>{E(T['h_decisions'])}</h2>
         <div class="decisions">{decisions}</div>
       </section>
 
-      <nav class="pager" aria-label="Loyihalar">
-        <a href="/loyihalar/{prv['slug']}/"><span>← Oldingi</span><b>{E(prv['name'])}</b></a>
-        <a class="next" href="/loyihalar/{nxt['slug']}/"><span>Keyingi →</span><b>{E(nxt['name'])}</b></a>
+      <nav class="pager" aria-label="{E(T['nav_projects'])}">
+        <a href="{L('/loyihalar/' + prv['slug'] + '/')}"><span>← {E(T['prev'])}</span><b>{E(prv['name'])}</b></a>
+        <a class="next" href="{L('/loyihalar/' + nxt['slug'] + '/')}"><span>{E(T['next'])} →</span><b>{E(nxt['name'])}</b></a>
       </nav>
     </article>
 {contact()}
   </main>
 """
     desc = html.unescape(p["summary"].replace("<b>", "").replace("</b>", ""))
-    url = f"{SITE['url']}/loyihalar/{p['slug']}/"
+    url = SITE["url"] + L(f"/loyihalar/{p['slug']}/")
     work = {"@type": "CreativeWork", "name": p["title"], "url": url, "description": desc,
-            "inLanguage": "uz", "genre": p["tag"], "keywords": ", ".join(p["stack"]),
+            "inLanguage": LANG, "genre": p["tag"], "keywords": ", ".join(p["stack"]),
             "creator": {"@id": PERSON_ID}}
     if p.get("site"):
         work["sameAs"] = p["site"][0]
     return page(f"{p['title']} — {SITE['full_name']}", desc, body, f"/loyihalar/{p['slug']}/",
                 keywords=[p["title"], p["tag"], SITE["full_name"]] + p["stack"] + SITE["keywords"][:6],
-                schema=ld(work, person(), breadcrumbs(("Bosh sahifa", "/"), ("Loyihalar", "/#loyihalar"),
+                schema=ld(work, person(), breadcrumbs((T["home"], "/"), (T["nav_projects"], "/#loyihalar"),
                                                       (p["name"], f"/loyihalar/{p['slug']}/"))))
 
 
@@ -559,12 +603,11 @@ def build_blog_index():
     cards = "\n".join(post_card(p) for p in POSTS)
     body = f"""  <main>
     <section class="wrap section">
-      <a class="back" href="/">← Bosh sahifa</a>
+      <a class="back" href="{L('/')}">← {E(T['home'])}</a>
       <div class="section-head">
-        <p class="eyebrow">Blog</p>
-        <h1 class="h1">Darsliklarim</h1>
-        <p class="muted">O‘zbek tilida dasturlash va tizim dizayni bo‘yicha yozgan darslik va kurslarim.
-          Har birida — nima haqida, kim uchun va qanday qurilgani.</p>
+        <p class="eyebrow">{E(T['nav_blog'])}</p>
+        <h1 class="h1">{E(T['blog_h'])}</h1>
+        <p class="muted">{E(T['blog_index_sub'])}</p>
       </div>
       <div class="grid">
 {cards}
@@ -572,62 +615,66 @@ def build_blog_index():
     </section>
   </main>
 """
-    return page(f"Blog — o‘zbek tilida tizim dizayni va JavaScript darsliklari | {SITE['full_name']}",
-                f"{SITE['full_name']}ning o‘zbek tilidagi bepul darslik va kurslari: tizim dizayni (system design), JavaScript, backend, NestJS.",
-                body, "/blog/", schema=ld(
-                    {"@type": "Blog", "name": f"Blog — {SITE['full_name']}", "url": SITE["url"] + "/blog/",
-                     "inLanguage": "uz", "author": {"@id": PERSON_ID},
+    return page(t("blog_title"), t("blog_desc"), body, "/blog/", schema=ld(
+                    {"@type": "Blog", "name": f"{T['nav_blog']} — {SITE['full_name']}", "url": SITE["url"] + L("/blog/"),
+                     "inLanguage": LANG, "author": {"@id": PERSON_ID},
                      "blogPost": [{"@type": "BlogPosting", "headline": p["title"],
-                                   "url": f"{SITE['url']}/blog/{p['slug']}/"} for p in POSTS]},
-                    person(), breadcrumbs(("Bosh sahifa", "/"), ("Blog", "/blog/"))))
+                                   "url": SITE["url"] + L(f"/blog/{p['slug']}/")} for p in POSTS]},
+                    person(), breadcrumbs((T["home"], "/"), (T["nav_blog"], "/blog/"))))
 
 
 def build_post(i, post):
     paras = "".join(f"<p>{E(x)}</p>" for x in post["body"])
     stats = "".join(f'<div><b>{E(v)}</b><span>{E(l)}</span></div>' for v, l in post.get("stats", []))
     others = "".join(
-        f'<li><a href="/blog/{o["slug"]}/">{E(o["title"])}</a></li>' for o in POSTS if o is not post)
+        f'<li><a href="{L("/blog/" + o["slug"] + "/")}">{E(o["title"])}</a></li>' for o in POSTS if o is not post)
+    note = f'<p class="muted course-lang">{E(T["course_lang_note"])}</p>' if T["course_lang_note"] else ""
     body = f"""  <main>
     <article class="wrap detail post">
-      <a class="back" href="/blog/">← Blog</a>
+      <a class="back" href="{L('/blog/')}">← {E(T['nav_blog'])}</a>
       <header class="detail-head">
-        <span class="tag">Darslik</span>
+        <span class="tag">{E(T['tutorial_tag'])}</span>
         <h1>{E(post['title'])}</h1>
         <p class="lead">{E(post['excerpt'])}</p>
         <div class="numbers">{stats}</div>
-        <div class="cta"><a class="btn primary" href="{post['url']}" target="_blank" rel="noopener">{E(post['cta'])} ↗</a></div>
+        <div class="cta"><a class="btn primary" href="{post['url']}" target="_blank" rel="noopener" hreflang="uz">{E(post['cta'])} ↗</a></div>
+        {note}
       </header>
       <div class="prose">{paras}</div>
-      <div class="cta"><a class="btn primary" href="{post['url']}" target="_blank" rel="noopener">{E(post['cta'])} ↗</a></div>
+      <div class="cta"><a class="btn primary" href="{post['url']}" target="_blank" rel="noopener" hreflang="uz">{E(post['cta'])} ↗</a></div>
       <section class="block">
-        <h2>Boshqa yozuvlar</h2>
+        <h2>{E(T['other_posts'])}</h2>
         <ul class="others">{others}</ul>
       </section>
     </article>
   </main>
 """
-    url = f"{SITE['url']}/blog/{post['slug']}/"
+    url = SITE["url"] + L(f"/blog/{post['slug']}/")
     return page(f"{post['title']} — {SITE['full_name']}", post["excerpt"], body, f"/blog/{post['slug']}/",
                 keywords=post.get("keywords"),
                 schema=ld({"@type": "BlogPosting", "headline": post["title"], "url": url,
                            "keywords": ", ".join(post.get("keywords") or []),
-                           "mainEntityOfPage": url, "description": post["excerpt"], "inLanguage": "uz",
+                           "mainEntityOfPage": url, "description": post["excerpt"], "inLanguage": LANG,
                            "author": {"@id": PERSON_ID}, "image": SITE["url"] + "/assets/og.png",
                            "about": {"@type": "Course", "name": post["title"], "url": post["url"],
                                      "description": post["excerpt"], "inLanguage": "uz",
                                      "provider": {"@id": PERSON_ID}}},
-                          person(), breadcrumbs(("Bosh sahifa", "/"), ("Blog", "/blog/"),
+                          person(), breadcrumbs((T["home"], "/"), (T["nav_blog"], "/blog/"),
                                                 (post["title"], f"/blog/{post['slug']}/"))))
 
 
 def build_404():
-    body = """  <main class="wrap section notfound">
-    <h1 class="h1">Sahifa topilmadi</h1>
-    <p class="muted">Havola eskirgan yoki xato yozilgan bo‘lishi mumkin.</p>
-    <div class="cta"><a class="btn primary" href="/">Bosh sahifaga</a><a class="btn" href="/blog/">Blog</a></div>
+    """GitHub Pages hamma tillar uchun bitta /404.html beradi — o'zbekcha, boshqa tillarga havolalar bilan."""
+    langs = "".join(f'<a class="btn" href="{L("/", lang)}" lang="{lang}">{E(LANG_NAMES[lang])}</a>'
+                    for lang in LANGS if lang != DEFAULT)
+    body = f"""  <main class="wrap section notfound">
+    <h1 class="h1">{E(T['nf_h'])}</h1>
+    <p class="muted">{E(T['nf_text'])}</p>
+    <div class="cta"><a class="btn primary" href="{L('/')}">{E(T['nf_home'])}</a><a class="btn" href="{L('/blog/')}">{E(T['nav_blog'])}</a></div>
+    <div class="cta">{langs}</div>
   </main>
 """
-    return page(f"Topilmadi — {SITE['full_name']}", "Sahifa topilmadi", body, "/404.html")
+    return page(t("nf_title"), T["nf_h"], body, "/404.html", translated=False)
 
 
 def write(rel, content):
@@ -689,6 +736,7 @@ def build_llms(full=False):
         out.append(f"- [{post['title']}]({u}/blog/{post['slug']}/): {post['excerpt']} Kurs: {post['url']}")
         if full:
             out += [""] + post["body"] + [""]
+    out += ["", "## Boshqa tillarda", ""] + [f"- {LANG_NAMES[lang]}: {u}{L('/', lang)}" for lang in LANGS if lang != DEFAULT]
     if not full:
         out += ["", "## Optional", "", f"- [To‘liq matn]({u}/llms-full.txt): barcha loyihalar va darsliklar batafsil"]
     return "\n".join(out) + "\n"
@@ -699,19 +747,40 @@ AI_BOTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-Searc
            "YandexBot", "meta-externalagent", "CCBot"]
 
 
+def build_lang():
+    """Joriy til (use() bilan tanlangan) uchun barcha sahifalarni yozadi; yo'llar ro'yxatini qaytaradi."""
+    d = prefix(LANG).lstrip("/")
+    out = lambda rel: os.path.join(d, rel) if d else rel
+    write(out("index.html"), build_index())
+    for i, p in enumerate(PROJECTS):
+        write(out(f"loyihalar/{p['slug']}/index.html"), build_project(i, p))
+    write(out("konikmalar/index.html"), build_skills())
+    write(out("blog/index.html"), build_blog_index())
+    for i, post in enumerate(POSTS):
+        write(out(f"blog/{post['slug']}/index.html"), build_post(i, post))
+    return ["/", "/konikmalar/", "/blog/"] + [f"/loyihalar/{p['slug']}/" for p in PROJECTS] + [f"/blog/{p['slug']}/" for p in POSTS]
+
+
+def sitemap(paths):
+    """Har bir sahifa barcha tillari bilan (xhtml:link) — Google hreflang'ni sitemap'dan ham o'qiydi."""
+    rows = []
+    for lang in LANGS:
+        for path in paths:
+            alts = "".join(f'<xhtml:link rel="alternate" hreflang="{a}" href="{SITE["url"]}{L(path, a)}"/>' for a in LANGS)
+            rows.append(f"  <url><loc>{SITE['url']}{L(path, lang)}</loc>{alts}</url>\n")
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+            + "".join(rows) + "</urlset>\n")
+
+
 def main():
     minify_css()
-    write("index.html", build_index())
-    for i, p in enumerate(PROJECTS):
-        write(f"loyihalar/{p['slug']}/index.html", build_project(i, p))
-    write("konikmalar/index.html", build_skills())
-    write("blog/index.html", build_blog_index())
-    for i, post in enumerate(POSTS):
-        write(f"blog/{post['slug']}/index.html", build_post(i, post))
+    for lang in LANGS:
+        use(lang)
+        paths = build_lang()
+    use(DEFAULT)
     write("404.html", build_404())
-    urls = ["/", "/konikmalar/", "/blog/"] + [f"/loyihalar/{p['slug']}/" for p in PROJECTS] + [f"/blog/{p['slug']}/" for p in POSTS]
-    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-          + "".join(f"  <url><loc>{SITE['url']}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+    write("sitemap.xml", sitemap(paths))
     write("llms.txt", build_llms())
     write("llms-full.txt", build_llms(full=True))
     # "*" hammasiga ruxsat beradi; AI botlar aniq sanab o'tilgan — ular uchun ochiq ekani ko'rinib tursin.
@@ -725,7 +794,9 @@ def main():
           f"Sitemap: {SITE['url']}/system-design/sitemap.xml\n"
           f"Sitemap: {SITE['url']}/sys_design_44/sitemap.xml\n"
           f"Sitemap: {SITE['url']}/claude-code/sitemap.xml\n")
-    print(f"tayyor: {len(urls)} sahifa")
+    for w in i18n.WARNINGS:
+        print("ogohlantirish:", w)
+    print(f"tayyor: {len(paths) * len(LANGS)} sahifa ({len(LANGS)} til)")
 
 
 if __name__ == "__main__":

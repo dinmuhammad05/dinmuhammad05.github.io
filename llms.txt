@@ -57,6 +57,12 @@
 - [Tizim dizayni kursi: 15 mavzu, ikki qatlam](https://dinmuhammad.uz/blog/tizim-dizayni-kursi/): Mikroservislar, modulli monolit, keshlash, sharding, replikatsiya va boshqalar — har mavzu “Core” va chuqur “Deep/Senior” qatlami bilan, NestJS misollari bilan. Kurs: https://dinmuhammad.uz/system-design/
 - [Tizim dizayni: kompyuterning o‘zidan boshlab](https://dinmuhammad.uz/blog/tizim-dizayni-chuqur-kurs/): Katta tizimlarni eng pastki qatlamdan o‘rganish: kompyuter anatomiyasi, operatsion tizim, protsess va thread, virtual xotira. Kurs: https://dinmuhammad.uz/sys_design_44/kurs/
 
+## Boshqa tillarda
+
+- Русский: https://dinmuhammad.uz/ru/
+- English: https://dinmuhammad.uz/en/
+- Тоҷикӣ: https://dinmuhammad.uz/tg/
+
 ## Optional
 
 - [To‘liq matn](https://dinmuhammad.uz/llms-full.txt): barcha loyihalar va darsliklar batafsil

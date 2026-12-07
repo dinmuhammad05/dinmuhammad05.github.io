@@ -370,3 +370,9 @@ Ko‘p tizim dizayni kurslari to‘g‘ridan-to‘g‘ri serverlar va ma’lumot
 Hozircha ikki bo‘lim tayyor: kompyuter anatomiyasi (tizim yuragi, resurslar chegarasi, real rollar) va operatsion tizim (asosiy tushunchalar, protsess va thread, virtual xotira va izolyatsiya, tizim chaqiruvlari).
 Sayt sof HTML/CSS/JS, build jarayonisiz; o‘rnatib, internetsiz o‘qish mumkin (PWA).
 
+
+## Boshqa tillarda
+
+- Русский: https://dinmuhammad.uz/ru/
+- English: https://dinmuhammad.uz/en/
+- Тоҷикӣ: https://dinmuhammad.uz/tg/
