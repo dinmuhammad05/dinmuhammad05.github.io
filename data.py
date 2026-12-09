@@ -723,7 +723,7 @@ RESUME = {
         "Loyihani to‘liq bir o‘zim olib borish — g‘oyadan ishga tushirishgacha",
         "AI agentlar bilan samarali ishlash (Claude Code, Antigravity): vazifani aniq qo‘yish va natijani tekshirish",
         "Tizimli tahlil va muammoni hal qilish",
-        "Qisqa muddatlarda natija berish",
+        "Mijoz bilan to‘g‘ridan-to‘g‘ri ishlash: talabni texnik vazifaga aylantirish",
         "Jamoada moslashuvchan, hamkorlikda ishlash",
         "Yangi texnologiyalarni tez va mustaqil o‘rganish",
         "Kod tekshiruvi (code review) va texnik hujjatlar",

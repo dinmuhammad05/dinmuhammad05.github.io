@@ -720,7 +720,7 @@ CONTENT = {
             "Carrying a whole project on my own, from idea to launch",
             "Working effectively with AI agents (Claude Code, Antigravity): framing tasks clearly and verifying the output",
             "Systematic analysis and problem solving",
-            "Delivering results on tight deadlines",
+            "Working directly with clients: turning requirements into a technical spec",
             "Adaptable, collaborative teamwork",
             "Learning new technologies quickly and independently",
             "Code review and technical documentation",
