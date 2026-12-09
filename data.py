@@ -719,6 +719,7 @@ RESUME = {
     ],
     "languages": [("O‘zbek tili", "ona tili"), ("Tojik tili", "erkin (C2)"), ("Rus tili", "suhbat darajasi (B1)")],
     "soft": [
+        "Loyihani to‘liq bir o‘zim olib borish — g‘oyadan ishga tushirishgacha",
         "Tizimli tahlil va muammoni hal qilish",
         "Qisqa muddatlarda natija berish",
         "Jamoada moslashuvchan, hamkorlikda ishlash",

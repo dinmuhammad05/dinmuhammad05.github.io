@@ -716,6 +716,7 @@ CONTENT = {
         ],
         "languages": [("Uzbek", "native"), ("Tajik", "fluent (C2)"), ("Russian", "conversational (B1)")],
         "soft": [
+            "Carrying a whole project on my own, from idea to launch",
             "Systematic analysis and problem solving",
             "Delivering results on tight deadlines",
             "Adaptable, collaborative teamwork",

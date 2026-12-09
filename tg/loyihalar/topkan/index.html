@@ -341,6 +341,33 @@
       document.addEventListener("click", function (e) { if (!lang.contains(e.target)) langOpen(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape") langOpen(false); });
 
+      // Til almashtirilganda sahifa tepaga sakramaydi: o'quvchi turgan joy eslab qolinadi va
+      // yangi tildagi sahifada o'sha joy ochiladi. Sahifalar tuzilishi hamma tilda bir xil,
+      // matn uzunligi esa har xil — shuning uchun piksel emas, "nechanchi blok va uning qayeri" saqlanadi.
+      var SEL = "main section, main article, main h1, main h2, main h3, main .card, main .cv-item, " +
+        "main .feat, main .decision, main .faq-item, main .service, main .prose > p";
+      try {
+        var saved = (sessionStorage.getItem("lang-pos") || "").split("|");
+        sessionStorage.removeItem("lang-pos");
+        if (saved[0] === location.pathname && Date.now() - saved[3] < 15000) {
+          var el = document.querySelectorAll(SEL)[+saved[1]];
+          if (el) {
+            var box = el.getBoundingClientRect();
+            window.scrollTo({ top: scrollY + box.top + box.height * saved[2] - 80, behavior: "instant" });
+          }
+        }
+      } catch (e) {}
+      lang.addEventListener("click", function (e) {
+        var a = e.target.closest("a");
+        if (!a || scrollY < 40) return;
+        var els = document.querySelectorAll(SEL), at = -1, part = 0;
+        for (var i = 0; i < els.length; i++) {
+          var r = els[i].getBoundingClientRect();
+          if (r.top <= 80 && r.bottom > 80) { at = i; part = (80 - r.top) / r.height; }
+        }
+        try { if (at >= 0) sessionStorage.setItem("lang-pos", [a.pathname, at, part.toFixed(4), Date.now()].join("|")); } catch (e) {}
+      });
+
       // Rezyume mundarijasi: ko'rinib turgan bo'lim belgilanadi.
       var toc = document.querySelector(".cv-toc");
       if (toc) {
