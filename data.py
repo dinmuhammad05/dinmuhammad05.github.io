@@ -120,6 +120,7 @@ SKILLS = [
         "items": [
             ("Claude API", "core"), ("OpenAI API", "core"), ("Google Gemini", "use"), ("LangChain", "use"),
             ("RAG", "use"), ("Prompt engineering", "core"), ("Tool-use / structured output", "core"),
+            ("Claude Code", "core"), ("Antigravity", "core"),
             ("Telegram Bot API", "core"), ("Eskiz SMS", "use"), ("Google / Apple / LinkedIn OAuth", "use"),
             ("S3 / R2 / MinIO", "core"),
         ],
@@ -720,6 +721,7 @@ RESUME = {
     "languages": [("O‘zbek tili", "ona tili"), ("Tojik tili", "erkin (C2)"), ("Rus tili", "suhbat darajasi (B1)")],
     "soft": [
         "Loyihani to‘liq bir o‘zim olib borish — g‘oyadan ishga tushirishgacha",
+        "AI agentlar bilan samarali ishlash (Claude Code, Antigravity): vazifani aniq qo‘yish va natijani tekshirish",
         "Tizimli tahlil va muammoni hal qilish",
         "Qisqa muddatlarda natija berish",
         "Jamoada moslashuvchan, hamkorlikda ishlash",

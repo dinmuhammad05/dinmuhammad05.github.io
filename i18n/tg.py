@@ -205,6 +205,7 @@ CONTENT = {
             "items": [
                 "Claude API", "OpenAI API", "Google Gemini", "LangChain",
                 "RAG", "Prompt engineering", "Tool-use / structured output",
+                "Claude Code", "Antigravity",
                 "Telegram Bot API", "Eskiz SMS", "Google / Apple / LinkedIn OAuth",
                 "S3 / R2 / MinIO",
             ],
@@ -718,6 +719,7 @@ CONTENT = {
         "languages": [("Забони ӯзбекӣ", "забони модарӣ"), ("Забони тоҷикӣ", "озод (C2)"), ("Забони русӣ", "сатҳи гуфтугӯӣ (B1)")],
         "soft": [
             "Мустақилона пеш бурдани тамоми лоиҳа — аз ғоя то ба кор андохтан",
+            "Кори самаранок бо агентҳои AI (Claude Code, Antigravity): гузориши дақиқи вазифа ва санҷиши натиҷа",
             "Таҳлили системавӣ ва ҳалли мушкилот",
             "Ба даст овардани натиҷа дар мӯҳлатҳои кӯтоҳ",
             "Кори чандир ва ҳамкорона дар даста",

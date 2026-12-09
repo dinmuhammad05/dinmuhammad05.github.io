@@ -41,7 +41,7 @@ Backendga urg‘u bergan full-stack dasturchi. NestJS, Node.js va TypeScript’d
 - **Backend**: TypeScript, Node.js, NestJS, Express, Fastify, Koa.js, REST API, GraphQL, gRPC, WebSocket · Socket.IO, Swagger / OpenAPI, BullMQ navbatlari, RabbitMQ, Mikroservislar, Modulli monolit, Clean Architecture
 - **Ma’lumotlar bazasi**: PostgreSQL, Prisma, TypeORM, Redis, MongoDB, Mongoose, MySQL, Sequelize
 - **Frontend**: React, Next.js (App Router), Vite, Tailwind CSS, shadcn/ui, MUI, Ant Design, TanStack Query, Zustand, Redux, i18n
-- **Sun’iy intellekt va integratsiyalar**: Claude API, OpenAI API, Google Gemini, LangChain, RAG, Prompt engineering, Tool-use / structured output, Telegram Bot API, Eskiz SMS, Google / Apple / LinkedIn OAuth, S3 / R2 / MinIO
+- **Sun’iy intellekt va integratsiyalar**: Claude API, OpenAI API, Google Gemini, LangChain, RAG, Prompt engineering, Tool-use / structured output, Claude Code, Antigravity, Telegram Bot API, Eskiz SMS, Google / Apple / LinkedIn OAuth, S3 / R2 / MinIO
 - **To‘lov tizimlari**: Payme, Click, Uzum Bank, Octobank, Pay4Game, Trax, Paddle, Binance Pay
 - **Infratuzilma va DevOps**: Docker · docker-compose, Nginx, PM2, VPS (Ubuntu), AWS, DigitalOcean, GitHub Actions · CI/CD, Git, SSL · zaxira nusxalar, Loglash va monitoring, k6 yuklama testlari, Postman
 - **Muhandislik va xavfsizlik**: Tizim dizayni (System Design), Texnik topshiriq va hujjatlashtirish, Ko‘p tashkilotli (multi-tenant) SaaS, JWT rotatsiyasi · RBAC, Shifrlash · rate limit, Taqsimlangan tizimlar (o‘rganyapman), AI-agentli ilovalar (o‘rganyapman)

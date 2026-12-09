@@ -207,6 +207,7 @@ CONTENT = {
             "items": [
                 "Claude API", "OpenAI API", "Google Gemini", "LangChain",
                 "RAG", "Prompt engineering", "Tool-use / structured output",
+                "Claude Code", "Antigravity",
                 "Telegram Bot API", "Eskiz SMS", "Google / Apple / LinkedIn OAuth",
                 "S3 / R2 / MinIO",
             ],
@@ -714,6 +715,7 @@ CONTENT = {
         "languages": [("Узбекский", "родной"), ("Таджикский", "свободно (C2)"), ("Русский", "разговорный (B1)")],
         "soft": [
             "Самостоятельное ведение проекта целиком — от идеи до запуска",
+            "Эффективная работа с AI-агентами (Claude Code, Antigravity): чёткая постановка задачи и проверка результата",
             "Системный анализ и решение проблем",
             "Результат в сжатые сроки",
             "Гибкость и командная работа",
