@@ -6,6 +6,7 @@ Natija repo ildiziga yoziladi: index.html, loyihalar/<slug>/, blog/, blog/<slug>
 404.html, sitemap.xml, robots.txt. GitHub Pages ularni to'g'ridan-to'g'ri beradi.
 O'zbekcha — ildizda (/), boshqa tillar — /ru/, /en/, /tg/ ichida, bir xil tuzilma bilan.
 """
+import hashlib
 import html
 import json
 import os
@@ -21,6 +22,7 @@ E = html.escape
 # Joriy til va uning mazmuni. use(lang) ularni almashtiradi; quyidagi funksiyalar shu
 # global nomlardan o'qiydi, shuning uchun har bir til uchun bir xil kod ishlaydi.
 LANG = DEFAULT
+CSS_VERSION = ""
 T = {}
 SITE = SERVICES = SUPPORT = SKILL_LEVELS = SKILLS = FAQ = PROJECTS = POSTS = RESUME = None
 
@@ -120,14 +122,23 @@ def alternates(path):
     return out + f'  <link rel="alternate" hreflang="x-default" href="{SITE["url"]}{L(path, DEFAULT)}" />\n'
 
 
+ICON_GLOBE = ('<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/>'
+              '<path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg>')
+
+
 def lang_menu(path):
-    """Til tanlash: shu sahifaning boshqa tildagi versiyasiga havola."""
+    """Til tanlash: shu sahifaning boshqa tildagi versiyasiga havola.
+
+    Keng ekranda — doim ko'rinib turadigan to'rtta tugma (bir bosishda almashadi);
+    tor ekranda joy yetmaydi, shuning uchun bitta tugma va ochiladigan ro'yxat.
+    """
     items = "".join(
-        f'<li><a href="{L(path or "/", lang)}" hreflang="{lang}" lang="{lang}"'
+        f'<li><a href="{L(path or "/", lang)}" hreflang="{lang}" lang="{lang}" title="{E(LANG_NAMES[lang])}"'
         + (' aria-current="page"' if lang == LANG else "")
-        + f'>{E(LANG_NAMES[lang])}<span>{LANG_SHORT[lang]}</span></a></li>' for lang in LANGS)
-    return (f'<details class="lang"><summary aria-label="{E(T["lang_menu_aria"])}">{LANG_SHORT[LANG]}</summary>'
-            f'<ul>{items}</ul></details>')
+        + f'><b>{LANG_SHORT[lang]}</b><span>{E(LANG_NAMES[lang])}</span></a></li>' for lang in LANGS)
+    return (f'<div class="lang"><button class="lang-btn" type="button" aria-label="{E(T["lang_menu_aria"])}" '
+            f'aria-expanded="false">{ICON_GLOBE}{LANG_SHORT[LANG]}</button>'
+            f'<ul class="lang-list" aria-label="{E(T["lang_menu_aria"])}">{items}</ul></div>')
 
 
 def page(title, description, body, path, og_image="/assets/og.png", schema="", keywords=None, translated=True):
@@ -158,7 +169,7 @@ def page(title, description, body, path, og_image="/assets/og.png", schema="", k
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/assets/avatar.jpg" />
   <script>try{{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
-  <link rel="stylesheet" href="/style.min.css" />
+  <link rel="stylesheet" href="/style.min.css?v={CSS_VERSION}" />
   <link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt" />
 {schema}</head>
 <body>
@@ -217,10 +228,42 @@ def page(title, description, body, path, og_image="/assets/og.png", schema="", k
       }});
       document.getElementById("y").textContent = new Date().getFullYear();
 
-      // Til menyusi: tashqariga bosilsa yoki Esc bosilsa yopiladi.
-      var lang = document.querySelector(".lang");
-      document.addEventListener("click", function (e) {{ if (lang.open && !lang.contains(e.target)) lang.open = false; }});
-      document.addEventListener("keydown", function (e) {{ if (e.key === "Escape") lang.open = false; }});
+      // Til menyusi (tor ekranda): tugma ochadi; tashqariga bosilsa yoki Esc bosilsa yopiladi.
+      var lang = document.querySelector(".lang"), langBtn = lang.querySelector(".lang-btn");
+      function langOpen(on) {{
+        lang.classList.toggle("open", on); langBtn.setAttribute("aria-expanded", on ? "true" : "false");
+        // JS'siz zaxira (:focus-within) ro'yxatni ochiq ushlab qolmasligi uchun.
+        if (!on && lang.contains(document.activeElement)) document.activeElement.blur();
+      }}
+      langBtn.addEventListener("click", function () {{ langOpen(!lang.classList.contains("open")); }});
+      document.addEventListener("click", function (e) {{ if (!lang.contains(e.target)) langOpen(false); }});
+      document.addEventListener("keydown", function (e) {{ if (e.key === "Escape") langOpen(false); }});
+
+      // Rezyume mundarijasi: ko'rinib turgan bo'lim belgilanadi.
+      var toc = document.querySelector(".cv-toc");
+      if (toc) {{
+        var links = {{}}, current = null;
+        toc.querySelectorAll("a").forEach(function (a) {{ links[a.hash.slice(1)] = a; }});
+        function mark(id) {{
+          if (id === current || !links[id]) return;
+          if (current) links[current].classList.remove("on");
+          current = id; links[id].classList.add("on");
+          // Tor ekranda mundarija gorizontal: belgilangan bo'limni ko'rinadigan joyga suramiz.
+          var a = links[id];
+          if (toc.scrollWidth > toc.clientWidth) toc.scrollLeft = a.offsetLeft - (toc.clientWidth - a.offsetWidth) / 2;
+        }}
+        // Faol bo'lim — tepasi ekran yuqorisidagi chiziqdan o'tgan oxirgi bo'lim.
+        var line = 140, queued = false;
+        function spy() {{
+          queued = false;
+          var id, found = null;
+          for (id in links) if (document.getElementById(id).getBoundingClientRect().top <= line) found = id;
+          if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) found = id;
+          if (found) mark(found);
+        }}
+        window.addEventListener("scroll", function () {{ if (!queued) {{ queued = true; requestAnimationFrame(spy); }} }}, {{ passive: true }});
+        spy();
+      }}
 
       // Eslatma: bir marta, sahifaning yarmidan keyin yoki 25 soniyadan keyin.
       // Yopilsa — 1 kun ko‘rsatilmaydi. Aloqa bo'limi ko'rinib turganda chiqmaydi.
@@ -564,8 +607,14 @@ def build_resume():
         f'<span class="cv-when">{E(x["period"])}</span></div><p>{E(x["text"])}</p></div>' for x in R["education"])
     langs = "".join(f"<li><b>{E(n)}</b> — {E(lvl)}</li>" for n, lvl in R["languages"])
     soft = "".join(f"<li>{E(x)}</li>" for x in R["soft"])
+    sections = [("qisqacha", "resume_h_summary"), ("tajriba", "resume_h_experience"), ("loyihalar", "resume_h_projects"),
+                ("boshqa-loyihalar", "resume_h_more"), ("texnologiyalar", "resume_h_skills"), ("talim", "resume_h_education"),
+                ("tillar", "resume_h_languages")]
+    toc = "".join(f'<a href="#{i}">{E(T[k])}</a>' for i, k in sections)
     body = f"""  <main>
-    <article class="wrap detail resume">
+    <div class="wrap cv-layout">
+    <nav class="cv-toc no-print" aria-label="{E(T['nav_aria'])}">{toc}</nav>
+    <article class="detail resume">
       <a class="back" href="{L('/')}">← {E(T['home'])}</a>
       <header class="detail-head">
         <p class="eyebrow">{E(T['nav_resume'])}</p>
@@ -579,37 +628,37 @@ def build_resume():
         </div>
       </header>
 
-      <section class="block">
+      <section class="block" id="qisqacha">
         <h2>{E(T['resume_h_summary'])}</h2>
         <p>{E(R['summary'])}</p>
       </section>
 
-      <section class="block">
+      <section class="block" id="tajriba">
         <h2>{E(T['resume_h_experience'])}</h2>
         {jobs}
       </section>
 
-      <section class="block">
+      <section class="block" id="loyihalar">
         <h2>{E(T['resume_h_projects'])}</h2>
         {projects}
       </section>
 
-      <section class="block">
+      <section class="block" id="boshqa-loyihalar">
         <h2>{E(T['resume_h_more'])}</h2>
         {more}
       </section>
 
-      <section class="block">
+      <section class="block" id="texnologiyalar">
         <h2>{E(T['resume_h_skills'])}</h2>
         <div class="cv-skills">{skills}</div>
       </section>
 
-      <section class="block">
+      <section class="block" id="talim">
         <h2>{E(T['resume_h_education'])}</h2>
         {edu}
       </section>
 
-      <section class="block cv-two">
+      <section class="block cv-two" id="tillar">
         <div>
           <h2>{E(T['resume_h_languages'])}</h2>
           <ul class="cv-list">{langs}</ul>
@@ -620,6 +669,7 @@ def build_resume():
         </div>
       </section>
     </article>
+    </div>
 {contact(resume=False)}
   </main>
 """
@@ -803,6 +853,9 @@ def minify_css():
     css = re.sub(r"\s*([{};:,>])\s*", r"\1", css)
     css = css.replace(";}", "}")
     write("style.min.css", css.strip())
+    # Manzilga mazmun xeshi qo'shiladi: uslub o'zgarsa, brauzer eski keshdagi faylni ishlatmaydi.
+    global CSS_VERSION
+    CSS_VERSION = hashlib.sha1(css.strip().encode()).hexdigest()[:8]
 
 
 def plain(text):

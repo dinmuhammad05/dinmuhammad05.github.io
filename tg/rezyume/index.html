@@ -29,7 +29,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/assets/avatar.jpg" />
   <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="stylesheet" href="/style.min.css" />
+  <link rel="stylesheet" href="/style.min.css?v=c3ea7a6c" />
   <link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt" />
   <script type="application/ld+json">
 {
@@ -220,14 +220,16 @@
         <a class="hide-md" href="/tg/rezyume/">Резюме</a>
         <a class="hide-sm" href="/tg/#aloqa">Тамос</a>
       </nav>
-      <details class="lang"><summary aria-label="Интихоби забон">TJ</summary><ul><li><a href="/rezyume/" hreflang="uz" lang="uz">O‘zbekcha<span>UZ</span></a></li><li><a href="/ru/rezyume/" hreflang="ru" lang="ru">Русский<span>RU</span></a></li><li><a href="/en/rezyume/" hreflang="en" lang="en">English<span>EN</span></a></li><li><a href="/tg/rezyume/" hreflang="tg" lang="tg" aria-current="page">Тоҷикӣ<span>TJ</span></a></li></ul></details>
+      <div class="lang"><button class="lang-btn" type="button" aria-label="Интихоби забон" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg>TJ</button><ul class="lang-list" aria-label="Интихоби забон"><li><a href="/rezyume/" hreflang="uz" lang="uz" title="O‘zbekcha"><b>UZ</b><span>O‘zbekcha</span></a></li><li><a href="/ru/rezyume/" hreflang="ru" lang="ru" title="Русский"><b>RU</b><span>Русский</span></a></li><li><a href="/en/rezyume/" hreflang="en" lang="en" title="English"><b>EN</b><span>English</span></a></li><li><a href="/tg/rezyume/" hreflang="tg" lang="tg" title="Тоҷикӣ" aria-current="page"><b>TJ</b><span>Тоҷикӣ</span></a></li></ul></div>
       <button class="theme" type="button" aria-label="Иваз кардани реҷаи ранг" title="Равшан / торик">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" /></svg>
       </button>
     </div>
   </header>
   <main>
-    <article class="wrap detail resume">
+    <div class="wrap cv-layout">
+    <nav class="cv-toc no-print" aria-label="Бахшҳо"><a href="#qisqacha">Мухтасар</a><a href="#tajriba">Таҷрибаи корӣ</a><a href="#loyihalar">Лоиҳаҳои асосӣ</a><a href="#boshqa-loyihalar">Лоиҳаҳои дигар</a><a href="#texnologiyalar">Малакаҳои техникӣ</a><a href="#talim">Таҳсилот ва курсҳо</a><a href="#tillar">Забонҳо</a></nav>
+    <article class="detail resume">
       <a class="back" href="/tg/">← Саҳифаи асосӣ</a>
       <header class="detail-head">
         <p class="eyebrow">Резюме</p>
@@ -241,37 +243,37 @@
         </div>
       </header>
 
-      <section class="block">
+      <section class="block" id="qisqacha">
         <h2>Мухтасар</h2>
         <p>Барномасози full-stack бо таваҷҷуҳи асосӣ ба backend. Дар NestJS, Node.js ва TypeScript системаҳои амалкунандае месозам, ки ба сарбории баланд тобоваранд: микросервисҳо (gRPC, RabbitMQ), барномаҳои вақти воқеӣ (WebSocket), ҳамгироӣ бо AI ва системаҳои пардохт (Payme, Click, Binance Pay). Дар қисми frontend бо React ва Next.js панелҳои админ, кабинетҳо ва сайтҳо месозам. Барномаҳоро дар AWS, DigitalOcean ва VPS ҷойгир карда, нигоҳдорӣ мекунам. Ба тарҳрезии система шавқ дорам ва дар ин мавзӯъ бо забони ӯзбекӣ курсҳо менависам.</p>
       </section>
 
-      <section class="block">
+      <section class="block" id="tajriba">
         <h2>Таҷрибаи корӣ</h2>
         <div class="cv-item"><div class="cv-row"><h3>Барномасози full-stack (бо таваҷҷуҳ ба backend) · Devline</h3><span class="cv-when">Октябри 2025 — то ҳол</span></div><ul><li>Сохтан ва ба истифода додани сервисҳои backend-и амалкунанда бо меъмории микросервисӣ дар NestJS ва TypeScript.</li><li>Имкониятҳои вақти воқеӣ дар асоси WebSocket — бо садҳо пайвастшавии ҳамзамон.</li><li>Алоқаи байни сервисҳо — gRPC ва RabbitMQ; ҳолат, кеш ва геоҷустуҷӯ — дар Redis.</li><li>Ҳамгироӣ бо хизматҳои берунӣ: пардохт (Payme), SMS (Eskiz) ва API-ҳои AI (OpenAI, Claude).</li><li>Frontend: панелҳои админ, кабинетҳои мизоҷон ва веб-сайтҳо дар Next.js ва React.</li><li>Ҷойгиркунӣ ва нигоҳдории барномаҳо дар AWS ва DigitalOcean; ҳуҷҷатгузории пурраи REST API бо Swagger.</li></ul></div>
       </section>
 
-      <section class="block">
+      <section class="block" id="loyihalar">
         <h2>Лоиҳаҳои асосӣ</h2>
         <div class="cv-item"><div class="cv-row"><h3><a href="/tg/loyihalar/topkan/">Topkan — интихоби номзадҳо бо AI</a></h3><span class="cv-when">Full-stack · backend, веб-барнома, AI ва Telegram</span></div><p>HR вакансия эҷод мекунад, система «smart-link» медиҳад ва HR онро дар каналҳои Telegram паҳн мекунад. Номзадҳо тавассути пайванд ё бот дархост мефиристанд, ҳар як резюме бошад, аз рӯи мувофиқат ба талаботи вакансия бо <b>0–100 хол</b> ба таври худкор арзёбӣ мешавад.</p><p class="cv-tech">NestJS · Prisma · PostgreSQL · Redis · BullMQ · Next.js · Claude API · Telegram Bot</p></div><div class="cv-item"><div class="cv-row"><h3><a href="/tg/loyihalar/falaq/">Falaq — китобҳои аудиоӣ ва электронӣ</a></h3><span class="cv-when">Backend, веб-сайт ва панели админ · барномаи мобилиро узви дигари даста сохтааст</span></div><p>Платформае, ки дар он китобро як бор харида, онлайн гӯш кардан ва хондан, инчунин бе интернет истифода бурдан мумкин аст. Вазифаи асосии муҳандисӣ — <b>ҳифзи контент</b>: файлҳо рамзгузорӣ шудаанд, калид ба дастгоҳ баста шудааст.</p><p class="cv-tech">NestJS 11 · TypeORM · PostgreSQL · Redis · BullMQ · Cloudflare R2 · Next.js · React</p></div><div class="cv-item"><div class="cv-row"><h3><a href="/tg/loyihalar/smart-taxi/">Smart Taxi — платформаи даъвати таксӣ</a></h3><span class="cv-when">Барномасози backend · дар дастаи Devline</span></div><p>Қисми backend-и платформаи амалкунандаи даъвати таксӣ: <b>микросервисҳои gRPC</b>, пайгирии ронандагон дар вақти воқеӣ, чат дар дохили барнома ва пардохт тавассути Payme.</p><p class="cv-tech">NestJS · gRPC · RabbitMQ · Redis · WebSocket · Payme · Nginx</p></div><div class="cv-item"><div class="cv-row"><h3><a href="/tg/loyihalar/techjobs/">TechJobs — ERP-и дохилӣ ва боти Telegram</a></h3><span class="cv-when">Full-stack · системаи идоракунии дохилӣ (ERP) ва боти Telegram</span></div><p><b>Системаи идоракунии дохилӣ</b> барои платформае, ки мутахассисони IT ва корфармоёнро ба ҳам мепайвандад: санҷиши корфармоён, модератсияи вакансияҳо, обунаҳо ва пардохтҳо, омор — ва боти Telegram, ки бо ҳамаи инҳо пайваст аст.</p><p class="cv-tech">NestJS · TypeORM · PostgreSQL · Redis · Next.js · TanStack Query · Telegram Bot API</p></div><div class="cv-item"><div class="cv-row"><h3><a href="/tg/loyihalar/apteka-crm/">Apteka CRM — касса ва анбор барои дорухонаҳо</a></h3><span class="cv-when">Full-stack · backend ва frontend</span></div><p>SaaS барои якчанд дорухона: касса, анбор, ҳисоботҳо ва консоли супер-админ (агар обуна ба охир расад, дорухона худкор баста мешавад).</p><p class="cv-tech">NestJS · Prisma · PostgreSQL · React 19 · Vite · TanStack Query · Tailwind</p></div><div class="cv-item"><div class="cv-row"><h3><a href="/tg/loyihalar/almazpro/">Almazpro — мағозаи асъори бозӣ</a></h3><span class="cv-when">Full-stack · backend ва веб-сайт</span></div><p>Мағозае, ки ба корбарони Bigo Live алмос мефурӯшад. Пас аз пардохт алмосҳо <b>ба таври худкор</b> тавассути API-и провайдер ба ID-и корбар расонида мешаванд.</p><p class="cv-tech">NestJS · Prisma · PostgreSQL · BullMQ · Next.js · next-intl</p></div><div class="cv-item"><div class="cv-row"><h3><a href="/tg/loyihalar/klinika-erp/">Klinika ERP — қабул ва ёдраскуниҳои SMS</a></h3><span class="cv-when">Full-stack · ERP-и дохилӣ (сайти духтурро дастаи дигар сохтааст)</span></div><p>Системаи дохилӣ барои духтур: вақти қабули беморон нигоҳ дошта мешавад ва ба ҳар бемор пеш аз омаданаш <b>ёдраскунии SMS</b> фиристода мешавад. Чӣ қадар пештар ёдрас карданро худи духтур интихоб мекунад.</p><p class="cv-tech">NestJS · React · Redis · BullMQ · Хизмати SMS</p></div><div class="cv-item"><div class="cv-row"><h3><a href="/tg/loyihalar/autotrad/">AutoTrad — боти сигналҳои бозор</a></h3><span class="cv-when">Пурра худам</span></div><p>Боте, ки ҷуфтҳои Binance Futures-ро дар вақти воқеӣ пайгирӣ мекунад, намунаҳои графикии «M» ва «W»-ро меёбад ва ба Telegram сигнал мефиристад.</p><p class="cv-tech">TypeScript · Node.js · grammY · SQLite · Zod · Vitest · Docker</p></div><div class="cv-item"><div class="cv-row"><h3><a href="/tg/loyihalar/talim/">Лоиҳаҳои таълимӣ</a></h3><span class="cv-when">Full-stack</span></div><p>Платформаи омӯзиши забони ҷопонӣ ва барномаи имтиҳони ронандагӣ барои марказҳои таълимӣ.</p><p class="cv-tech">NestJS · Prisma · BullMQ · Socket.IO · Electron · React · PostgreSQL</p></div>
       </section>
 
-      <section class="block">
+      <section class="block" id="boshqa-loyihalar">
         <h2>Лоиҳаҳои дигар</h2>
         <div class="cv-item"><h3>X → Telegram: конвейери AI-и ахбор</h3><p>Конвейери худкор, ки постҳоро аз аккаунтҳои интихобшудаи молиявии X (Twitter) гирифта, бо OpenAI тарҷума мекунад ва дар канали Telegram ҷойгир мекунад. Ҷадвал, ҳаҷми рӯзона, манбаъҳо, фосилаҳо, промптҳо ва админҳо — ҳамааш тавассути бот танзим мешавад.</p><p class="cv-tech">Node.js · OpenAI API · Telegram Bot API</p></div><div class="cv-item"><h3>ERP барои маркази таълимӣ</h3><p>Платформаи пурраи таълимӣ бо нақшҳои омӯзгор ва хонанда: дарсҳо дар шакли ҳуҷҷат ва видео, тавассути плеери ҳифзшуда. Қабате, ки видеоро аз зеркашӣ тавассути васеъкуниҳои браузер ва дигар усулҳои маъмул ҳифз мекунад.</p><p class="cv-tech">NestJS · React · PostgreSQL</p></div><div class="cv-item"><h3>Nasiya App</h3><p>Қисми backend-и барномаи мобилӣ, ки ба тоҷирони Ӯзбекистон дар пешбурди савдои насия (фурӯш бо пардохти қисм-қисм) ва пардохтҳои он кумак мекунад.</p><p class="cv-tech">NestJS · PostgreSQL</p></div><div class="cv-item"><h3>Medigo (AI, тиб)</h3><p>Чатбот дар асоси OpenAI API: ба беморон роҳнамоии ибтидоӣ ва ҷавоби фаврӣ медиҳад, коркарди дархостҳои тиббиро автоматикунонӣ мекунад.</p><p class="cv-tech">NestJS · OpenAI API</p></div><div class="cv-item"><h3>Distriblink (боти Telegram)</h3><p>Боти бисёрзабонаи Telegram, ки дилерон ва дистрибюторонро ба ҳам мепайвандад, бо пардохт тавассути Payme.</p><p class="cv-tech">Node.js · Telegraf · Payme</p></div>
       </section>
 
-      <section class="block">
+      <section class="block" id="texnologiyalar">
         <h2>Малакаҳои техникӣ</h2>
         <div class="cv-skills"><div class="cv-skill"><b>Backend</b><span>TypeScript, Node.js, NestJS, Express, Fastify, Koa.js, REST API, GraphQL, gRPC, WebSocket · Socket.IO, Swagger / OpenAPI, Навбатҳои BullMQ, RabbitMQ, Микросервисҳо, Монолити модулӣ, Clean Architecture</span></div><div class="cv-skill"><b>Пойгоҳи додаҳо</b><span>PostgreSQL, Prisma, TypeORM, Redis, MongoDB, Mongoose, MySQL, Sequelize</span></div><div class="cv-skill"><b>Frontend</b><span>React, Next.js (App Router), Vite, Tailwind CSS, shadcn/ui, MUI, Ant Design, TanStack Query, Zustand, Redux, i18n</span></div><div class="cv-skill"><b>Зеҳни сунъӣ ва ҳамгироиҳо</b><span>Claude API, OpenAI API, Google Gemini, LangChain, RAG, Prompt engineering, Tool-use / structured output, Telegram Bot API, Eskiz SMS, Google / Apple / LinkedIn OAuth, S3 / R2 / MinIO</span></div><div class="cv-skill"><b>Системаҳои пардохт</b><span>Payme, Click, Uzum Bank, Octobank, Pay4Game, Paddle, Binance Pay</span></div><div class="cv-skill"><b>Инфрасохтор ва DevOps</b><span>Docker · docker-compose, Nginx, PM2, VPS (Ubuntu), AWS, DigitalOcean, GitHub Actions · CI/CD, Git, SSL · нусхаҳои эҳтиётӣ, Логгирӣ ва мониторинг, Санҷишҳои сарбории k6, Postman</span></div><div class="cv-skill"><b>Муҳандисӣ ва амният</b><span>Тарҳрезии система (System Design), Супориши техникӣ ва ҳуҷҷатгузорӣ, SaaS-и бисёрташкилотӣ (multi-tenant), Ротатсияи JWT · RBAC, Рамзгузорӣ · rate limit</span></div></div>
       </section>
 
-      <section class="block">
+      <section class="block" id="talim">
         <h2>Таҳсилот ва курсҳо</h2>
         <div class="cv-item"><div class="cv-row"><h3>Курси System Design · 42.uz</h3><span class="cv-when">Хатм шудааст</span></div><p>Ментор: Azimjon Pulatov (Google SWE). Дониши амиқи амалӣ оид ба системаҳои мураккаб ва миқёспазир: системаҳои тақсимшуда, кешкунӣ, тақсими сарборӣ ва шардинг.</p></div><div class="cv-item"><div class="cv-row"><h3>Барномасозии Full Stack · Najot Ta’lim</h3><span class="cv-when">Январ — декабри 2025</span></div><p>Барномаи пуршиддат ва ба лоиҳаҳо асосёфта оид ба Node.js, React.js ва технологияҳои муосири веб.</p></div>
       </section>
 
-      <section class="block cv-two">
+      <section class="block cv-two" id="tillar">
         <div>
           <h2>Забонҳо</h2>
           <ul class="cv-list"><li><b>Забони ӯзбекӣ</b> — забони модарӣ</li><li><b>Забони тоҷикӣ</b> — озод (C2)</li><li><b>Забони русӣ</b> — сатҳи гуфтугӯӣ (B1)</li></ul>
@@ -282,6 +284,7 @@
         </div>
       </section>
     </article>
+    </div>
     <section id="aloqa" class="wrap section contact">
       <div class="contact-card">
         <img src="/assets/avatar-96.webp" alt="" loading="lazy" decoding="async" width="72" height="72" />
@@ -332,10 +335,42 @@
       });
       document.getElementById("y").textContent = new Date().getFullYear();
 
-      // Til menyusi: tashqariga bosilsa yoki Esc bosilsa yopiladi.
-      var lang = document.querySelector(".lang");
-      document.addEventListener("click", function (e) { if (lang.open && !lang.contains(e.target)) lang.open = false; });
-      document.addEventListener("keydown", function (e) { if (e.key === "Escape") lang.open = false; });
+      // Til menyusi (tor ekranda): tugma ochadi; tashqariga bosilsa yoki Esc bosilsa yopiladi.
+      var lang = document.querySelector(".lang"), langBtn = lang.querySelector(".lang-btn");
+      function langOpen(on) {
+        lang.classList.toggle("open", on); langBtn.setAttribute("aria-expanded", on ? "true" : "false");
+        // JS'siz zaxira (:focus-within) ro'yxatni ochiq ushlab qolmasligi uchun.
+        if (!on && lang.contains(document.activeElement)) document.activeElement.blur();
+      }
+      langBtn.addEventListener("click", function () { langOpen(!lang.classList.contains("open")); });
+      document.addEventListener("click", function (e) { if (!lang.contains(e.target)) langOpen(false); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") langOpen(false); });
+
+      // Rezyume mundarijasi: ko'rinib turgan bo'lim belgilanadi.
+      var toc = document.querySelector(".cv-toc");
+      if (toc) {
+        var links = {}, current = null;
+        toc.querySelectorAll("a").forEach(function (a) { links[a.hash.slice(1)] = a; });
+        function mark(id) {
+          if (id === current || !links[id]) return;
+          if (current) links[current].classList.remove("on");
+          current = id; links[id].classList.add("on");
+          // Tor ekranda mundarija gorizontal: belgilangan bo'limni ko'rinadigan joyga suramiz.
+          var a = links[id];
+          if (toc.scrollWidth > toc.clientWidth) toc.scrollLeft = a.offsetLeft - (toc.clientWidth - a.offsetWidth) / 2;
+        }
+        // Faol bo'lim — tepasi ekran yuqorisidagi chiziqdan o'tgan oxirgi bo'lim.
+        var line = 140, queued = false;
+        function spy() {
+          queued = false;
+          var id, found = null;
+          for (id in links) if (document.getElementById(id).getBoundingClientRect().top <= line) found = id;
+          if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) found = id;
+          if (found) mark(found);
+        }
+        window.addEventListener("scroll", function () { if (!queued) { queued = true; requestAnimationFrame(spy); } }, { passive: true });
+        spy();
+      }
 
       // Eslatma: bir marta, sahifaning yarmidan keyin yoki 25 soniyadan keyin.
       // Yopilsa — 1 kun ko‘rsatilmaydi. Aloqa bo'limi ko'rinib turganda chiqmaydi.

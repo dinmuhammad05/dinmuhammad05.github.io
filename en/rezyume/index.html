@@ -29,7 +29,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/assets/avatar.jpg" />
   <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="stylesheet" href="/style.min.css" />
+  <link rel="stylesheet" href="/style.min.css?v=c3ea7a6c" />
   <link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt" />
   <script type="application/ld+json">
 {
@@ -220,14 +220,16 @@
         <a class="hide-md" href="/en/rezyume/">Resume</a>
         <a class="hide-sm" href="/en/#aloqa">Contact</a>
       </nav>
-      <details class="lang"><summary aria-label="Choose language">EN</summary><ul><li><a href="/rezyume/" hreflang="uz" lang="uz">O‘zbekcha<span>UZ</span></a></li><li><a href="/ru/rezyume/" hreflang="ru" lang="ru">Русский<span>RU</span></a></li><li><a href="/en/rezyume/" hreflang="en" lang="en" aria-current="page">English<span>EN</span></a></li><li><a href="/tg/rezyume/" hreflang="tg" lang="tg">Тоҷикӣ<span>TJ</span></a></li></ul></details>
+      <div class="lang"><button class="lang-btn" type="button" aria-label="Choose language" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg>EN</button><ul class="lang-list" aria-label="Choose language"><li><a href="/rezyume/" hreflang="uz" lang="uz" title="O‘zbekcha"><b>UZ</b><span>O‘zbekcha</span></a></li><li><a href="/ru/rezyume/" hreflang="ru" lang="ru" title="Русский"><b>RU</b><span>Русский</span></a></li><li><a href="/en/rezyume/" hreflang="en" lang="en" title="English" aria-current="page"><b>EN</b><span>English</span></a></li><li><a href="/tg/rezyume/" hreflang="tg" lang="tg" title="Тоҷикӣ"><b>TJ</b><span>Тоҷикӣ</span></a></li></ul></div>
       <button class="theme" type="button" aria-label="Toggle color theme" title="Light / dark">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" /></svg>
       </button>
     </div>
   </header>
   <main>
-    <article class="wrap detail resume">
+    <div class="wrap cv-layout">
+    <nav class="cv-toc no-print" aria-label="Sections"><a href="#qisqacha">Summary</a><a href="#tajriba">Work experience</a><a href="#loyihalar">Key projects</a><a href="#boshqa-loyihalar">Other projects</a><a href="#texnologiyalar">Technical skills</a><a href="#talim">Education and courses</a><a href="#tillar">Languages</a></nav>
+    <article class="detail resume">
       <a class="back" href="/en/">← Home</a>
       <header class="detail-head">
         <p class="eyebrow">Resume</p>
@@ -241,37 +243,37 @@
         </div>
       </header>
 
-      <section class="block">
+      <section class="block" id="qisqacha">
         <h2>Summary</h2>
         <p>Full-stack developer with a focus on the backend. I build production systems in NestJS, Node.js, and TypeScript that hold up under load: microservices (gRPC, RabbitMQ), real-time applications (WebSocket), AI integrations, and payment systems (Payme, Click, Binance Pay). On the frontend, I build admin panels, customer portals, and websites with React and Next.js. I deploy and maintain applications on AWS, DigitalOcean, and VPS servers. I’m passionate about system design and write courses on it in Uzbek.</p>
       </section>
 
-      <section class="block">
+      <section class="block" id="tajriba">
         <h2>Work experience</h2>
         <div class="cv-item"><div class="cv-row"><h3>Full-stack developer (backend focus) · Devline</h3><span class="cv-when">Oct 2025 – present</span></div><ul><li>Building and shipping production backend services with a microservice architecture in NestJS and TypeScript.</li><li>Real-time features built on WebSocket, handling hundreds of concurrent connections.</li><li>Inter-service communication via gRPC and RabbitMQ; state, caching, and geo search in Redis.</li><li>Third-party integrations: payments (Payme), SMS (Eskiz), and AI APIs (OpenAI, Claude).</li><li>Frontend: admin panels, customer portals, and websites in Next.js and React.</li><li>Deploying and maintaining applications on AWS and DigitalOcean; fully documenting REST APIs with Swagger.</li></ul></div>
       </section>
 
-      <section class="block">
+      <section class="block" id="loyihalar">
         <h2>Key projects</h2>
         <div class="cv-item"><div class="cv-row"><h3><a href="/en/loyihalar/topkan/">Topkan — AI-powered candidate screening</a></h3><span class="cv-when">Full-stack · backend, web app, AI, and Telegram</span></div><p>HR creates a job posting, the system generates a “smart link,” and HR shares it across Telegram channels. Candidates apply via the link or the bot, and every résumé is automatically scored <b>0–100</b> on how well it matches the job requirements.</p><p class="cv-tech">NestJS · Prisma · PostgreSQL · Redis · BullMQ · Next.js · Claude API · Telegram Bot</p></div><div class="cv-item"><div class="cv-row"><h3><a href="/en/loyihalar/falaq/">Falaq — audiobooks and e-books</a></h3><span class="cv-when">Backend, website, and admin panel · the mobile app was built by another team member</span></div><p>A platform where you buy a book once, then listen to it or read it online — and offline too. The core engineering challenge was <b>content protection</b>: files are encrypted, and the key is bound to the device.</p><p class="cv-tech">NestJS 11 · TypeORM · PostgreSQL · Redis · BullMQ · Cloudflare R2 · Next.js · React</p></div><div class="cv-item"><div class="cv-row"><h3><a href="/en/loyihalar/smart-taxi/">Smart Taxi — ride-hailing platform</a></h3><span class="cv-when">Backend developer · on the Devline team</span></div><p>The backend of a live ride-hailing platform: <b>gRPC microservices</b>, real-time driver tracking, in-app chat, and payments via Payme.</p><p class="cv-tech">NestJS · gRPC · RabbitMQ · Redis · WebSocket · Payme · Nginx</p></div><div class="cv-item"><div class="cv-row"><h3><a href="/en/loyihalar/techjobs/">TechJobs — internal ERP and Telegram bot</a></h3><span class="cv-when">Full-stack · internal management system (ERP) and Telegram bot</span></div><p>The <b>internal management system</b> for a platform that connects IT professionals with employers: employer verification, job moderation, subscriptions and payments, analytics — plus a Telegram bot tied into all of it.</p><p class="cv-tech">NestJS · TypeORM · PostgreSQL · Redis · Next.js · TanStack Query · Telegram Bot API</p></div><div class="cv-item"><div class="cv-row"><h3><a href="/en/loyihalar/apteka-crm/">Apteka CRM — point of sale and inventory for pharmacies</a></h3><span class="cv-when">Full-stack · backend and frontend</span></div><p>Multi-pharmacy SaaS: point of sale, inventory, reports, and a super-admin console (a pharmacy is blocked automatically when its subscription expires).</p><p class="cv-tech">NestJS · Prisma · PostgreSQL · React 19 · Vite · TanStack Query · Tailwind</p></div><div class="cv-item"><div class="cv-row"><h3><a href="/en/loyihalar/almazpro/">Almazpro — in-game currency store</a></h3><span class="cv-when">Full-stack · backend and website</span></div><p>A store selling diamonds to Bigo Live users. After payment, diamonds are delivered to the user’s ID <b>automatically</b> through the provider’s API.</p><p class="cv-tech">NestJS · Prisma · PostgreSQL · BullMQ · Next.js · next-intl</p></div><div class="cv-item"><div class="cv-row"><h3><a href="/en/loyihalar/klinika-erp/">Klinika ERP — appointments and SMS reminders</a></h3><span class="cv-when">Full-stack · internal ERP (the doctor’s website was built by another team)</span></div><p>An internal system for a doctor: patient appointments are stored, and every patient gets an <b>SMS reminder</b> before their visit. The doctor decides how far in advance the reminder goes out.</p><p class="cv-tech">NestJS · React · Redis · BullMQ · SMS service</p></div><div class="cv-item"><div class="cv-row"><h3><a href="/en/loyihalar/autotrad/">AutoTrad — market signals bot</a></h3><span class="cv-when">Built entirely by me</span></div><p>A bot that monitors Binance Futures pairs in real time, detects “M” and “W” chart patterns, and sends signals to Telegram.</p><p class="cv-tech">TypeScript · Node.js · grammY · SQLite · Zod · Vitest · Docker</p></div><div class="cv-item"><div class="cv-row"><h3><a href="/en/loyihalar/talim/">Education projects</a></h3><span class="cv-when">Full-stack</span></div><p>A Japanese-language learning platform and a driving-exam app for training centers.</p><p class="cv-tech">NestJS · Prisma · BullMQ · Socket.IO · Electron · React · PostgreSQL</p></div>
       </section>
 
-      <section class="block">
+      <section class="block" id="boshqa-loyihalar">
         <h2>Other projects</h2>
         <div class="cv-item"><h3>X → Telegram AI news pipeline</h3><p>An automated pipeline that pulls posts from selected X (Twitter) finance accounts, translates them with OpenAI, and publishes them to a Telegram channel. The schedule, daily volume, sources, intervals, prompts, and admins are all configured through the bot.</p><p class="cv-tech">Node.js · OpenAI API · Telegram Bot API</p></div><div class="cv-item"><h3>Learning center ERP</h3><p>A complete learning platform with teacher and student roles: lessons as documents and videos, delivered through a protected player. A protection layer keeps videos from being downloaded with browser extensions and other common methods.</p><p class="cv-tech">NestJS · React · PostgreSQL</p></div><div class="cv-item"><h3>Nasiya App</h3><p>The backend of a mobile app that helps merchants in Uzbekistan manage nasiya (installment) sales and payments.</p><p class="cv-tech">NestJS · PostgreSQL</p></div><div class="cv-item"><h3>Medigo (AI, healthcare)</h3><p>A chatbot built on the OpenAI API that gives patients initial guidance and quick answers, automating the handling of medical inquiries.</p><p class="cv-tech">NestJS · OpenAI API</p></div><div class="cv-item"><h3>Distriblink (Telegram bot)</h3><p>A multilingual Telegram bot connecting dealers and distributors, with Payme payments.</p><p class="cv-tech">Node.js · Telegraf · Payme</p></div>
       </section>
 
-      <section class="block">
+      <section class="block" id="texnologiyalar">
         <h2>Technical skills</h2>
         <div class="cv-skills"><div class="cv-skill"><b>Backend</b><span>TypeScript, Node.js, NestJS, Express, Fastify, Koa.js, REST API, GraphQL, gRPC, WebSocket · Socket.IO, Swagger / OpenAPI, BullMQ queues, RabbitMQ, Microservices, Modular monolith, Clean Architecture</span></div><div class="cv-skill"><b>Databases</b><span>PostgreSQL, Prisma, TypeORM, Redis, MongoDB, Mongoose, MySQL, Sequelize</span></div><div class="cv-skill"><b>Frontend</b><span>React, Next.js (App Router), Vite, Tailwind CSS, shadcn/ui, MUI, Ant Design, TanStack Query, Zustand, Redux, i18n</span></div><div class="cv-skill"><b>AI and integrations</b><span>Claude API, OpenAI API, Google Gemini, LangChain, RAG, Prompt engineering, Tool-use / structured output, Telegram Bot API, Eskiz SMS, Google / Apple / LinkedIn OAuth, S3 / R2 / MinIO</span></div><div class="cv-skill"><b>Payment systems</b><span>Payme, Click, Uzum Bank, Octobank, Pay4Game, Paddle, Binance Pay</span></div><div class="cv-skill"><b>Infrastructure and DevOps</b><span>Docker · docker-compose, Nginx, PM2, VPS (Ubuntu), AWS, DigitalOcean, GitHub Actions · CI/CD, Git, SSL · backups, Logging and monitoring, k6 load testing, Postman</span></div><div class="cv-skill"><b>Engineering and security</b><span>System design, Technical specs and documentation, Multi-tenant SaaS, JWT rotation · RBAC, Encryption · rate limiting</span></div></div>
       </section>
 
-      <section class="block">
+      <section class="block" id="talim">
         <h2>Education and courses</h2>
         <div class="cv-item"><div class="cv-row"><h3>System Design course · 42.uz</h3><span class="cv-when">Completed</span></div><p>Mentor: Azimjon Pulatov (Google SWE). In-depth, hands-on knowledge of complex, scalable systems: distributed systems, caching, load balancing, and sharding.</p></div><div class="cv-item"><div class="cv-row"><h3>Full-stack development · Najot Ta’lim</h3><span class="cv-when">Jan – Dec 2025</span></div><p>An intensive, project-based program covering Node.js, React.js, and modern web technologies.</p></div>
       </section>
 
-      <section class="block cv-two">
+      <section class="block cv-two" id="tillar">
         <div>
           <h2>Languages</h2>
           <ul class="cv-list"><li><b>Uzbek</b> — native</li><li><b>Tajik</b> — fluent (C2)</li><li><b>Russian</b> — conversational (B1)</li></ul>
@@ -282,6 +284,7 @@
         </div>
       </section>
     </article>
+    </div>
     <section id="aloqa" class="wrap section contact">
       <div class="contact-card">
         <img src="/assets/avatar-96.webp" alt="" loading="lazy" decoding="async" width="72" height="72" />
@@ -332,10 +335,42 @@
       });
       document.getElementById("y").textContent = new Date().getFullYear();
 
-      // Til menyusi: tashqariga bosilsa yoki Esc bosilsa yopiladi.
-      var lang = document.querySelector(".lang");
-      document.addEventListener("click", function (e) { if (lang.open && !lang.contains(e.target)) lang.open = false; });
-      document.addEventListener("keydown", function (e) { if (e.key === "Escape") lang.open = false; });
+      // Til menyusi (tor ekranda): tugma ochadi; tashqariga bosilsa yoki Esc bosilsa yopiladi.
+      var lang = document.querySelector(".lang"), langBtn = lang.querySelector(".lang-btn");
+      function langOpen(on) {
+        lang.classList.toggle("open", on); langBtn.setAttribute("aria-expanded", on ? "true" : "false");
+        // JS'siz zaxira (:focus-within) ro'yxatni ochiq ushlab qolmasligi uchun.
+        if (!on && lang.contains(document.activeElement)) document.activeElement.blur();
+      }
+      langBtn.addEventListener("click", function () { langOpen(!lang.classList.contains("open")); });
+      document.addEventListener("click", function (e) { if (!lang.contains(e.target)) langOpen(false); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") langOpen(false); });
+
+      // Rezyume mundarijasi: ko'rinib turgan bo'lim belgilanadi.
+      var toc = document.querySelector(".cv-toc");
+      if (toc) {
+        var links = {}, current = null;
+        toc.querySelectorAll("a").forEach(function (a) { links[a.hash.slice(1)] = a; });
+        function mark(id) {
+          if (id === current || !links[id]) return;
+          if (current) links[current].classList.remove("on");
+          current = id; links[id].classList.add("on");
+          // Tor ekranda mundarija gorizontal: belgilangan bo'limni ko'rinadigan joyga suramiz.
+          var a = links[id];
+          if (toc.scrollWidth > toc.clientWidth) toc.scrollLeft = a.offsetLeft - (toc.clientWidth - a.offsetWidth) / 2;
+        }
+        // Faol bo'lim — tepasi ekran yuqorisidagi chiziqdan o'tgan oxirgi bo'lim.
+        var line = 140, queued = false;
+        function spy() {
+          queued = false;
+          var id, found = null;
+          for (id in links) if (document.getElementById(id).getBoundingClientRect().top <= line) found = id;
+          if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) found = id;
+          if (found) mark(found);
+        }
+        window.addEventListener("scroll", function () { if (!queued) { queued = true; requestAnimationFrame(spy); } }, { passive: true });
+        spy();
+      }
 
       // Eslatma: bir marta, sahifaning yarmidan keyin yoki 25 soniyadan keyin.
       // Yopilsa — 1 kun ko‘rsatilmaydi. Aloqa bo'limi ko'rinib turganda chiqmaydi.

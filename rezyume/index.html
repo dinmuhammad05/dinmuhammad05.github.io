@@ -29,7 +29,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/assets/avatar.jpg" />
   <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="stylesheet" href="/style.min.css" />
+  <link rel="stylesheet" href="/style.min.css?v=c3ea7a6c" />
   <link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt" />
   <script type="application/ld+json">
 {
@@ -220,14 +220,16 @@
         <a class="hide-md" href="/rezyume/">Rezyume</a>
         <a class="hide-sm" href="/#aloqa">Aloqa</a>
       </nav>
-      <details class="lang"><summary aria-label="Tilni tanlash">UZ</summary><ul><li><a href="/rezyume/" hreflang="uz" lang="uz" aria-current="page">O‘zbekcha<span>UZ</span></a></li><li><a href="/ru/rezyume/" hreflang="ru" lang="ru">Русский<span>RU</span></a></li><li><a href="/en/rezyume/" hreflang="en" lang="en">English<span>EN</span></a></li><li><a href="/tg/rezyume/" hreflang="tg" lang="tg">Тоҷикӣ<span>TJ</span></a></li></ul></details>
+      <div class="lang"><button class="lang-btn" type="button" aria-label="Tilni tanlash" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg>UZ</button><ul class="lang-list" aria-label="Tilni tanlash"><li><a href="/rezyume/" hreflang="uz" lang="uz" title="O‘zbekcha" aria-current="page"><b>UZ</b><span>O‘zbekcha</span></a></li><li><a href="/ru/rezyume/" hreflang="ru" lang="ru" title="Русский"><b>RU</b><span>Русский</span></a></li><li><a href="/en/rezyume/" hreflang="en" lang="en" title="English"><b>EN</b><span>English</span></a></li><li><a href="/tg/rezyume/" hreflang="tg" lang="tg" title="Тоҷикӣ"><b>TJ</b><span>Тоҷикӣ</span></a></li></ul></div>
       <button class="theme" type="button" aria-label="Rangli rejimni almashtirish" title="Yorug‘ / qorong‘i">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" /></svg>
       </button>
     </div>
   </header>
   <main>
-    <article class="wrap detail resume">
+    <div class="wrap cv-layout">
+    <nav class="cv-toc no-print" aria-label="Bo‘limlar"><a href="#qisqacha">Qisqacha</a><a href="#tajriba">Ish tajribasi</a><a href="#loyihalar">Asosiy loyihalar</a><a href="#boshqa-loyihalar">Boshqa loyihalar</a><a href="#texnologiyalar">Texnik ko‘nikmalar</a><a href="#talim">Ta’lim va kurslar</a><a href="#tillar">Tillar</a></nav>
+    <article class="detail resume">
       <a class="back" href="/">← Bosh sahifa</a>
       <header class="detail-head">
         <p class="eyebrow">Rezyume</p>
@@ -241,37 +243,37 @@
         </div>
       </header>
 
-      <section class="block">
+      <section class="block" id="qisqacha">
         <h2>Qisqacha</h2>
         <p>Backendga urg‘u bergan full-stack dasturchi. NestJS, Node.js va TypeScript’da yuklamaga chidamli, ishlab turgan tizimlar quraman: mikroservislar (gRPC, RabbitMQ), real-vaqt ilovalar (WebSocket), AI integratsiyalari va to‘lov tizimlari (Payme, Click, Binance Pay). Frontend tomonda React va Next.js’da admin panellar, kabinetlar va saytlar qilaman. Ilovalarni AWS, DigitalOcean va VPS’larda joylab, yuritaman. Tizim dizayniga qiziqaman va shu mavzuda o‘zbek tilida kurslar yozaman.</p>
       </section>
 
-      <section class="block">
+      <section class="block" id="tajriba">
         <h2>Ish tajribasi</h2>
         <div class="cv-item"><div class="cv-row"><h3>Full-stack dasturchi (backendga urg‘u) · Devline</h3><span class="cv-when">2025-yil oktyabr — hozirgacha</span></div><ul><li>NestJS va TypeScript’da mikroservis arxitekturali, ishlab turgan backend servislarni qurish va yetkazish.</li><li>WebSocket asosida real-vaqt imkoniyatlar — bir vaqtda yuzlab ulanish bilan.</li><li>Servislararo aloqa — gRPC va RabbitMQ; holat, kesh va geo-qidiruv — Redis’da.</li><li>Tashqi xizmatlar integratsiyasi: to‘lov (Payme), SMS (Eskiz) va AI API’lar (OpenAI, Claude).</li><li>Frontend: Next.js va React’da admin panellar, mijoz kabinetlari va veb-saytlar.</li><li>Ilovalarni AWS va DigitalOcean’da joylash va yuritish; REST API’larni Swagger bilan to‘liq hujjatlashtirish.</li></ul></div>
       </section>
 
-      <section class="block">
+      <section class="block" id="loyihalar">
         <h2>Asosiy loyihalar</h2>
         <div class="cv-item"><div class="cv-row"><h3><a href="/loyihalar/topkan/">Topkan — AI bilan nomzod tanlash</a></h3><span class="cv-when">Full-stack · backend, veb-ilova, AI va Telegram</span></div><p>HR vakansiya yaratadi, tizim “smart-link” beradi, HR uni Telegram kanallarida ulashadi. Nomzodlar havola yoki bot orqali topshiradi, har bir rezyume esa vakansiya talablariga moslik bo‘yicha <b>0–100 ball</b> bilan avtomatik baholanadi.</p><p class="cv-tech">NestJS · Prisma · PostgreSQL · Redis · BullMQ · Next.js · Claude API · Telegram Bot</p></div><div class="cv-item"><div class="cv-row"><h3><a href="/loyihalar/falaq/">Falaq — audio va elektron kitoblar</a></h3><span class="cv-when">Backend, veb-sayt va admin panel · mobil ilova boshqa jamoa a’zosida</span></div><p>Kitobni bir marta sotib olib, uni onlayn tinglash va o‘qish, hamda internetsiz ishlatish mumkin bo‘lgan platforma. Asosiy muhandislik vazifasi — <b>kontentni himoyalash</b>: fayllar shifrlangan, kalit qurilmaga bog‘langan.</p><p class="cv-tech">NestJS 11 · TypeORM · PostgreSQL · Redis · BullMQ · Cloudflare R2 · Next.js · React</p></div><div class="cv-item"><div class="cv-row"><h3><a href="/loyihalar/smart-taxi/">Smart Taxi — taksi chaqirish platformasi</a></h3><span class="cv-when">Backend dasturchi · Devline jamoasida</span></div><p>Ishlab turgan taksi chaqirish platformasining backend qismi: <b>gRPC mikroservislari</b>, haydovchilarni real vaqtda kuzatish, ilova ichidagi chat va Payme orqali to‘lov.</p><p class="cv-tech">NestJS · gRPC · RabbitMQ · Redis · WebSocket · Payme · Nginx</p></div><div class="cv-item"><div class="cv-row"><h3><a href="/loyihalar/techjobs/">TechJobs — ichki ERP va Telegram bot</a></h3><span class="cv-when">Full-stack · ichki boshqaruv tizimi (ERP) va Telegram bot</span></div><p>IT mutaxassislar va ish beruvchilarni bog‘laydigan platformaning <b>ichki boshqaruv tizimi</b>: ish beruvchilarni tekshirish, vakansiyalar moderatsiyasi, obunalar va to‘lovlar, statistika — va bularning hammasi bilan bog‘langan Telegram bot.</p><p class="cv-tech">NestJS · TypeORM · PostgreSQL · Redis · Next.js · TanStack Query · Telegram Bot API</p></div><div class="cv-item"><div class="cv-row"><h3><a href="/loyihalar/apteka-crm/">Apteka CRM — dorixonalar uchun kassa va ombor</a></h3><span class="cv-when">Full-stack · backend va frontend</span></div><p>Ko‘p dorixonali SaaS: kassa, ombor, hisobotlar va super-admin konsoli (obuna tugasa dorixona avtomatik bloklanadi).</p><p class="cv-tech">NestJS · Prisma · PostgreSQL · React 19 · Vite · TanStack Query · Tailwind</p></div><div class="cv-item"><div class="cv-row"><h3><a href="/loyihalar/almazpro/">Almazpro — o‘yin valyutasi do‘koni</a></h3><span class="cv-when">Full-stack · backend va veb-sayt</span></div><p>Bigo Live foydalanuvchilari uchun almaz sotuvchi do‘kon. To‘lovdan so‘ng almazlar foydalanuvchi ID’siga <b>avtomatik</b>, provayder API orqali yetkaziladi.</p><p class="cv-tech">NestJS · Prisma · PostgreSQL · BullMQ · Next.js · next-intl</p></div><div class="cv-item"><div class="cv-row"><h3><a href="/loyihalar/klinika-erp/">Klinika ERP — qabul va SMS eslatmalar</a></h3><span class="cv-when">Full-stack · ichki ERP (shifokor sayti boshqa jamoa ishi)</span></div><p>Shifokor uchun ichki tizim: bemorlarning qabul vaqtlari saqlanadi va har bir bemorga kelishidan oldin <b>SMS eslatma</b> yuboriladi. Qancha vaqt oldin eslatilishini shifokorning o‘zi tanlaydi.</p><p class="cv-tech">NestJS · React · Redis · BullMQ · SMS xizmati</p></div><div class="cv-item"><div class="cv-row"><h3><a href="/loyihalar/autotrad/">AutoTrad — bozor signallari boti</a></h3><span class="cv-when">To‘liq o‘zim</span></div><p>Binance Futures juftliklarini real vaqtda kuzatib, “M” va “W” grafik naqshlarini topadigan va Telegram’ga signal yuboradigan bot.</p><p class="cv-tech">TypeScript · Node.js · grammY · SQLite · Zod · Vitest · Docker</p></div><div class="cv-item"><div class="cv-row"><h3><a href="/loyihalar/talim/">Ta’lim loyihalari</a></h3><span class="cv-when">Full-stack</span></div><p>Yapon tilini o‘rganish platformasi va o‘quv markazlari uchun haydovchilik imtihoni dasturi.</p><p class="cv-tech">NestJS · Prisma · BullMQ · Socket.IO · Electron · React · PostgreSQL</p></div>
       </section>
 
-      <section class="block">
+      <section class="block" id="boshqa-loyihalar">
         <h2>Boshqa loyihalar</h2>
         <div class="cv-item"><h3>X → Telegram AI yangiliklar quvuri</h3><p>Tanlangan X (Twitter) moliya akkauntlaridan postlarni olib, OpenAI bilan tarjima qilib, Telegram kanalga joylaydigan avtomatik quvur. Jadval, kunlik hajm, manbalar, intervallar, promptlar va adminlar — hammasi bot orqali sozlanadi.</p><p class="cv-tech">Node.js · OpenAI API · Telegram Bot API</p></div><div class="cv-item"><h3>O‘quv markazi ERP</h3><p>O‘qituvchi va o‘quvchi rollari bilan to‘liq o‘quv platformasi: darslar hujjat va video ko‘rinishida, himoyalangan pleyer orqali. Videoni brauzer kengaytmalari va boshqa keng tarqalgan usullar bilan yuklab olishdan himoyalaydigan qatlam.</p><p class="cv-tech">NestJS · React · PostgreSQL</p></div><div class="cv-item"><h3>Nasiya App</h3><p>O‘zbekistonlik savdogarlarga nasiya savdosi va to‘lovlarini yuritishda yordam beradigan mobil ilovaning backend qismi.</p><p class="cv-tech">NestJS · PostgreSQL</p></div><div class="cv-item"><h3>Medigo (AI, tibbiyot)</h3><p>OpenAI API asosidagi chatbot: bemorlarga dastlabki yo‘l-yo‘riq va tezkor javob beradi, tibbiy so‘rovlarni qayta ishlashni avtomatlashtiradi.</p><p class="cv-tech">NestJS · OpenAI API</p></div><div class="cv-item"><h3>Distriblink (Telegram bot)</h3><p>Dilerlar va distribyutorlarni bog‘laydigan ko‘p tilli Telegram bot, Payme to‘lovi bilan.</p><p class="cv-tech">Node.js · Telegraf · Payme</p></div>
       </section>
 
-      <section class="block">
+      <section class="block" id="texnologiyalar">
         <h2>Texnik ko‘nikmalar</h2>
         <div class="cv-skills"><div class="cv-skill"><b>Backend</b><span>TypeScript, Node.js, NestJS, Express, Fastify, Koa.js, REST API, GraphQL, gRPC, WebSocket · Socket.IO, Swagger / OpenAPI, BullMQ navbatlari, RabbitMQ, Mikroservislar, Modulli monolit, Clean Architecture</span></div><div class="cv-skill"><b>Ma’lumotlar bazasi</b><span>PostgreSQL, Prisma, TypeORM, Redis, MongoDB, Mongoose, MySQL, Sequelize</span></div><div class="cv-skill"><b>Frontend</b><span>React, Next.js (App Router), Vite, Tailwind CSS, shadcn/ui, MUI, Ant Design, TanStack Query, Zustand, Redux, i18n</span></div><div class="cv-skill"><b>Sun’iy intellekt va integratsiyalar</b><span>Claude API, OpenAI API, Google Gemini, LangChain, RAG, Prompt engineering, Tool-use / structured output, Telegram Bot API, Eskiz SMS, Google / Apple / LinkedIn OAuth, S3 / R2 / MinIO</span></div><div class="cv-skill"><b>To‘lov tizimlari</b><span>Payme, Click, Uzum Bank, Octobank, Pay4Game, Paddle, Binance Pay</span></div><div class="cv-skill"><b>Infratuzilma va DevOps</b><span>Docker · docker-compose, Nginx, PM2, VPS (Ubuntu), AWS, DigitalOcean, GitHub Actions · CI/CD, Git, SSL · zaxira nusxalar, Loglash va monitoring, k6 yuklama testlari, Postman</span></div><div class="cv-skill"><b>Muhandislik va xavfsizlik</b><span>Tizim dizayni (System Design), Texnik topshiriq va hujjatlashtirish, Ko‘p tashkilotli (multi-tenant) SaaS, JWT rotatsiyasi · RBAC, Shifrlash · rate limit</span></div></div>
       </section>
 
-      <section class="block">
+      <section class="block" id="talim">
         <h2>Ta’lim va kurslar</h2>
         <div class="cv-item"><div class="cv-row"><h3>System Design kursi · 42.uz</h3><span class="cv-when">Tugatilgan</span></div><p>Mentor: Azimjon Pulatov (Google SWE). Murakkab va masshtablanadigan tizimlar bo‘yicha chuqur amaliy bilim: taqsimlangan tizimlar, keshlash, yuklamani taqsimlash va sharding.</p></div><div class="cv-item"><div class="cv-row"><h3>Full Stack dasturlash · Najot Ta’lim</h3><span class="cv-when">2025-yil yanvar — dekabr</span></div><p>Node.js, React.js va zamonaviy veb-texnologiyalar bo‘yicha jadal, loyihaga asoslangan dastur.</p></div>
       </section>
 
-      <section class="block cv-two">
+      <section class="block cv-two" id="tillar">
         <div>
           <h2>Tillar</h2>
           <ul class="cv-list"><li><b>O‘zbek tili</b> — ona tili</li><li><b>Tojik tili</b> — erkin (C2)</li><li><b>Rus tili</b> — suhbat darajasi (B1)</li></ul>
@@ -282,6 +284,7 @@
         </div>
       </section>
     </article>
+    </div>
     <section id="aloqa" class="wrap section contact">
       <div class="contact-card">
         <img src="/assets/avatar-96.webp" alt="" loading="lazy" decoding="async" width="72" height="72" />
@@ -332,10 +335,42 @@
       });
       document.getElementById("y").textContent = new Date().getFullYear();
 
-      // Til menyusi: tashqariga bosilsa yoki Esc bosilsa yopiladi.
-      var lang = document.querySelector(".lang");
-      document.addEventListener("click", function (e) { if (lang.open && !lang.contains(e.target)) lang.open = false; });
-      document.addEventListener("keydown", function (e) { if (e.key === "Escape") lang.open = false; });
+      // Til menyusi (tor ekranda): tugma ochadi; tashqariga bosilsa yoki Esc bosilsa yopiladi.
+      var lang = document.querySelector(".lang"), langBtn = lang.querySelector(".lang-btn");
+      function langOpen(on) {
+        lang.classList.toggle("open", on); langBtn.setAttribute("aria-expanded", on ? "true" : "false");
+        // JS'siz zaxira (:focus-within) ro'yxatni ochiq ushlab qolmasligi uchun.
+        if (!on && lang.contains(document.activeElement)) document.activeElement.blur();
+      }
+      langBtn.addEventListener("click", function () { langOpen(!lang.classList.contains("open")); });
+      document.addEventListener("click", function (e) { if (!lang.contains(e.target)) langOpen(false); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") langOpen(false); });
+
+      // Rezyume mundarijasi: ko'rinib turgan bo'lim belgilanadi.
+      var toc = document.querySelector(".cv-toc");
+      if (toc) {
+        var links = {}, current = null;
+        toc.querySelectorAll("a").forEach(function (a) { links[a.hash.slice(1)] = a; });
+        function mark(id) {
+          if (id === current || !links[id]) return;
+          if (current) links[current].classList.remove("on");
+          current = id; links[id].classList.add("on");
+          // Tor ekranda mundarija gorizontal: belgilangan bo'limni ko'rinadigan joyga suramiz.
+          var a = links[id];
+          if (toc.scrollWidth > toc.clientWidth) toc.scrollLeft = a.offsetLeft - (toc.clientWidth - a.offsetWidth) / 2;
+        }
+        // Faol bo'lim — tepasi ekran yuqorisidagi chiziqdan o'tgan oxirgi bo'lim.
+        var line = 140, queued = false;
+        function spy() {
+          queued = false;
+          var id, found = null;
+          for (id in links) if (document.getElementById(id).getBoundingClientRect().top <= line) found = id;
+          if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) found = id;
+          if (found) mark(found);
+        }
+        window.addEventListener("scroll", function () { if (!queued) { queued = true; requestAnimationFrame(spy); } }, { passive: true });
+        spy();
+      }
 
       // Eslatma: bir marta, sahifaning yarmidan keyin yoki 25 soniyadan keyin.
       // Yopilsa — 1 kun ko‘rsatilmaydi. Aloqa bo'limi ko'rinib turganda chiqmaydi.

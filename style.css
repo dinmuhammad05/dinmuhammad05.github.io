@@ -84,31 +84,50 @@ p { margin: 0; }
 }
 .theme svg { width: 18px; height: 18px; fill: currentColor; }
 
-/* til tanlash */
+/* til tanlash: keng ekranda — to'rtta tugma, tor ekranda — bitta tugma va ro'yxat */
 .lang { position: relative; }
-.lang summary {
-  list-style: none; cursor: pointer; height: 38px; padding: 0 10px; border-radius: 10px;
-  border: 1px solid var(--border); background: var(--surface); color: var(--text);
-  display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 650; letter-spacing: 0.02em;
+.lang-btn { display: none; }
+.lang-list {
+  display: flex; gap: 2px; margin: 0; padding: 3px; list-style: none;
+  border: 1px solid var(--border); border-radius: 12px; background: var(--surface);
 }
-.lang summary::-webkit-details-marker { display: none; }
-.lang summary::after {
-  content: ""; width: 5px; height: 5px; margin-top: -3px; opacity: 0.6;
-  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg);
+.lang-list a {
+  display: block; padding: 6px 9px; border-radius: 9px; text-decoration: none;
+  font-size: 12.5px; letter-spacing: 0.03em; color: var(--muted); line-height: 1.4;
 }
-.lang[open] summary { background: var(--surface-2); }
-.lang ul {
-  position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; min-width: 168px;
-  margin: 0; padding: 6px; list-style: none; border-radius: 12px;
-  background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow);
+.lang-list a b { font-weight: 650; }
+.lang-list a span { display: none; }
+.lang-list a:hover { color: var(--text); background: var(--surface-2); }
+.lang-list a[aria-current] { color: var(--accent-text); background: var(--accent); }
+@media (max-width: 1040px) {
+  .lang-btn {
+    display: flex; align-items: center; gap: 6px; height: 38px; padding: 0 10px; cursor: pointer;
+    border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    font: inherit; font-size: 13px; font-weight: 650; letter-spacing: 0.02em;
+  }
+  .lang-btn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; opacity: 0.75; }
+  .lang.open .lang-btn { background: var(--surface-2); }
+  .lang-list {
+    display: none; position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; width: 220px;
+    flex-direction: column; gap: 2px; padding: 6px; border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .lang.open .lang-list, .lang:focus-within .lang-list { display: flex; }
+  .lang-list a {
+    display: grid; grid-template-columns: 34px 1fr 16px; align-items: center; gap: 10px;
+    padding: 10px; font-size: 15px; letter-spacing: 0; color: var(--text);
+  }
+  .lang-list a b {
+    font-size: 11px; letter-spacing: 0.04em; text-align: center; padding: 3px 0; border-radius: 6px;
+    background: var(--surface-2); color: var(--muted);
+  }
+  .lang-list a span { display: block; }
+  .lang-list a[aria-current] { background: var(--accent-soft); color: var(--text); font-weight: 600; }
+  .lang-list a[aria-current] b { background: var(--accent); color: var(--accent-text); }
+  .lang-list a[aria-current]::after {
+    content: ""; width: 10px; height: 5px; margin-top: -3px; justify-self: center;
+    border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg);
+  }
 }
-.lang a {
-  display: flex; justify-content: space-between; align-items: center; gap: 12px;
-  padding: 8px 10px; border-radius: 8px; text-decoration: none; font-size: 14px;
-}
-.lang a:hover { background: var(--surface-2); }
-.lang a span { color: var(--muted); font-size: 12px; }
-.lang a[aria-current] { color: var(--accent); font-weight: 600; }
 .course-lang { margin: 12px 0 0; font-size: 14px; }
 
 /* ---------- hero ---------- */
@@ -469,12 +488,41 @@ a.skill:hover { border-color: var(--accent); transform: translateY(-2px); }
 @media (max-width: 720px) { .skill-group { padding-top: 32px; } .chips li { font-size: 13px; padding: 6px 11px; } }
 
 /* ---------- rezyume ---------- */
+/* Mundarija: keng ekranda chap tomonda yopishib turadi, tor ekranda — tepada gorizontal lenta. */
+.cv-layout { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 48px; align-items: start; }
+.cv-layout .detail { max-width: none; }
+.cv-toc {
+  position: sticky; top: 96px; margin-top: 88px; display: grid; gap: 2px;
+  border-left: 1px solid var(--border); font-size: 14px;
+}
+.cv-toc a {
+  margin-left: -1px; padding: 7px 14px; border-left: 2px solid transparent;
+  color: var(--muted); text-decoration: none; line-height: 1.35;
+}
+.cv-toc a:hover { color: var(--text); }
+.cv-toc a.on { color: var(--accent); border-left-color: var(--accent); font-weight: 600; }
+.resume .block { scroll-margin-top: -8px; }
+@media (max-width: 1040px) {
+  .cv-layout { display: block; }
+  .cv-toc {
+    top: 64px; z-index: 5; margin: 0 -20px; padding: 8px 20px; display: flex; gap: 6px;
+    overflow-x: auto; scrollbar-width: none; border-left: 0; border-bottom: 1px solid var(--border);
+    background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: saturate(160%) blur(10px);
+  }
+  .cv-toc::-webkit-scrollbar { display: none; }
+  .cv-toc a {
+    flex: none; margin: 0; padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px;
+    background: var(--surface); font-size: 13px; white-space: nowrap;
+  }
+  .cv-toc a.on { border-color: var(--accent); background: var(--accent-soft); }
+  .resume .block { scroll-margin-top: 24px; }
+}
 .print-only { display: none; }
 .cv-headline { font-size: 18px; font-weight: 600; color: var(--accent); }
 .cv-contacts { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; }
 .cv-contacts a { color: var(--accent); text-decoration: none; }
 .cv-contacts a:hover { text-decoration: underline; }
-.cv-item { padding: 16px 0; border-bottom: 1px solid var(--border); }
+.cv-item { padding: 22px 0; border-bottom: 1px solid var(--border); }
 .cv-item:last-child { border-bottom: 0; padding-bottom: 0; }
 .block > h2 + .cv-item { padding-top: 0; }
 .cv-row { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 16px; flex-wrap: wrap; }
@@ -509,6 +557,7 @@ a.skill:hover { border-color: var(--accent); transform: translateY(-2px); }
   .print-only { display: inline; }
   body { font-size: 9.5pt; line-height: 1.4; background: #fff; }
   .wrap, .detail { max-width: none; padding: 0; }
+  .cv-layout { display: block; }
   .resume .eyebrow { display: none; }
   .resume .detail-head { gap: 4px; padding-bottom: 10px; }
   .resume .detail-head h1 { font-size: 22pt; }
