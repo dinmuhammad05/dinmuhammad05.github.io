@@ -153,7 +153,7 @@ CONTENT = {
         {
             "title": "Платёжные системы",
             "text": "На каком бы рынке вы ни продавали — подключу локальные, международные или криптоплатежи.",
-            "items": ["Узбекистан: Payme, Click, Uzum", "Россия: Pay4Game", "Европа и весь мир: Paddle", "Крипта: Binance Pay", "Подписки, вебхуки и возвраты"],
+            "items": ["Узбекистан: Payme, Click, Uzum", "Россия: Pay4Game, Trax", "Европа и весь мир: Paddle", "Крипта: Binance Pay", "Подписки, вебхуки и возвраты"],
         },
     ],
 
@@ -216,7 +216,7 @@ CONTENT = {
             "text": "Локальные, международные и криптоплатежи: подписки, вебхуки, возвраты и расчёты.",
             "items": [
                 "Payme", "Click", "Uzum Bank", "Octobank",
-                "Pay4Game", "Paddle", "Binance Pay",
+                "Pay4Game", "Trax", "Paddle", "Binance Pay",
             ],
         },
         {
@@ -244,7 +244,7 @@ CONTENT = {
         ("Кто такой Динмухаммад Косимов (Dinmuhammad Qosimov)?",
          "Dinmuhammad Qosimov — full-stack разработчик из Узбекистана. Создаёт системы для бизнеса: учёт клиентов и заказов (CRM), финансы и склад, приём платежей, Telegram-боты и веб-приложения — и поддерживает их после запуска. Пишет бесплатные уроки программирования на узбекском языке."),
         ("Какие услуги вы предлагаете?",
-         "Автоматизация бизнеса (CRM, ERP, кассовые и складские системы), SaaS и веб-приложения, Telegram-боты, интеграция платёжных систем (Payme, Click, Uzum, Paddle, Binance Pay) и поддержка готовых проектов."),
+         "Автоматизация бизнеса (CRM, ERP, кассовые и складские системы), SaaS и веб-приложения, Telegram-боты, интеграция платёжных систем (Payme, Click, Uzum, Pay4Game, Trax, Paddle, Binance Pay) и поддержка готовых проектов."),
         ("С какими технологиями вы работаете?",
          "Backend: NestJS, Node.js, TypeScript, PostgreSQL, Redis, BullMQ. Frontend: Next.js, React, Tailwind. Инфраструктура: Docker, VPS, CI/CD. Интеграции искусственного интеллекта: LLM API (Claude, OpenAI)."),
         ("Где изучить проектирование систем (system design) на узбекском языке?",
@@ -681,7 +681,7 @@ CONTENT = {
 
     "resume": {
         "headline": "Full-stack разработчик · Node.js · NestJS · TypeScript · React · Next.js",
-        "summary": "Full-stack разработчик с упором на backend. Создаю на NestJS, Node.js и TypeScript работающие системы, устойчивые к нагрузке: микросервисы (gRPC, RabbitMQ), приложения реального времени (WebSocket), интеграции AI и платёжных систем (Payme, Click, Binance Pay). На frontend делаю админ-панели, личные кабинеты и сайты на React и Next.js. Размещаю и сопровождаю приложения на AWS, DigitalOcean и VPS. Увлекаюсь проектированием систем и пишу на эту тему курсы на узбекском языке.",
+        "summary": "Full-stack разработчик с упором на backend. Создаю на NestJS, Node.js и TypeScript работающие системы, устойчивые к нагрузке: микросервисы (gRPC, RabbitMQ), приложения реального времени (WebSocket), интеграции AI и платёжных систем (Payme, Click, Uzum, Pay4Game, Trax, Paddle, Binance Pay). На frontend делаю админ-панели, личные кабинеты и сайты на React и Next.js. Размещаю и сопровождаю приложения на AWS, DigitalOcean и VPS. Увлекаюсь проектированием систем и пишу на эту тему курсы на узбекском языке.",
         "experience": [
             {
                 "role": "Full-stack разработчик (с упором на backend)",

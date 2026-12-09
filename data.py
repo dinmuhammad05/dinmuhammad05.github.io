@@ -65,7 +65,7 @@ SERVICES = [
         "icon": "card",
         "title": "To‘lov tizimlari",
         "text": "Qaysi bozorda sotsangiz ham — mahalliy, xalqaro yoki kripto to‘lovni ulash.",
-        "items": ["O‘zbekiston: Payme, Click, Uzum", "Rossiya: Pay4Game", "Yevropa va global: Paddle", "Kripto: Binance Pay", "Obunalar, webhook’lar va qaytarishlar"],
+        "items": ["O‘zbekiston: Payme, Click, Uzum", "Rossiya: Pay4Game, Trax", "Yevropa va global: Paddle", "Kripto: Binance Pay", "Obunalar, webhook’lar va qaytarishlar"],
         "examples": ["almazpro", "techjobs", "talim"],
     },
 ]
@@ -129,7 +129,7 @@ SKILLS = [
         "text": "Mahalliy, xalqaro va kripto to‘lovlar: obunalar, webhook’lar, qaytarishlar va hisob-kitob.",
         "items": [
             ("Payme", "core"), ("Click", "core"), ("Uzum Bank", "use"), ("Octobank", "use"),
-            ("Pay4Game", "use"), ("Paddle", "use"), ("Binance Pay", "use"),
+            ("Pay4Game", "use"), ("Trax", "use"), ("Paddle", "use"), ("Binance Pay", "use"),
         ],
     },
     {
@@ -158,7 +158,7 @@ FAQ = [
     ("Dinmuhammad Qosimov kim?",
      "Dinmuhammad Qosimov — O‘zbekistonlik full-stack dasturchi. Biznes uchun tizimlar quradi: mijozlar va buyurtmalarni yuritish (CRM), hisob-kitob va ombor, to‘lov qabul qilish, Telegram botlar va veb-ilovalar — ishga tushirishdan keyin qo‘llab-quvvatlaydi. O‘zbek tilida dasturlash bo‘yicha bepul darsliklar yozadi."),
     ("Qanday xizmatlar ko‘rsatasiz?",
-     "Biznesni avtomatlashtirish (CRM, ERP, kassa va ombor tizimlari), SaaS va veb-ilovalar, Telegram botlar, to‘lov tizimlari integratsiyasi (Payme, Click, Uzum, Paddle, Binance Pay) va tayyor loyihalarni qo‘llab-quvvatlash."),
+     "Biznesni avtomatlashtirish (CRM, ERP, kassa va ombor tizimlari), SaaS va veb-ilovalar, Telegram botlar, to‘lov tizimlari integratsiyasi (Payme, Click, Uzum, Pay4Game, Trax, Paddle, Binance Pay) va tayyor loyihalarni qo‘llab-quvvatlash."),
     ("Qaysi texnologiyalarda ishlaysiz?",
      "Backend: NestJS, Node.js, TypeScript, PostgreSQL, Redis, BullMQ. Frontend: Next.js, React, Tailwind. Infratuzilma: Docker, VPS, CI/CD. Sun’iy intellekt integratsiyalari: LLM API (Claude, OpenAI)."),
     ("Tizim dizayni (system design) ni o‘zbek tilida qayerdan o‘rgansa bo‘ladi?",
@@ -687,7 +687,7 @@ POSTS = [
 # Sahifa o'zgarsa, PDF'larni qayta yarating: node tools/rezyume-pdf.js
 RESUME = {
     "headline": "Full-stack dasturchi · Node.js · NestJS · TypeScript · React · Next.js",
-    "summary": "Backendga urg‘u bergan full-stack dasturchi. NestJS, Node.js va TypeScript’da yuklamaga chidamli, ishlab turgan tizimlar quraman: mikroservislar (gRPC, RabbitMQ), real-vaqt ilovalar (WebSocket), AI integratsiyalari va to‘lov tizimlari (Payme, Click, Binance Pay). Frontend tomonda React va Next.js’da admin panellar, kabinetlar va saytlar qilaman. Ilovalarni AWS, DigitalOcean va VPS’larda joylab, yuritaman. Tizim dizayniga qiziqaman va shu mavzuda o‘zbek tilida kurslar yozaman.",
+    "summary": "Backendga urg‘u bergan full-stack dasturchi. NestJS, Node.js va TypeScript’da yuklamaga chidamli, ishlab turgan tizimlar quraman: mikroservislar (gRPC, RabbitMQ), real-vaqt ilovalar (WebSocket), AI integratsiyalari va to‘lov tizimlari (Payme, Click, Uzum, Pay4Game, Trax, Paddle, Binance Pay). Frontend tomonda React va Next.js’da admin panellar, kabinetlar va saytlar qilaman. Ilovalarni AWS, DigitalOcean va VPS’larda joylab, yuritaman. Tizim dizayniga qiziqaman va shu mavzuda o‘zbek tilida kurslar yozaman.",
     "experience": [
         {
             "role": "Full-stack dasturchi (backendga urg‘u)",

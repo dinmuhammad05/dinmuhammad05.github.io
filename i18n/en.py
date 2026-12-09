@@ -156,7 +156,7 @@ CONTENT = {
         {
             "title": "Payment systems",
             "text": "Whatever market you sell in — connecting local, international, or crypto payments.",
-            "items": ["Uzbekistan: Payme, Click, Uzum", "Russia: Pay4Game", "Europe and global: Paddle", "Crypto: Binance Pay", "Subscriptions, webhooks, and refunds"],
+            "items": ["Uzbekistan: Payme, Click, Uzum", "Russia: Pay4Game, Trax", "Europe and global: Paddle", "Crypto: Binance Pay", "Subscriptions, webhooks, and refunds"],
         },
     ],
 
@@ -219,7 +219,7 @@ CONTENT = {
             "text": "Local, international, and crypto payments: subscriptions, webhooks, refunds, and reconciliation.",
             "items": [
                 "Payme", "Click", "Uzum Bank", "Octobank",
-                "Pay4Game", "Paddle", "Binance Pay",
+                "Pay4Game", "Trax", "Paddle", "Binance Pay",
             ],
         },
         {
@@ -247,7 +247,7 @@ CONTENT = {
         ("Who is Dinmuhammad Qosimov?",
          "Dinmuhammad Qosimov is a full-stack developer from Uzbekistan. He builds systems for business — customer and order management (CRM), accounting and inventory, payment processing, Telegram bots, and web apps — and supports them after launch. He also writes free programming tutorials in Uzbek."),
         ("What services do you offer?",
-         "Business automation (CRM, ERP, point-of-sale and inventory systems), SaaS and web apps, Telegram bots, payment integrations (Payme, Click, Uzum, Paddle, Binance Pay), and support for existing projects."),
+         "Business automation (CRM, ERP, point-of-sale and inventory systems), SaaS and web apps, Telegram bots, payment integrations (Payme, Click, Uzum, Pay4Game, Trax, Paddle, Binance Pay), and support for existing projects."),
         ("What technologies do you work with?",
          "Backend: NestJS, Node.js, TypeScript, PostgreSQL, Redis, BullMQ. Frontend: Next.js, React, Tailwind. Infrastructure: Docker, VPS, CI/CD. AI integrations: LLM APIs (Claude, OpenAI)."),
         ("Where can I learn system design in Uzbek?",
@@ -684,7 +684,7 @@ CONTENT = {
 
     "resume": {
         "headline": "Full-stack developer · Node.js · NestJS · TypeScript · React · Next.js",
-        "summary": "Full-stack developer with a focus on the backend. I build production systems in NestJS, Node.js, and TypeScript that hold up under load: microservices (gRPC, RabbitMQ), real-time applications (WebSocket), AI integrations, and payment systems (Payme, Click, Binance Pay). On the frontend, I build admin panels, customer portals, and websites with React and Next.js. I deploy and maintain applications on AWS, DigitalOcean, and VPS servers. I’m passionate about system design and write courses on it in Uzbek.",
+        "summary": "Full-stack developer with a focus on the backend. I build production systems in NestJS, Node.js, and TypeScript that hold up under load: microservices (gRPC, RabbitMQ), real-time applications (WebSocket), AI integrations, and payment systems (Payme, Click, Uzum, Pay4Game, Trax, Paddle, Binance Pay). On the frontend, I build admin panels, customer portals, and websites with React and Next.js. I deploy and maintain applications on AWS, DigitalOcean, and VPS servers. I’m passionate about system design and write courses on it in Uzbek.",
         "experience": [
             {
                 "role": "Full-stack developer (backend focus)",

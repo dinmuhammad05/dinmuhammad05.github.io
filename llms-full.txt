@@ -5,7 +5,7 @@
 ## Savol-javob
 
 **Dinmuhammad Qosimov kim?** Dinmuhammad Qosimov — O‘zbekistonlik full-stack dasturchi. Biznes uchun tizimlar quradi: mijozlar va buyurtmalarni yuritish (CRM), hisob-kitob va ombor, to‘lov qabul qilish, Telegram botlar va veb-ilovalar — ishga tushirishdan keyin qo‘llab-quvvatlaydi. O‘zbek tilida dasturlash bo‘yicha bepul darsliklar yozadi.
-**Qanday xizmatlar ko‘rsatasiz?** Biznesni avtomatlashtirish (CRM, ERP, kassa va ombor tizimlari), SaaS va veb-ilovalar, Telegram botlar, to‘lov tizimlari integratsiyasi (Payme, Click, Uzum, Paddle, Binance Pay) va tayyor loyihalarni qo‘llab-quvvatlash.
+**Qanday xizmatlar ko‘rsatasiz?** Biznesni avtomatlashtirish (CRM, ERP, kassa va ombor tizimlari), SaaS va veb-ilovalar, Telegram botlar, to‘lov tizimlari integratsiyasi (Payme, Click, Uzum, Pay4Game, Trax, Paddle, Binance Pay) va tayyor loyihalarni qo‘llab-quvvatlash.
 **Qaysi texnologiyalarda ishlaysiz?** Backend: NestJS, Node.js, TypeScript, PostgreSQL, Redis, BullMQ. Frontend: Next.js, React, Tailwind. Infratuzilma: Docker, VPS, CI/CD. Sun’iy intellekt integratsiyalari: LLM API (Claude, OpenAI).
 **Tizim dizayni (system design) ni o‘zbek tilida qayerdan o‘rgansa bo‘ladi?** Blog bo‘limida uchta bepul kurs bor: “15 ta mashhur tizim noldan”, “Tizim dizayni kursi: 15 mavzu” va “Tizim dizayni: kompyuterning o‘zidan boshlab”. Hammasi o‘zbek tilida, NestJS misollari bilan. Boshlovchilar uchun esa “Kompyuter qanday ishlaydi” darsligi — tranzistordan Telegram botgacha, animatsiyalar va CPU simulyatori bilan.
 **JavaScript’ni o‘zbek tilida noldan o‘rganish mumkinmi?** Ha. “Kodla” sayti — 226 ta dars va 559 ta interaktiv kod maydonchasi bilan JavaScript’dan DevOps’gacha o‘zbek tilida o‘rgatadi.
@@ -24,12 +24,12 @@
 - **Biznesni avtomatlashtirish** — Qo‘lda, daftar va jadvalda qilinadigan ishlarni bitta tizimga o‘tkazish. (CRM va ichki ERP; Kassa, ombor va hisobotlar; Qabul yozuvi va SMS eslatmalar; Rollar va xodimlar nazorati)
 - **Telegram botlar** — Mijoz va jamoa allaqachon o‘tirgan joyda ishlaydigan avtomatika. (Kanalga avtomatik postlar; Ommaviy va shaxsiy xabarnomalar; Bot orqali ariza va buyurtma; Signal va monitoring botlari)
 - **SaaS va veb-ilovalar** — Bir nechta mijoz yoki filialga xizmat qiladigan to‘liq mahsulot. (Ko‘p tashkilotli arxitektura; Obuna va tariflar; Admin va super-admin panellar; SMS, OAuth va AI integratsiyalari)
-- **To‘lov tizimlari** — Qaysi bozorda sotsangiz ham — mahalliy, xalqaro yoki kripto to‘lovni ulash. (O‘zbekiston: Payme, Click, Uzum; Rossiya: Pay4Game; Yevropa va global: Paddle; Kripto: Binance Pay; Obunalar, webhook’lar va qaytarishlar)
+- **To‘lov tizimlari** — Qaysi bozorda sotsangiz ham — mahalliy, xalqaro yoki kripto to‘lovni ulash. (O‘zbekiston: Payme, Click, Uzum; Rossiya: Pay4Game, Trax; Yevropa va global: Paddle; Kripto: Binance Pay; Obunalar, webhook’lar va qaytarishlar)
 - **Loyihani qo‘llab-quvvatlash** — Ishga tushirish — yo‘lning yarmi. Tizim ishlab turishi, xatolar tez tuzatilishi va biznes o‘sishi bilan birga o‘zgarishi uchun loyihani keyin ham yuritaman. (Monitoring, loglar va xatolarni tez tuzatish; Yangi imkoniyatlar va o‘zgarishlar; Server, deploy, SSL va zaxira nusxalar; Kutubxona va xavfsizlik yangilanishlari; Ko‘chirish: yangi serverga yoki bulutga; Boshqa jamoa yozgan loyihani qabul qilib olish)
 
 ## Rezyume (https://dinmuhammad.uz/rezyume/)
 
-Backendga urg‘u bergan full-stack dasturchi. NestJS, Node.js va TypeScript’da yuklamaga chidamli, ishlab turgan tizimlar quraman: mikroservislar (gRPC, RabbitMQ), real-vaqt ilovalar (WebSocket), AI integratsiyalari va to‘lov tizimlari (Payme, Click, Binance Pay). Frontend tomonda React va Next.js’da admin panellar, kabinetlar va saytlar qilaman. Ilovalarni AWS, DigitalOcean va VPS’larda joylab, yuritaman. Tizim dizayniga qiziqaman va shu mavzuda o‘zbek tilida kurslar yozaman.
+Backendga urg‘u bergan full-stack dasturchi. NestJS, Node.js va TypeScript’da yuklamaga chidamli, ishlab turgan tizimlar quraman: mikroservislar (gRPC, RabbitMQ), real-vaqt ilovalar (WebSocket), AI integratsiyalari va to‘lov tizimlari (Payme, Click, Uzum, Pay4Game, Trax, Paddle, Binance Pay). Frontend tomonda React va Next.js’da admin panellar, kabinetlar va saytlar qilaman. Ilovalarni AWS, DigitalOcean va VPS’larda joylab, yuritaman. Tizim dizayniga qiziqaman va shu mavzuda o‘zbek tilida kurslar yozaman.
 
 - **Full-stack dasturchi (backendga urg‘u), Devline** (2025-yil oktyabr — hozirgacha): NestJS va TypeScript’da mikroservis arxitekturali, ishlab turgan backend servislarni qurish va yetkazish. WebSocket asosida real-vaqt imkoniyatlar — bir vaqtda yuzlab ulanish bilan. Servislararo aloqa — gRPC va RabbitMQ; holat, kesh va geo-qidiruv — Redis’da. Tashqi xizmatlar integratsiyasi: to‘lov (Payme), SMS (Eskiz) va AI API’lar (OpenAI, Claude). Frontend: Next.js va React’da admin panellar, mijoz kabinetlari va veb-saytlar. Ilovalarni AWS va DigitalOcean’da joylash va yuritish; REST API’larni Swagger bilan to‘liq hujjatlashtirish.
 - **System Design kursi, 42.uz** (Tugatilgan): Mentor: Azimjon Pulatov (Google SWE). Murakkab va masshtablanadigan tizimlar bo‘yicha chuqur amaliy bilim: taqsimlangan tizimlar, keshlash, yuklamani taqsimlash va sharding.
@@ -42,7 +42,7 @@ Backendga urg‘u bergan full-stack dasturchi. NestJS, Node.js va TypeScript’d
 - **Ma’lumotlar bazasi**: PostgreSQL, Prisma, TypeORM, Redis, MongoDB, Mongoose, MySQL, Sequelize
 - **Frontend**: React, Next.js (App Router), Vite, Tailwind CSS, shadcn/ui, MUI, Ant Design, TanStack Query, Zustand, Redux, i18n
 - **Sun’iy intellekt va integratsiyalar**: Claude API, OpenAI API, Google Gemini, LangChain, RAG, Prompt engineering, Tool-use / structured output, Telegram Bot API, Eskiz SMS, Google / Apple / LinkedIn OAuth, S3 / R2 / MinIO
-- **To‘lov tizimlari**: Payme, Click, Uzum Bank, Octobank, Pay4Game, Paddle, Binance Pay
+- **To‘lov tizimlari**: Payme, Click, Uzum Bank, Octobank, Pay4Game, Trax, Paddle, Binance Pay
 - **Infratuzilma va DevOps**: Docker · docker-compose, Nginx, PM2, VPS (Ubuntu), AWS, DigitalOcean, GitHub Actions · CI/CD, Git, SSL · zaxira nusxalar, Loglash va monitoring, k6 yuklama testlari, Postman
 - **Muhandislik va xavfsizlik**: Tizim dizayni (System Design), Texnik topshiriq va hujjatlashtirish, Ko‘p tashkilotli (multi-tenant) SaaS, JWT rotatsiyasi · RBAC, Shifrlash · rate limit, Taqsimlangan tizimlar (o‘rganyapman), AI-agentli ilovalar (o‘rganyapman)
 

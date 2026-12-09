@@ -155,7 +155,7 @@ CONTENT = {
         {
             "title": "Системаҳои пардохт",
             "text": "Дар ҳар бозоре, ки мефурӯшед — пайваст кардани пардохти маҳаллӣ, байналмилалӣ ё крипто.",
-            "items": ["Ӯзбекистон: Payme, Click, Uzum", "Русия: Pay4Game", "Аврупо ва ҷаҳон: Paddle", "Крипто: Binance Pay", "Обунаҳо, webhook-ҳо ва баргардонидани пул"],
+            "items": ["Ӯзбекистон: Payme, Click, Uzum", "Русия: Pay4Game, Trax", "Аврупо ва ҷаҳон: Paddle", "Крипто: Binance Pay", "Обунаҳо, webhook-ҳо ва баргардонидани пул"],
         },
     ],
 
@@ -212,7 +212,7 @@ CONTENT = {
         {
             "title": "Системаҳои пардохт",
             "text": "Пардохтҳои маҳаллӣ, байналмилалӣ ва крипто: обунаҳо, webhook-ҳо, баргардонидани пул ва ҳисоббаробаркунӣ.",
-            "items": ["Payme", "Click", "Uzum Bank", "Octobank", "Pay4Game", "Paddle", "Binance Pay"],
+            "items": ["Payme", "Click", "Uzum Bank", "Octobank", "Pay4Game", "Trax", "Paddle", "Binance Pay"],
         },
         {
             "title": "Инфрасохтор ва DevOps",
@@ -238,7 +238,7 @@ CONTENT = {
         ("Динмуҳаммад Қосимов кист?",
          "Dinmuhammad Qosimov (Динмуҳаммад Қосимов) — барномасози full-stack аз Ӯзбекистон. Барои бизнес системаҳо месозад: идоракунии мизоҷон ва фармоишҳо (CRM), баҳисобгирӣ ва анбор, қабули пардохт, ботҳои Telegram ва веб-барномаҳо — ва пас аз оғози кор онҳоро дастгирӣ мекунад. Бо забони ӯзбекӣ дарсҳои ройгони барномасозӣ менависад."),
         ("Кадом хизматҳоро пешниҳод мекунед?",
-         "Автоматикунонии бизнес (CRM, ERP, системаҳои касса ва анбор), SaaS ва веб-барномаҳо, ботҳои Telegram, ҳамгироии системаҳои пардохт (Payme, Click, Uzum, Paddle, Binance Pay) ва дастгирии лоиҳаҳои тайёр."),
+         "Автоматикунонии бизнес (CRM, ERP, системаҳои касса ва анбор), SaaS ва веб-барномаҳо, ботҳои Telegram, ҳамгироии системаҳои пардохт (Payme, Click, Uzum, Pay4Game, Trax, Paddle, Binance Pay) ва дастгирии лоиҳаҳои тайёр."),
         ("Бо кадом технологияҳо кор мекунед?",
          "Backend: NestJS, Node.js, TypeScript, PostgreSQL, Redis, BullMQ. Frontend: Next.js, React, Tailwind. Инфрасохтор: Docker, VPS, CI/CD. Ҳамгироӣ бо зеҳни сунъӣ: LLM API (Claude, OpenAI)."),
         ("Тарҳрезии система (system design)-ро бо забони ӯзбекӣ аз куҷо омӯхтан мумкин аст?",
@@ -685,7 +685,7 @@ CONTENT = {
     },
     "resume": {
         "headline": "Барномасози full-stack · Node.js · NestJS · TypeScript · React · Next.js",
-        "summary": "Барномасози full-stack бо таваҷҷуҳи асосӣ ба backend. Дар NestJS, Node.js ва TypeScript системаҳои амалкунандае месозам, ки ба сарбории баланд тобоваранд: микросервисҳо (gRPC, RabbitMQ), барномаҳои вақти воқеӣ (WebSocket), ҳамгироӣ бо AI ва системаҳои пардохт (Payme, Click, Binance Pay). Дар қисми frontend бо React ва Next.js панелҳои админ, кабинетҳо ва сайтҳо месозам. Барномаҳоро дар AWS, DigitalOcean ва VPS ҷойгир карда, нигоҳдорӣ мекунам. Ба тарҳрезии система шавқ дорам ва дар ин мавзӯъ бо забони ӯзбекӣ курсҳо менависам.",
+        "summary": "Барномасози full-stack бо таваҷҷуҳи асосӣ ба backend. Дар NestJS, Node.js ва TypeScript системаҳои амалкунандае месозам, ки ба сарбории баланд тобоваранд: микросервисҳо (gRPC, RabbitMQ), барномаҳои вақти воқеӣ (WebSocket), ҳамгироӣ бо AI ва системаҳои пардохт (Payme, Click, Uzum, Pay4Game, Trax, Paddle, Binance Pay). Дар қисми frontend бо React ва Next.js панелҳои админ, кабинетҳо ва сайтҳо месозам. Барномаҳоро дар AWS, DigitalOcean ва VPS ҷойгир карда, нигоҳдорӣ мекунам. Ба тарҳрезии система шавқ дорам ва дар ин мавзӯъ бо забони ӯзбекӣ курсҳо менависам.",
         "experience": [
             {
                 "role": "Барномасози full-stack (бо таваҷҷуҳ ба backend)",
