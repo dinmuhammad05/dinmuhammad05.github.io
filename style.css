@@ -77,12 +77,36 @@ p { margin: 0; }
 .nav-links { margin-left: auto; display: flex; gap: 4px; }
 .nav-links a { text-decoration: none; color: var(--muted); padding: 8px 12px; border-radius: 10px; font-size: 15px; }
 .nav-links a:hover { color: var(--text); background: var(--surface-2); }
-.theme {
+.theme, .burger {
   width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--border);
   background: var(--surface); color: var(--text); cursor: pointer;
   display: grid; place-items: center; flex-shrink: 0;
 }
 .theme svg { width: 18px; height: 18px; fill: currentColor; }
+/* Gamburger menyu: tor ekranda bo‘limlar havolalari shu tugma ostidagi ro‘yxatga yig‘iladi.
+   Faqat JS bor bo‘lsa (.js) yig‘iladi — JS’siz havolalar yon tomonga suriladigan qatorda qoladi. */
+.burger { display: none; }
+.burger svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.burger .x, .menu-open .burger .bars { display: none; }
+.menu-open .burger .x { display: block; }
+.menu-open .burger { background: var(--surface-2); }
+@media (max-width: 960px) {
+  .nav-links { min-width: 0; overflow-x: auto; }
+  .js .burger { display: grid; }
+  .js .lang { margin-left: auto; }
+  .js .nav-links {
+    display: none; position: absolute; left: 0; right: 0; top: 100%; margin: 0;
+    flex-direction: column; gap: 0; padding: 4px 20px 12px; max-height: calc(100vh - 64px); overflow-y: auto;
+    background: var(--bg); border-bottom: 1px solid var(--border); box-shadow: var(--shadow);
+  }
+  .js .menu-open .nav-links { display: flex; }
+  .js .nav-links a {
+    padding: 14px 4px; font-size: 17px; font-weight: 550; color: var(--text);
+    border-radius: 0; border-bottom: 1px solid var(--border);
+  }
+  .js .nav-links a:last-child { border-bottom: 0; }
+  .js .nav-links a:hover { background: none; color: var(--accent); }
+}
 
 /* til tanlash: keng ekranda — to'rtta tugma, tor ekranda — bitta tugma va ro'yxat */
 .lang { position: relative; }
@@ -253,7 +277,6 @@ p { margin: 0; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 960px) {
-  .nav-links .hide-md { display: none; }
   .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 40px; }
   .hero-photo { max-width: 420px; }
   .edu { grid-template-columns: 1fr; }
@@ -261,32 +284,25 @@ p { margin: 0; }
   .contact-card { grid-template-columns: auto 1fr; }
   .contact-card .cta { grid-column: 1 / -1; }
 }
-@media (max-width: 820px) {
-  .nav-links .hide-sm { display: none; }
-}
 @media (max-width: 720px) {
   .grid { grid-template-columns: 1fr; }
   .skills { grid-template-columns: 1fr; }
-  .nav-links a { padding: 8px 8px; font-size: 14px; }
-  .nav-links .hide-xs { display: none; }
   .nav-in { gap: 8px; }
-  .nav-links { gap: 0; }
-  .brand span { display: none; }
   .card { padding: 20px; }
   .contact-card { grid-template-columns: 1fr; padding: 24px; }
   .hero-photo { margin-right: 12px; }
   .hero-photo::before { inset: 12px -10px -12px 12px; }
 }
-/* Tor telefonlar: sarlavha (avatar, havolalar, til, mavzu) bir qatorga sig‘ishi kerak. */
+/* Tor telefonlar: sarlavha (avatar, ism, til, mavzu, menyu) bir qatorga sig‘ishi kerak. */
 @media (max-width: 400px) {
   .wrap { padding: 0 16px; }
   .nav-in { gap: 6px; }
-  .nav-links a { padding: 8px 6px; font-size: 13.5px; }
   .lang-btn { padding: 0 8px; gap: 5px; }
-  .theme { width: 36px; height: 36px; }
+  .theme, .burger { width: 36px; height: 36px; }
+  .js .nav-links { padding-left: 16px; padding-right: 16px; }
 }
 @media (max-width: 340px) {
-  .nav-links .hide-xxs { display: none; }
+  .brand span { display: none; }
 }
 
 /* ---------- clickable cards ---------- */

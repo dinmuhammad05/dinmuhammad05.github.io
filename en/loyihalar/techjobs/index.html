@@ -28,8 +28,8 @@
   <meta property="og:url" content="https://dinmuhammad.uz/en/loyihalar/techjobs/" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/assets/avatar.jpg" />
-  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="stylesheet" href="/style.min.css?v=8af827fe" />
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/style.min.css?v=a08407e5" />
   <link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt" />
   <script type="application/ld+json">
 {
@@ -225,17 +225,21 @@
         <img src="/assets/avatar-96.webp" alt="" width="32" height="32" />
         <span>Dinmuhammad</span>
       </a>
-      <nav class="nav-links" aria-label="Sections">
-        <a class="hide-xs" href="/en/#xizmatlar">Services</a>
+      <nav class="nav-links" id="menyu" aria-label="Sections">
+        <a href="/en/#xizmatlar">Services</a>
         <a href="/en/#loyihalar">Projects</a>
-        <a class="hide-sm" href="/en/konikmalar/">Skills</a>
-        <a class="hide-xxs" href="/en/blog/">Blog</a>
+        <a href="/en/konikmalar/">Skills</a>
+        <a href="/en/blog/">Blog</a>
         <a href="/en/rezyume/">Resume</a>
-        <a class="hide-md" href="/en/#aloqa">Contact</a>
+        <a href="/en/#aloqa">Contact</a>
       </nav>
       <div class="lang"><button class="lang-btn" type="button" aria-label="Choose language" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg>EN</button><ul class="lang-list" aria-label="Choose language"><li><a href="/loyihalar/techjobs/" hreflang="uz" lang="uz" title="O‘zbekcha"><b>UZ</b><span>O‘zbekcha</span></a></li><li><a href="/ru/loyihalar/techjobs/" hreflang="ru" lang="ru" title="Русский"><b>RU</b><span>Русский</span></a></li><li><a href="/en/loyihalar/techjobs/" hreflang="en" lang="en" title="English" aria-current="page"><b>EN</b><span>English</span></a></li><li><a href="/tg/loyihalar/techjobs/" hreflang="tg" lang="tg" title="Тоҷикӣ"><b>TJ</b><span>Тоҷикӣ</span></a></li></ul></div>
       <button class="theme" type="button" aria-label="Toggle color theme" title="Light / dark">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" /></svg>
+      </button>
+      <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menyu">
+        <svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        <svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
       </button>
     </div>
   </header>
@@ -342,6 +346,18 @@
       langBtn.addEventListener("click", function () { langOpen(!lang.classList.contains("open")); });
       document.addEventListener("click", function (e) { if (!lang.contains(e.target)) langOpen(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape") langOpen(false); });
+
+      // Menyu (tor ekranda): gamburger tugmasi hamma bo'limlar ro'yxatini ochadi; havola,
+      // tashqi joy yoki Esc bosilsa yopiladi.
+      var nav = document.querySelector(".nav"), burger = nav.querySelector(".burger");
+      function menuOpen(on) {
+        nav.classList.toggle("menu-open", on); burger.setAttribute("aria-expanded", on ? "true" : "false");
+      }
+      burger.addEventListener("click", function () { menuOpen(!nav.classList.contains("menu-open")); });
+      document.addEventListener("click", function (e) {
+        if (e.target.closest(".nav-links a") || !e.target.closest(".nav-links, .burger")) menuOpen(false);
+      });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") menuOpen(false); });
 
       // Til almashtirilganda sahifa tepaga sakramaydi: o'quvchi turgan joy eslab qolinadi va
       // yangi tildagi sahifada o'sha joy ochiladi. Sahifalar tuzilishi hamma tilda bir xil,

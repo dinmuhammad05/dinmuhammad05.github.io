@@ -28,8 +28,8 @@
   <meta property="og:url" content="https://dinmuhammad.uz/blog/kompyuter-qanday-ishlaydi/" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/assets/avatar.jpg" />
-  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="stylesheet" href="/style.min.css?v=8af827fe" />
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/style.min.css?v=a08407e5" />
   <link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt" />
   <script type="application/ld+json">
 {
@@ -235,17 +235,21 @@
         <img src="/assets/avatar-96.webp" alt="" width="32" height="32" />
         <span>Dinmuhammad</span>
       </a>
-      <nav class="nav-links" aria-label="Bo‘limlar">
-        <a class="hide-xs" href="/#xizmatlar">Xizmatlar</a>
+      <nav class="nav-links" id="menyu" aria-label="Bo‘limlar">
+        <a href="/#xizmatlar">Xizmatlar</a>
         <a href="/#loyihalar">Loyihalar</a>
-        <a class="hide-sm" href="/konikmalar/">Ko‘nikmalar</a>
-        <a class="hide-xxs" href="/blog/">Blog</a>
+        <a href="/konikmalar/">Ko‘nikmalar</a>
+        <a href="/blog/">Blog</a>
         <a href="/rezyume/">Rezyume</a>
-        <a class="hide-md" href="/#aloqa">Aloqa</a>
+        <a href="/#aloqa">Aloqa</a>
       </nav>
       <div class="lang"><button class="lang-btn" type="button" aria-label="Tilni tanlash" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg>UZ</button><ul class="lang-list" aria-label="Tilni tanlash"><li><a href="/blog/kompyuter-qanday-ishlaydi/" hreflang="uz" lang="uz" title="O‘zbekcha" aria-current="page"><b>UZ</b><span>O‘zbekcha</span></a></li><li><a href="/ru/blog/kompyuter-qanday-ishlaydi/" hreflang="ru" lang="ru" title="Русский"><b>RU</b><span>Русский</span></a></li><li><a href="/en/blog/kompyuter-qanday-ishlaydi/" hreflang="en" lang="en" title="English"><b>EN</b><span>English</span></a></li><li><a href="/tg/blog/kompyuter-qanday-ishlaydi/" hreflang="tg" lang="tg" title="Тоҷикӣ"><b>TJ</b><span>Тоҷикӣ</span></a></li></ul></div>
       <button class="theme" type="button" aria-label="Rangli rejimni almashtirish" title="Yorug‘ / qorong‘i">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" /></svg>
+      </button>
+      <button class="burger" type="button" aria-label="Menyu" aria-expanded="false" aria-controls="menyu">
+        <svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        <svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
       </button>
     </div>
   </header>
@@ -313,6 +317,18 @@
       langBtn.addEventListener("click", function () { langOpen(!lang.classList.contains("open")); });
       document.addEventListener("click", function (e) { if (!lang.contains(e.target)) langOpen(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape") langOpen(false); });
+
+      // Menyu (tor ekranda): gamburger tugmasi hamma bo'limlar ro'yxatini ochadi; havola,
+      // tashqi joy yoki Esc bosilsa yopiladi.
+      var nav = document.querySelector(".nav"), burger = nav.querySelector(".burger");
+      function menuOpen(on) {
+        nav.classList.toggle("menu-open", on); burger.setAttribute("aria-expanded", on ? "true" : "false");
+      }
+      burger.addEventListener("click", function () { menuOpen(!nav.classList.contains("menu-open")); });
+      document.addEventListener("click", function (e) {
+        if (e.target.closest(".nav-links a") || !e.target.closest(".nav-links, .burger")) menuOpen(false);
+      });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") menuOpen(false); });
 
       // Til almashtirilganda sahifa tepaga sakramaydi: o'quvchi turgan joy eslab qolinadi va
       // yangi tildagi sahifada o'sha joy ochiladi. Sahifalar tuzilishi hamma tilda bir xil,

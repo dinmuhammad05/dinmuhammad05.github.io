@@ -16,6 +16,7 @@ UI = {
     "nav_blog": "Blog",
     "nav_contact": "Contact",
     "theme_aria": "Toggle color theme",
+    "menu_aria": "Menu",
     "theme_title": "Light / dark",
     "close": "Close",
     "foot_channel": "Channel",

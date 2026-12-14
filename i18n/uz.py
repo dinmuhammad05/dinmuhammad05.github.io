@@ -24,6 +24,7 @@ UI = {
     "nav_blog": "Blog",
     "nav_contact": "Aloqa",
     "theme_aria": "Rangli rejimni almashtirish",
+    "menu_aria": "Menyu",
     "theme_title": "Yorug‘ / qorong‘i",
     "close": "Yopish",
     "foot_channel": "Kanal",

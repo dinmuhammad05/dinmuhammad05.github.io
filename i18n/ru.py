@@ -16,6 +16,7 @@ UI = {
     "nav_blog": "Блог",
     "nav_contact": "Контакты",
     "theme_aria": "Переключить цветовую тему",
+    "menu_aria": "Меню",
     "theme_title": "Светлая / тёмная",
     "close": "Закрыть",
     "foot_channel": "Канал",

@@ -28,8 +28,8 @@
   <meta property="og:url" content="https://dinmuhammad.uz/ru/blog/tizim-dizayni-chuqur-kurs/" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/assets/avatar.jpg" />
-  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="stylesheet" href="/style.min.css?v=8af827fe" />
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/style.min.css?v=a08407e5" />
   <link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt" />
   <script type="application/ld+json">
 {
@@ -235,17 +235,21 @@
         <img src="/assets/avatar-96.webp" alt="" width="32" height="32" />
         <span>Dinmuhammad</span>
       </a>
-      <nav class="nav-links" aria-label="Разделы">
-        <a class="hide-xs" href="/ru/#xizmatlar">Услуги</a>
+      <nav class="nav-links" id="menyu" aria-label="Разделы">
+        <a href="/ru/#xizmatlar">Услуги</a>
         <a href="/ru/#loyihalar">Проекты</a>
-        <a class="hide-sm" href="/ru/konikmalar/">Навыки</a>
-        <a class="hide-xxs" href="/ru/blog/">Блог</a>
+        <a href="/ru/konikmalar/">Навыки</a>
+        <a href="/ru/blog/">Блог</a>
         <a href="/ru/rezyume/">Резюме</a>
-        <a class="hide-md" href="/ru/#aloqa">Контакты</a>
+        <a href="/ru/#aloqa">Контакты</a>
       </nav>
       <div class="lang"><button class="lang-btn" type="button" aria-label="Выбор языка" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg>RU</button><ul class="lang-list" aria-label="Выбор языка"><li><a href="/blog/tizim-dizayni-chuqur-kurs/" hreflang="uz" lang="uz" title="O‘zbekcha"><b>UZ</b><span>O‘zbekcha</span></a></li><li><a href="/ru/blog/tizim-dizayni-chuqur-kurs/" hreflang="ru" lang="ru" title="Русский" aria-current="page"><b>RU</b><span>Русский</span></a></li><li><a href="/en/blog/tizim-dizayni-chuqur-kurs/" hreflang="en" lang="en" title="English"><b>EN</b><span>English</span></a></li><li><a href="/tg/blog/tizim-dizayni-chuqur-kurs/" hreflang="tg" lang="tg" title="Тоҷикӣ"><b>TJ</b><span>Тоҷикӣ</span></a></li></ul></div>
       <button class="theme" type="button" aria-label="Переключить цветовую тему" title="Светлая / тёмная">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" /></svg>
+      </button>
+      <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menyu">
+        <svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        <svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
       </button>
     </div>
   </header>
@@ -313,6 +317,18 @@
       langBtn.addEventListener("click", function () { langOpen(!lang.classList.contains("open")); });
       document.addEventListener("click", function (e) { if (!lang.contains(e.target)) langOpen(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape") langOpen(false); });
+
+      // Menyu (tor ekranda): gamburger tugmasi hamma bo'limlar ro'yxatini ochadi; havola,
+      // tashqi joy yoki Esc bosilsa yopiladi.
+      var nav = document.querySelector(".nav"), burger = nav.querySelector(".burger");
+      function menuOpen(on) {
+        nav.classList.toggle("menu-open", on); burger.setAttribute("aria-expanded", on ? "true" : "false");
+      }
+      burger.addEventListener("click", function () { menuOpen(!nav.classList.contains("menu-open")); });
+      document.addEventListener("click", function (e) {
+        if (e.target.closest(".nav-links a") || !e.target.closest(".nav-links, .burger")) menuOpen(false);
+      });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") menuOpen(false); });
 
       // Til almashtirilganda sahifa tepaga sakramaydi: o'quvchi turgan joy eslab qolinadi va
       // yangi tildagi sahifada o'sha joy ochiladi. Sahifalar tuzilishi hamma tilda bir xil,

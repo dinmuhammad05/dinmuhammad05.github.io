@@ -16,6 +16,7 @@ UI = {
     "nav_blog": "Блог",
     "nav_contact": "Тамос",
     "theme_aria": "Иваз кардани реҷаи ранг",
+    "menu_aria": "Меню",
     "theme_title": "Равшан / торик",
     "close": "Пӯшидан",
     "foot_channel": "Канал",

@@ -168,7 +168,7 @@ def page(title, description, body, path, og_image="/assets/og.png", schema="", k
   <meta property="og:url" content="{url}" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/assets/avatar.jpg" />
-  <script>try{{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
+  <script>document.documentElement.classList.add("js");try{{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
   <link rel="stylesheet" href="/style.min.css?v={CSS_VERSION}" />
   <link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt" />
 {schema}</head>
@@ -179,17 +179,21 @@ def page(title, description, body, path, og_image="/assets/og.png", schema="", k
         <img src="/assets/avatar-96.webp" alt="" width="32" height="32" />
         <span>{E(SITE['name'])}</span>
       </a>
-      <nav class="nav-links" aria-label="{E(T['nav_aria'])}">
-        <a class="hide-xs" href="{L('/#xizmatlar')}">{E(T['nav_services'])}</a>
+      <nav class="nav-links" id="menyu" aria-label="{E(T['nav_aria'])}">
+        <a href="{L('/#xizmatlar')}">{E(T['nav_services'])}</a>
         <a href="{L('/#loyihalar')}">{E(T['nav_projects'])}</a>
-        <a class="hide-sm" href="{L('/konikmalar/')}">{E(T['nav_skills'])}</a>
-        <a class="hide-xxs" href="{L('/blog/')}">{E(T['nav_blog'])}</a>
+        <a href="{L('/konikmalar/')}">{E(T['nav_skills'])}</a>
+        <a href="{L('/blog/')}">{E(T['nav_blog'])}</a>
         <a href="{L('/rezyume/')}">{E(T['nav_resume'])}</a>
-        <a class="hide-md" href="{L('/#aloqa')}">{E(T['nav_contact'])}</a>
+        <a href="{L('/#aloqa')}">{E(T['nav_contact'])}</a>
       </nav>
       {lang_menu(path if translated else None)}
       <button class="theme" type="button" aria-label="{E(T['theme_aria'])}" title="{E(T['theme_title'])}">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" /></svg>
+      </button>
+      <button class="burger" type="button" aria-label="{E(T['menu_aria'])}" aria-expanded="false" aria-controls="menyu">
+        <svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        <svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
       </button>
     </div>
   </header>
@@ -238,6 +242,18 @@ def page(title, description, body, path, og_image="/assets/og.png", schema="", k
       langBtn.addEventListener("click", function () {{ langOpen(!lang.classList.contains("open")); }});
       document.addEventListener("click", function (e) {{ if (!lang.contains(e.target)) langOpen(false); }});
       document.addEventListener("keydown", function (e) {{ if (e.key === "Escape") langOpen(false); }});
+
+      // Menyu (tor ekranda): gamburger tugmasi hamma bo'limlar ro'yxatini ochadi; havola,
+      // tashqi joy yoki Esc bosilsa yopiladi.
+      var nav = document.querySelector(".nav"), burger = nav.querySelector(".burger");
+      function menuOpen(on) {{
+        nav.classList.toggle("menu-open", on); burger.setAttribute("aria-expanded", on ? "true" : "false");
+      }}
+      burger.addEventListener("click", function () {{ menuOpen(!nav.classList.contains("menu-open")); }});
+      document.addEventListener("click", function (e) {{
+        if (e.target.closest(".nav-links a") || !e.target.closest(".nav-links, .burger")) menuOpen(false);
+      }});
+      document.addEventListener("keydown", function (e) {{ if (e.key === "Escape") menuOpen(false); }});
 
       // Til almashtirilganda sahifa tepaga sakramaydi: o'quvchi turgan joy eslab qolinadi va
       // yangi tildagi sahifada o'sha joy ochiladi. Sahifalar tuzilishi hamma tilda bir xil,
