@@ -80,7 +80,7 @@ p { margin: 0; }
 .theme {
   width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--border);
   background: var(--surface); color: var(--text); cursor: pointer;
-  display: grid; place-items: center;
+  display: grid; place-items: center; flex-shrink: 0;
 }
 .theme svg { width: 18px; height: 18px; fill: currentColor; }
 
@@ -192,6 +192,8 @@ p { margin: 0; }
 
 /* ---------- project cards ---------- */
 .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+/* Katak ichidagi uzun matn kartani ekrandan chiqarib yubormasligi uchun. */
+.grid > * { min-width: 0; }
 .card {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
   padding: 26px; display: flex; flex-direction: column; gap: 12px;
@@ -200,7 +202,7 @@ p { margin: 0; }
 .card:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); box-shadow: var(--shadow); }
 .card.featured { background: linear-gradient(180deg, var(--accent-soft), var(--surface) 55%); }
 .card.wide { grid-column: 1 / -1; }
-.card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.card-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
 .tag {
   font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
   background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
@@ -259,11 +261,14 @@ p { margin: 0; }
   .contact-card { grid-template-columns: auto 1fr; }
   .contact-card .cta { grid-column: 1 / -1; }
 }
+@media (max-width: 820px) {
+  .nav-links .hide-sm { display: none; }
+}
 @media (max-width: 720px) {
   .grid { grid-template-columns: 1fr; }
   .skills { grid-template-columns: 1fr; }
   .nav-links a { padding: 8px 8px; font-size: 14px; }
-  .nav-links .hide-sm, .nav-links .hide-md { display: none; }
+  .nav-links .hide-xs { display: none; }
   .nav-in { gap: 8px; }
   .nav-links { gap: 0; }
   .brand span { display: none; }
@@ -271,6 +276,17 @@ p { margin: 0; }
   .contact-card { grid-template-columns: 1fr; padding: 24px; }
   .hero-photo { margin-right: 12px; }
   .hero-photo::before { inset: 12px -10px -12px 12px; }
+}
+/* Tor telefonlar: sarlavha (avatar, havolalar, til, mavzu) bir qatorga sig‘ishi kerak. */
+@media (max-width: 400px) {
+  .wrap { padding: 0 16px; }
+  .nav-in { gap: 6px; }
+  .nav-links a { padding: 8px 6px; font-size: 13.5px; }
+  .lang-btn { padding: 0 8px; gap: 5px; }
+  .theme { width: 36px; height: 36px; }
+}
+@media (max-width: 340px) {
+  .nav-links .hide-xxs { display: none; }
 }
 
 /* ---------- clickable cards ---------- */
@@ -349,7 +365,7 @@ p { margin: 0; }
 .others a { color: var(--accent); text-decoration: none; }
 .others a:hover { text-decoration: underline; }
 .notfound { min-height: 50vh; }
-.foot-links { display: flex; gap: 16px; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 8px 16px; }
 .foot-links a { color: var(--muted); text-decoration: none; }
 .foot-links a:hover { color: var(--accent); }
 
@@ -517,6 +533,7 @@ a.skill:hover { border-color: var(--accent); transform: translateY(-2px); }
   .cv-toc a.on { border-color: var(--accent); background: var(--accent-soft); }
   .resume .block { scroll-margin-top: 24px; }
 }
+@media (max-width: 400px) { .cv-toc { margin: 0 -16px; padding: 8px 16px; } }
 .print-only { display: none; }
 .cv-headline { font-size: 18px; font-weight: 600; color: var(--accent); }
 .cv-contacts { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; }

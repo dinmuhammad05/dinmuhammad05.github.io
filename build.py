@@ -180,12 +180,12 @@ def page(title, description, body, path, og_image="/assets/og.png", schema="", k
         <span>{E(SITE['name'])}</span>
       </a>
       <nav class="nav-links" aria-label="{E(T['nav_aria'])}">
-        <a href="{L('/#xizmatlar')}">{E(T['nav_services'])}</a>
+        <a class="hide-xs" href="{L('/#xizmatlar')}">{E(T['nav_services'])}</a>
         <a href="{L('/#loyihalar')}">{E(T['nav_projects'])}</a>
         <a class="hide-sm" href="{L('/konikmalar/')}">{E(T['nav_skills'])}</a>
-        <a href="{L('/blog/')}">{E(T['nav_blog'])}</a>
-        <a class="hide-md" href="{L('/rezyume/')}">{E(T['nav_resume'])}</a>
-        <a class="hide-sm" href="{L('/#aloqa')}">{E(T['nav_contact'])}</a>
+        <a class="hide-xxs" href="{L('/blog/')}">{E(T['nav_blog'])}</a>
+        <a href="{L('/rezyume/')}">{E(T['nav_resume'])}</a>
+        <a class="hide-md" href="{L('/#aloqa')}">{E(T['nav_contact'])}</a>
       </nav>
       {lang_menu(path if translated else None)}
       <button class="theme" type="button" aria-label="{E(T['theme_aria'])}" title="{E(T['theme_title'])}">
