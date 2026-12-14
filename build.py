@@ -641,7 +641,7 @@ def build_resume():
         f'<p class="cv-tech">{E(" · ".join(p["stack"]))}</p></div>' for p in PROJECTS)
     more = "".join(
         f'<div class="cv-item"><h3>{E(x["name"])}</h3><p>{E(x["text"])}</p>'
-        f'<p class="cv-tech">{E(" · ".join(x["stack"]))}</p></div>' for x in R["more"])
+        + (f'<p class="cv-tech">{E(" · ".join(x["stack"]))}</p>' if x["stack"] else "") + "</div>" for x in R["more"])
     skills = "".join(
         f'<div class="cv-skill"><b>{E(g["title"])}</b><span>{E(", ".join(n for n, lvl in g["items"] if lvl != "learn"))}</span></div>'
         for g in SKILLS)

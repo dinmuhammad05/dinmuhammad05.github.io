@@ -730,6 +730,11 @@ RESUME = {
     ],
     "more": [
         {
+            "name": "Najot Ta’lim — ichki ERP va tizimlar",
+            "text": "Najot Ta’lim o‘quv markazining ichki ERP’si va bir nechta ichki tizimlari ustida ishlash.",
+            "stack": [],
+        },
+        {
             "name": "X → Telegram AI yangiliklar quvuri",
             "text": "Tanlangan X (Twitter) moliya akkauntlaridan postlarni olib, OpenAI bilan tarjima qilib, Telegram kanalga joylaydigan avtomatik quvur. Jadval, kunlik hajm, manbalar, intervallar, promptlar va adminlar — hammasi bot orqali sozlanadi.",
             "stack": ["Node.js", "OpenAI API", "Telegram Bot API"],

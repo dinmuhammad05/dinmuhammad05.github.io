@@ -728,6 +728,11 @@ CONTENT = {
         ],
         "more": [
             {
+                "name": "Najot Ta’lim — internal ERP and systems",
+                "text": "Work on the internal ERP and several internal systems of the Najot Ta’lim training center.",
+                "stack": [],
+            },
+            {
                 "name": "X → Telegram AI news pipeline",
                 "text": "An automated pipeline that pulls posts from selected X (Twitter) finance accounts, translates them with OpenAI, and publishes them to a Telegram channel. The schedule, daily volume, sources, intervals, prompts, and admins are all configured through the bot.",
                 "stack": ["Node.js", "OpenAI API", "Telegram Bot API"],
