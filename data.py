@@ -122,7 +122,8 @@ SKILLS = [
             ("RAG", "use"), ("Prompt engineering", "core"), ("Tool-use / structured output", "core"),
             ("Claude Code", "core"), ("Antigravity", "core"),
             ("Telegram Bot API", "core"), ("Eskiz SMS", "use"), ("Google / Apple / LinkedIn OAuth", "use"),
-            ("S3 / R2 / MinIO", "core"),
+            ("S3 / R2 / MinIO", "core"), ("hh.uz API", "use"), ("Google Calendar · Meet", "use"),
+            ("Hikvision (turniket, yuzni tanish)", "use"),
         ],
     },
     {
@@ -138,8 +139,8 @@ SKILLS = [
         "text": "Kod serverga chiqishi, ishlab turishi va o‘lchanishi — deploydan monitoringgacha.",
         "items": [
             ("Docker · docker-compose", "core"), ("Nginx", "core"), ("PM2", "core"), ("VPS (Ubuntu)", "core"),
-            ("AWS", "use"), ("DigitalOcean", "use"),
-            ("GitHub Actions · CI/CD", "core"), ("Git", "core"), ("SSL · zaxira nusxalar", "use"),
+            ("AWS", "use"), ("DigitalOcean", "use"), ("Kubernetes", "use"), ("HashiCorp Vault", "use"),
+            ("GitHub Actions · CI/CD", "core"), ("GitLab", "use"), ("Git", "core"), ("SSL · zaxira nusxalar", "use"),
             ("Loglash va monitoring", "use"), ("k6 yuklama testlari", "use"), ("Postman", "core"),
         ],
     },
@@ -185,7 +186,7 @@ PROJECTS = [
             "Ko‘p tashkilotli SaaS: rollar, tariflar va to‘lov",
             "Google va LinkedIn orqali parolsiz kirish, S3 da presigned yuklash",
         ],
-        "stack": ["NestJS", "Prisma", "PostgreSQL", "Redis · BullMQ", "Next.js", "Claude API", "Telegram Bot"],
+        "stack": ["NestJS", "Prisma", "PostgreSQL", "Redis · BullMQ", "Next.js", "Claude API", "Telegram Bot", "hh.uz API", "Google Calendar · Meet", "S3"],
         "featured": True,
         "problem": "Telegram kanaliga vakansiya joylagan HR yuzlab rezyume oladi va ularni qo‘lda o‘qib chiqadi. Qaysi kanal yaxshi nomzod berayotganini bilmaydi, eng mos nomzodlar esa ro‘yxat oxirida qolib ketadi. Topkan bu ishni avtomatlashtiradi: HR faqat saralangan eng yaxshi nomzodlar bilan ishlaydi.",
         "my_role": "Loyihani to‘liq qurdim: ma’lumotlar modeli va NestJS backend, Next.js veb-ilova (HR paneli va nomzod kabineti), AI baholash quvuri, Telegram bot, serverga joylash va avtomatik deploy.",
@@ -194,7 +195,8 @@ PROJECTS = [
                 "Vakansiya yaratish va e’lon qilish — tokenli “smart-link” avtomatik yaratiladi",
                 "Har bir kanal uchun alohida link: klik, arizalar, o‘rtacha ball va konversiya bo‘yicha kanallarni solishtirish",
                 "Saralangan nomzodlar paneli: qidiruv, holat va minimal ball bo‘yicha filtr, bir nechtasini birdan o‘zgartirish, ichki izohlar",
-                "Nomzodlar voronkasi (kanban), intervyular va Google Calendar / Meet integratsiyasi",
+                "Nomzodlar voronkasi (kanban), intervyular va Google Calendar / Meet integratsiyasi: suhbat HR kalendarida tadbir bo‘lib yaratiladi, Meet havolasi avtomatik chiqadi",
+                "hh.uz integratsiyasi: kompaniya akkaunti ulanadi, vakansiyalar bog‘lanadi, arizalar (otkliklar) rezyumesi bilan avtomatik import qilinib AI baholashdan o‘tadi; hh rezyume bazasidan nomzod qidirish va olish",
                 "Jamoa: rekruter taklif qilish (link 7 kunda eskiradi), chiqarish — o‘chirish emas, deaktivatsiya",
             ]),
             ("Nomzod uchun", [
@@ -236,7 +238,7 @@ PROJECTS = [
             "Xarid, obuna va litsenziya; telefon OTP va Google / Apple orqali kirish",
             "4 tilli API (uz lotin, uz kirill, ru, en), Swagger hujjatlari",
         ],
-        "stack": ["NestJS 11", "TypeORM", "PostgreSQL", "Redis · BullMQ", "Cloudflare R2", "Next.js", "React"],
+        "stack": ["NestJS 11", "TypeORM", "PostgreSQL", "Redis · BullMQ", "S3 · Cloudflare R2", "Next.js", "React"],
         "featured": True,
         "problem": "Nashriyot audio va elektron kitoblarni sotmoqchi, lekin bitta shart bilan: sotib olingan kitob internetsiz ham ishlashi kerak, va shu bilan birga fayl ko‘chirib tarqatilmasligi kerak. Bu ikki talab bir-biriga zid: fayl qurilmada bo‘lishi kerak, lekin undan foydalanib bo‘lmasligi kerak.",
         "my_role": "Backend (NestJS, modulli monolit), mijozlar uchun veb-sayt va admin panelni qildim. Mobil ilova (Flutter) boshqa jamoa a’zosi tomonidan qilingan — men unga API va integratsiya hujjatlarini tayyorladim.",
@@ -731,8 +733,8 @@ RESUME = {
     "more": [
         {
             "name": "Najot Ta’lim — ichki ERP va tizimlar",
-            "text": "Najot Ta’lim o‘quv markazining ichki ERP’si va bir nechta ichki tizimlari ustida ishlash.",
-            "stack": [],
+            "text": "Najot Ta’lim o‘quv markazining ichki ERP’si va bir nechta ichki tizimlari ustida ishlash: mikroservis arxitekturasi, Kubernetes, Vault va GitLab. ERP Hikvision turniketi bilan integratsiya qilingan — qurilma yuzni tanib o‘tkazadi.",
+            "stack": ["Mikroservislar", "Kubernetes", "Vault", "GitLab", "Hikvision"],
         },
         {
             "name": "X → Telegram AI yangiliklar quvuri",

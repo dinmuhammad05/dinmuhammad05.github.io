@@ -41,9 +41,9 @@ Backendga urg‘u bergan full-stack dasturchi. NestJS, Node.js va TypeScript’d
 - **Backend**: TypeScript, Node.js, NestJS, Express, Fastify, Koa.js, REST API, GraphQL, gRPC, WebSocket · Socket.IO, Swagger / OpenAPI, BullMQ navbatlari, RabbitMQ, Mikroservislar, Modulli monolit, Clean Architecture
 - **Ma’lumotlar bazasi**: PostgreSQL, Prisma, TypeORM, Redis, MongoDB, Mongoose, MySQL, Sequelize
 - **Frontend**: React, Next.js (App Router), Vite, Tailwind CSS, shadcn/ui, MUI, Ant Design, TanStack Query, Zustand, Redux, i18n
-- **Sun’iy intellekt va integratsiyalar**: Claude API, OpenAI API, Google Gemini, LangChain, RAG, Prompt engineering, Tool-use / structured output, Claude Code, Antigravity, Telegram Bot API, Eskiz SMS, Google / Apple / LinkedIn OAuth, S3 / R2 / MinIO
+- **Sun’iy intellekt va integratsiyalar**: Claude API, OpenAI API, Google Gemini, LangChain, RAG, Prompt engineering, Tool-use / structured output, Claude Code, Antigravity, Telegram Bot API, Eskiz SMS, Google / Apple / LinkedIn OAuth, S3 / R2 / MinIO, hh.uz API, Google Calendar · Meet, Hikvision (turniket, yuzni tanish)
 - **To‘lov tizimlari**: Payme, Click, Uzum Bank, Octobank, Pay4Game, Trax, Paddle, Binance Pay
-- **Infratuzilma va DevOps**: Docker · docker-compose, Nginx, PM2, VPS (Ubuntu), AWS, DigitalOcean, GitHub Actions · CI/CD, Git, SSL · zaxira nusxalar, Loglash va monitoring, k6 yuklama testlari, Postman
+- **Infratuzilma va DevOps**: Docker · docker-compose, Nginx, PM2, VPS (Ubuntu), AWS, DigitalOcean, Kubernetes, HashiCorp Vault, GitHub Actions · CI/CD, GitLab, Git, SSL · zaxira nusxalar, Loglash va monitoring, k6 yuklama testlari, Postman
 - **Muhandislik va xavfsizlik**: Tizim dizayni (System Design), Texnik topshiriq va hujjatlashtirish, Ko‘p tashkilotli (multi-tenant) SaaS, JWT rotatsiyasi · RBAC, Shifrlash · rate limit, Taqsimlangan tizimlar (o‘rganyapman), AI-agentli ilovalar (o‘rganyapman)
 
 ## Loyihalar
@@ -53,7 +53,7 @@ Backendga urg‘u bergan full-stack dasturchi. NestJS, Node.js va TypeScript’d
 ### Topkan — AI bilan nomzod tanlash
 
 Rol: Full-stack · backend, veb-ilova, AI va Telegram
-Texnologiyalar: NestJS, Prisma, PostgreSQL, Redis · BullMQ, Next.js, Claude API, Telegram Bot
+Texnologiyalar: NestJS, Prisma, PostgreSQL, Redis · BullMQ, Next.js, Claude API, Telegram Bot, hh.uz API, Google Calendar · Meet, S3
 
 **Muammo.** Telegram kanaliga vakansiya joylagan HR yuzlab rezyume oladi va ularni qo‘lda o‘qib chiqadi. Qaysi kanal yaxshi nomzod berayotganini bilmaydi, eng mos nomzodlar esa ro‘yxat oxirida qolib ketadi. Topkan bu ishni avtomatlashtiradi: HR faqat saralangan eng yaxshi nomzodlar bilan ishlaydi.
 
@@ -63,7 +63,8 @@ Texnologiyalar: NestJS, Prisma, PostgreSQL, Redis · BullMQ, Next.js, Claude API
 - Vakansiya yaratish va e’lon qilish — tokenli “smart-link” avtomatik yaratiladi
 - Har bir kanal uchun alohida link: klik, arizalar, o‘rtacha ball va konversiya bo‘yicha kanallarni solishtirish
 - Saralangan nomzodlar paneli: qidiruv, holat va minimal ball bo‘yicha filtr, bir nechtasini birdan o‘zgartirish, ichki izohlar
-- Nomzodlar voronkasi (kanban), intervyular va Google Calendar / Meet integratsiyasi
+- Nomzodlar voronkasi (kanban), intervyular va Google Calendar / Meet integratsiyasi: suhbat HR kalendarida tadbir bo‘lib yaratiladi, Meet havolasi avtomatik chiqadi
+- hh.uz integratsiyasi: kompaniya akkaunti ulanadi, vakansiyalar bog‘lanadi, arizalar (otkliklar) rezyumesi bilan avtomatik import qilinib AI baholashdan o‘tadi; hh rezyume bazasidan nomzod qidirish va olish
 - Jamoa: rekruter taklif qilish (link 7 kunda eskiradi), chiqarish — o‘chirish emas, deaktivatsiya
 
 **Nomzod uchun:**
@@ -93,7 +94,7 @@ Texnologiyalar: NestJS, Prisma, PostgreSQL, Redis · BullMQ, Next.js, Claude API
 ### Falaq — audio va elektron kitoblar
 
 Rol: Backend, veb-sayt va admin panel · mobil ilova boshqa jamoa a’zosida
-Texnologiyalar: NestJS 11, TypeORM, PostgreSQL, Redis · BullMQ, Cloudflare R2, Next.js, React
+Texnologiyalar: NestJS 11, TypeORM, PostgreSQL, Redis · BullMQ, S3 · Cloudflare R2, Next.js, React
 
 **Muammo.** Nashriyot audio va elektron kitoblarni sotmoqchi, lekin bitta shart bilan: sotib olingan kitob internetsiz ham ishlashi kerak, va shu bilan birga fayl ko‘chirib tarqatilmasligi kerak. Bu ikki talab bir-biriga zid: fayl qurilmada bo‘lishi kerak, lekin undan foydalanib bo‘lmasligi kerak.
 

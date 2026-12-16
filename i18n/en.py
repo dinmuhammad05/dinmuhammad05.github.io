@@ -213,7 +213,8 @@ CONTENT = {
                 "RAG", "Prompt engineering", "Tool-use / structured output",
                 "Claude Code", "Antigravity",
                 "Telegram Bot API", "Eskiz SMS", "Google / Apple / LinkedIn OAuth",
-                "S3 / R2 / MinIO",
+                "S3 / R2 / MinIO", "hh.uz API", "Google Calendar · Meet",
+                "Hikvision (turnstile, face recognition)",
             ],
         },
         {
@@ -229,8 +230,8 @@ CONTENT = {
             "text": "Getting code onto servers, keeping it running, and measuring it — from deployment to monitoring.",
             "items": [
                 "Docker · docker-compose", "Nginx", "PM2", "VPS (Ubuntu)",
-                "AWS", "DigitalOcean",
-                "GitHub Actions · CI/CD", "Git", "SSL · backups",
+                "AWS", "DigitalOcean", "Kubernetes", "HashiCorp Vault",
+                "GitHub Actions · CI/CD", "GitLab", "Git", "SSL · backups",
                 "Logging and monitoring", "k6 load testing", "Postman",
             ],
         },
@@ -267,7 +268,7 @@ CONTENT = {
             "name": "Topkan",
             "role": "Full-stack · backend, web app, AI, and Telegram",
             "summary": "HR creates a job posting, the system generates a “smart link,” and HR shares it across Telegram channels. Candidates apply via the link or the bot, and every résumé is automatically scored <b>0–100</b> on how well it matches the job requirements.",
-            "stack": ["NestJS", "Prisma", "PostgreSQL", "Redis · BullMQ", "Next.js", "Claude API", "Telegram Bot"],
+            "stack": ["NestJS", "Prisma", "PostgreSQL", "Redis · BullMQ", "Next.js", "Claude API", "Telegram Bot", "hh.uz API", "Google Calendar · Meet", "S3"],
             "problem": "An HR manager who posts a job in a Telegram channel gets hundreds of résumés and reads them all by hand. They can’t tell which channel brings good candidates, and the best matches end up buried at the bottom of the list. Topkan automates this: HR works only with a ranked shortlist of the strongest candidates.",
             "my_role": "I built the whole project: the data model and NestJS backend, the Next.js web app (HR dashboard and candidate portal), the AI scoring pipeline, the Telegram bot, server deployment, and automated deploys.",
             "features": [
@@ -275,7 +276,8 @@ CONTENT = {
                     "Create and publish job postings — a tokenized “smart link” is generated automatically",
                     "A separate link for each channel: compare channels by clicks, applications, average score, and conversion",
                     "Ranked candidate dashboard: search, filters by status and minimum score, bulk updates, internal notes",
-                    "Candidate pipeline (kanban), interviews, and Google Calendar / Meet integration",
+                    "Candidate pipeline (kanban), interviews, and Google Calendar / Meet integration: each interview is created as an event in the recruiter’s calendar with an automatic Meet link",
+                    "hh.uz integration: the company’s account is connected, vacancies are linked, and responses are imported automatically with their résumés and AI-scored; search the hh résumé database and import candidates",
                     "Team: invite recruiters (links expire in 7 days); removing a member deactivates rather than deletes them",
                 ]),
                 ("For candidates", [
@@ -309,7 +311,7 @@ CONTENT = {
             "site_label": "Falaq Publishing",
             "role": "Backend, website, and admin panel · the mobile app was built by another team member",
             "summary": "A platform where you buy a book once, then listen to it or read it online — and offline too. The core engineering challenge was <b>content protection</b>: files are encrypted, and the key is bound to the device.",
-            "stack": ["NestJS 11", "TypeORM", "PostgreSQL", "Redis · BullMQ", "Cloudflare R2", "Next.js", "React"],
+            "stack": ["NestJS 11", "TypeORM", "PostgreSQL", "Redis · BullMQ", "S3 · Cloudflare R2", "Next.js", "React"],
             "problem": "A publisher wanted to sell audiobooks and e-books on one condition: a purchased book must work without internet, yet the file must not be copyable and shareable. The two requirements conflict: the file has to be on the device, but it must be unusable outside the app.",
             "my_role": "I built the backend (NestJS, modular monolith), the customer-facing website, and the admin panel. The mobile app (Flutter) was built by another team member — I prepared the API and integration documentation for it.",
             "features": [
@@ -729,8 +731,8 @@ CONTENT = {
         "more": [
             {
                 "name": "Najot Ta’lim — internal ERP and systems",
-                "text": "Work on the internal ERP and several internal systems of the Najot Ta’lim training center.",
-                "stack": [],
+                "text": "Work on the internal ERP and several internal systems of the Najot Ta’lim training center: microservice architecture, Kubernetes, Vault, and GitLab. The ERP is integrated with a Hikvision turnstile that admits people by face recognition.",
+                "stack": ["Microservices", "Kubernetes", "Vault", "GitLab", "Hikvision"],
             },
             {
                 "name": "X → Telegram AI news pipeline",
