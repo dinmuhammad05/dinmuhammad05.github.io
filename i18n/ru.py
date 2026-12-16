@@ -227,7 +227,7 @@ CONTENT = {
             "text": "Чтобы код попал на сервер, работал и был измерим — от деплоя до мониторинга.",
             "items": [
                 "Docker · docker-compose", "Nginx", "PM2", "VPS (Ubuntu)",
-                "AWS", "DigitalOcean", "Kubernetes", "HashiCorp Vault",
+                "AWS", "DigitalOcean", "Kubernetes", "Helm", "HashiCorp Vault",
                 "GitHub Actions · CI/CD", "GitLab", "Git", "SSL · резервные копии",
                 "Логирование и мониторинг", "Нагрузочное тестирование k6", "Postman",
             ],

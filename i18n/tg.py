@@ -221,7 +221,7 @@ CONTENT = {
             "title": "Инфрасохтор ва DevOps",
             "text": "Баровардани код ба сервер, кори бефосила ва ченкунии он — аз деплой то мониторинг.",
             "items": [
-                "Docker · docker-compose", "Nginx", "PM2", "VPS (Ubuntu)", "AWS", "DigitalOcean", "Kubernetes", "HashiCorp Vault",
+                "Docker · docker-compose", "Nginx", "PM2", "VPS (Ubuntu)", "AWS", "DigitalOcean", "Kubernetes", "Helm", "HashiCorp Vault",
                 "GitHub Actions · CI/CD", "GitLab", "Git", "SSL · нусхаҳои эҳтиётӣ",
                 "Логгирӣ ва мониторинг", "Санҷишҳои сарбории k6", "Postman",
             ],

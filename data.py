@@ -139,7 +139,7 @@ SKILLS = [
         "text": "Kod serverga chiqishi, ishlab turishi va o‘lchanishi — deploydan monitoringgacha.",
         "items": [
             ("Docker · docker-compose", "core"), ("Nginx", "core"), ("PM2", "core"), ("VPS (Ubuntu)", "core"),
-            ("AWS", "use"), ("DigitalOcean", "use"), ("Kubernetes", "use"), ("HashiCorp Vault", "use"),
+            ("AWS", "use"), ("DigitalOcean", "use"), ("Kubernetes", "use"), ("Helm", "use"), ("HashiCorp Vault", "use"),
             ("GitHub Actions · CI/CD", "core"), ("GitLab", "use"), ("Git", "core"), ("SSL · zaxira nusxalar", "use"),
             ("Loglash va monitoring", "use"), ("k6 yuklama testlari", "use"), ("Postman", "core"),
         ],

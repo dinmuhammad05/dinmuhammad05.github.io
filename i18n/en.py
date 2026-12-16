@@ -230,7 +230,7 @@ CONTENT = {
             "text": "Getting code onto servers, keeping it running, and measuring it — from deployment to monitoring.",
             "items": [
                 "Docker · docker-compose", "Nginx", "PM2", "VPS (Ubuntu)",
-                "AWS", "DigitalOcean", "Kubernetes", "HashiCorp Vault",
+                "AWS", "DigitalOcean", "Kubernetes", "Helm", "HashiCorp Vault",
                 "GitHub Actions · CI/CD", "GitLab", "Git", "SSL · backups",
                 "Logging and monitoring", "k6 load testing", "Postman",
             ],
