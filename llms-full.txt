@@ -34,7 +34,7 @@ Backendga urg‘u bergan full-stack dasturchi. NestJS, Node.js va TypeScript’d
 - **Full-stack dasturchi (backendga urg‘u), Devline** (2025-yil oktyabr — hozirgacha): NestJS va TypeScript’da mikroservis arxitekturali, ishlab turgan backend servislarni qurish va yetkazish. WebSocket asosida real-vaqt imkoniyatlar — bir vaqtda yuzlab ulanish bilan. Servislararo aloqa — gRPC va RabbitMQ; holat, kesh va geo-qidiruv — Redis’da. Tashqi xizmatlar integratsiyasi: to‘lov (Payme), SMS (Eskiz) va AI API’lar (OpenAI, Claude). Frontend: Next.js va React’da admin panellar, mijoz kabinetlari va veb-saytlar. Ilovalarni AWS va DigitalOcean’da joylash va yuritish; REST API’larni Swagger bilan to‘liq hujjatlashtirish.
 - **System Design kursi, 42.uz** (Tugatilgan): Mentor: Azimjon Pulatov (Google SWE). Murakkab va masshtablanadigan tizimlar bo‘yicha chuqur amaliy bilim: taqsimlangan tizimlar, keshlash, yuklamani taqsimlash va sharding.
 - **Full Stack dasturlash, Najot Ta’lim** (2025-yil yanvar — dekabr): Node.js, React.js va zamonaviy veb-texnologiyalar bo‘yicha jadal, loyihaga asoslangan dastur.
-- **Tillar**: O‘zbek tili — ona tili, Tojik tili — erkin (C2), Rus tili — suhbat darajasi (B1)
+- **Tillar**: O‘zbek tili — ona tili, Tojik tili — erkin (C2), Rus tili — boshlang‘ich daraja
 
 ## Ko‘nikmalar (https://dinmuhammad.uz/konikmalar/)
 

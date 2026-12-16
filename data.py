@@ -720,7 +720,7 @@ RESUME = {
             "text": "Node.js, React.js va zamonaviy veb-texnologiyalar bo‘yicha jadal, loyihaga asoslangan dastur.",
         },
     ],
-    "languages": [("O‘zbek tili", "ona tili"), ("Tojik tili", "erkin (C2)"), ("Rus tili", "suhbat darajasi (B1)")],
+    "languages": [("O‘zbek tili", "ona tili"), ("Tojik tili", "erkin (C2)"), ("Rus tili", "boshlang‘ich daraja")],
     "soft": [
         "Loyihani to‘liq bir o‘zim olib borish — g‘oyadan ishga tushirishgacha",
         "AI agentlar bilan samarali ishlash (Claude Code, Antigravity): vazifani aniq qo‘yish va natijani tekshirish",

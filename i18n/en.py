@@ -718,7 +718,7 @@ CONTENT = {
                 "text": "An intensive, project-based program covering Node.js, React.js, and modern web technologies.",
             },
         ],
-        "languages": [("Uzbek", "native"), ("Tajik", "fluent (C2)"), ("Russian", "conversational (B1)")],
+        "languages": [("Uzbek", "native"), ("Tajik", "fluent (C2)"), ("Russian", "basic")],
         "soft": [
             "Carrying a whole project on my own, from idea to launch",
             "Working effectively with AI agents (Claude Code, Antigravity): framing tasks clearly and verifying the output",
